@@ -27,6 +27,54 @@ select,input,textarea{width:100%;min-height:44px;padding:9px 10px;border:1px sol
 :focus-visible{outline:3px solid var(--red);outline-offset:1px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .lim{font-size:14px;color:var(--mute);margin:6px 0 0;padding:0 14px 10px}
+/* section Marchés */
+.mkey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:4px 0 28px;border-top:1px solid var(--g2);padding-top:18px}
+.mkey p{margin:0;font-size:15px;color:var(--mute)}
+.mkey b{display:block;font:600 40px/1.05 var(--ttl,inherit);color:#1F7A44;margin-bottom:4px}
+.mx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+.mxmap{position:sticky;top:64px}
+.mxmap svg{width:100%;height:auto;display:block}
+.mxmap .mk{transition:opacity .25s}.mxmap .mk.off{opacity:.35}
+.mxmap .mk.on circle{stroke:#1F7A44;stroke-width:6}
+.mxh{font-size:14px;color:var(--mute);margin:8px 0 0}
+.mcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mcards a{display:flex;flex-direction:column;padding:18px 18px 16px;background:var(--g1);color:inherit;text-decoration:none;border:2px solid transparent;transition:border-color .2s,transform .2s,box-shadow .2s}
+.mcards a:hover,.mcards a:focus-visible,.mcards a.on{border-color:#1F7A44;transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.mcards h3{margin:10px 0 2px;font-size:22px}
+.mcards .mc{font-size:14px;color:var(--mute)}
+.mcards dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 10px;font-size:14px}
+.mcards dt{color:var(--mute)}.mcards dd{margin:0;font-weight:bold}
+.mcards p{font-size:14px;margin:auto 0 0;color:var(--mute)}
+.mn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#141414;color:#fff;font:bold 16px Arial;border:3px solid #fff;box-shadow:0 0 0 1px var(--g2)}
+.mn.g-m{background:#1F7A44}.mn.g-i{background:#fff;color:#1F7A44;border-color:#1F7A44;box-shadow:none}
+.mo .mcards [data-rv]{opacity:0;transform:translateY(14px);transition:opacity .5s ease calc(var(--i,0)*60ms),transform .5s ease calc(var(--i,0)*60ms),border-color .2s,box-shadow .2s}
+.mo .mcards [data-rv].in{opacity:1;transform:none}
+.mo .mcards [data-rv].in:hover,.mo .mcards [data-rv].in.on{transform:translateY(-3px)}
+.phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:32px 0}
+.phs.two{grid-template-columns:repeat(2,minmax(0,1fr));margin:28px 0}
+.pf{margin:0;overflow:hidden}
+.pf img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--g1);transition:transform .6s ease}
+.pf img[width="667"]{object-position:50% 30%}
+.pf:hover img{transform:scale(1.03)}
+.pf figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.pf figcaption a{color:inherit}
+.pf[data-id].on img{outline:3px solid #1F7A44;outline-offset:-3px}
+.mo .phs[data-rv] .pf{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.mo .phs[data-rv] .pf:nth-child(2){transition-delay:.1s}.mo .phs[data-rv] .pf:nth-child(3){transition-delay:.2s}
+.mo .phs[data-rv].in .pf{opacity:1;transform:none}
+@media(max-width:900px){.mx{grid-template-columns:minmax(0,1fr)}.mxmap{position:sticky;top:0;z-index:2;background:var(--bg);padding-bottom:6px;margin:0 -4px}.mxmap svg{max-height:34vh}.mkey{grid-template-columns:repeat(2,minmax(0,1fr))}.mxh{display:none}}
+@media(max-width:600px){.mcards{grid-template-columns:minmax(0,1fr)}.phs,.phs.two{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.pf{scroll-snap-align:start}.mkey b{font-size:32px}}
+@media (prefers-reduced-motion:reduce){.mo .mcards [data-rv],.mo .phs[data-rv] .pf{opacity:1;transform:none}}
+/* animations AgroSouk (asm-) */
+.modes svg{width:100%;max-width:150px;height:auto;display:block;margin-bottom:6px}
+.day svg{width:64px;height:64px;display:block;margin-bottom:8px}
+.op div:nth-child(4){position:relative;padding-right:min(45%,360px)}
+.op .asm-s3{position:absolute;right:0;bottom:4px;width:min(40%,300px);height:auto}
+@media(max-width:700px){.op div:nth-child(4){padding-right:0}.op .asm-s3{position:static;width:100%;max-width:300px;margin-top:14px}}
+.hows{display:flex;gap:28px;flex-wrap:wrap;margin:26px 0 4px}
+.hows div{display:flex;flex-direction:column;align-items:flex-start;font-size:14px;color:var(--mute)}
+.hows svg{width:72px;height:72px;display:block;margin-bottom:6px}
+.asm{color:var(--ink,#141414)}
 /* v5 : apparitions et graphiques */
 .mo [data-rv] .gr{transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .15s}
 .mo [data-rv] .gu{transform:scaleY(0);transform-origin:bottom;transition:transform 1s cubic-bezier(.2,.7,.2,1) .15s}
@@ -39,7 +87,7 @@ select,input,textarea{width:100%;min-height:44px;padding:9px 10px;border:1px sol
 .hh{font-size:14px;font-weight:bold;color:var(--mute);margin:16px 0 2px;text-transform:uppercase;letter-spacing:.5px}
 .emp{background:var(--g1);padding:18px;font-size:15px}
 @media(max-width:560px){.hb{grid-template-columns:7.5em minmax(0,1fr) 7em;font-size:14px}}
-@media (prefers-reduced-motion:reduce){.fp,.fp2,.herofx .p{display:none}}
+@media (prefers-reduced-motion:reduce){.fp,.fp2{display:none}}
 .top{background:#fff;color:#141414}.top .w{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-block:12px}
 .top img{height:50px;width:auto;display:block}.brand{font:bold 30px Arial;color:#141414;text-decoration:none;letter-spacing:-.5px}.brand span{color:var(--red)}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--g2)}nav .w{display:flex;overflow-x:auto;gap:2px;padding-block:6px}
@@ -51,10 +99,6 @@ nav a.cta{margin-left:auto;border:2px solid var(--red);color:var(--red)}nav a.ct
 .next{padding:20px 0 46px}.next .w{display:flex;justify-content:flex-end;gap:28px;flex-wrap:wrap}.next .go{margin:0;color:var(--red)}
 .hero h1{font-size:clamp(34px,5.4vw,60px);max-width:16ch}
 .hero{position:relative;overflow:hidden}.hero .w{position:relative;z-index:1}
-.herofx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.herofx path{fill:none;stroke:#fff;stroke-opacity:.16;stroke-width:2}
-.herofx .p{stroke-opacity:.75;stroke-dasharray:3 26;stroke-linecap:round;animation:flow 2.6s linear infinite}
-.herofx circle{fill:#fff;fill-opacity:.9}.herofx .ring{fill:none;stroke:#fff;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 2.6s ease-out infinite}
 @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(5);opacity:0}}
 .hl{margin-top:30px;font-size:clamp(19px,2.2vw,25px);line-height:1.45;max-width:58ch}.hl strong{font-family:var(--ttl);font-size:1.3em;letter-spacing:.3px;white-space:nowrap}
 .nums{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px}
@@ -81,7 +125,7 @@ svg.map{display:block;width:100%;height:auto}
 .map .mk{cursor:pointer}.map .mk circle{stroke:#fff;stroke-width:4}.map .mk text{font:bold 16px Arial;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .map .mk.on circle{stroke:#141414;stroke-width:6}
 .map .ml{font:bold 15px Arial;fill:var(--ink);paint-order:stroke;stroke:var(--g1);stroke-width:5;pointer-events:none}
-.map .fx{fill:none;cursor:pointer}.map .fx:hover{stroke-width:7}
+.map .fx{fill:none;cursor:pointer;stroke-linecap:round;transition:opacity .25s}.map .fx:hover{stroke-width:7}.map .fx.dim{opacity:.22}.map .ld{fill:none;stroke:#141414;stroke-width:1.5;stroke-dasharray:3 3;pointer-events:none}.map .tp{fill:#141414;pointer-events:none}.map .od{fill:#141414;pointer-events:none}
 .map .chip rect{fill:#141414}.map .chip text{font:bold 14px Arial;fill:#fff}
 .map .ct{cursor:pointer}
 .leg{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 14px;font-size:14px}
@@ -103,7 +147,7 @@ svg.map{display:block;width:100%;height:auto}
 .map.an .z.nw{animation:fin .9s ease backwards}
 .map .rg{stroke:var(--bg);stroke-width:4;cursor:pointer}.map .rg.on{fill:var(--ld14)!important}
 .map.an .rg{transform-box:fill-box;transform-origin:center;animation:grow .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc((3 - var(--i,0))*110ms)}
-.map .rl{font:bold 16px Arial;fill:var(--ink);text-anchor:middle;pointer-events:none}.map .rs{font:14px Arial;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.map .rl{font:bold 16px Arial;fill:var(--ink);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke-width:6;stroke-linejoin:round}.map .rs{font:14px Arial;fill:var(--ink);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke-width:6;stroke-linejoin:round}
 .map .ctr{fill:#1F7A44;stroke:#fff;stroke-width:4}.map .ctl{font:bold 16px Arial;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .map .zw{font:bold 16px Arial;fill:#fff;pointer-events:none}
 .phc{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}.phc[hidden]{display:none}
@@ -226,7 +270,7 @@ footer{background:var(--red);color:#fff;font-size:14px}footer a{color:#fff}
 
 /* Sobriété : fond blanc, pas de tuiles colorées, de barres d'accent, de pastilles ni d'animations décoratives */
 :root{--ld15:#fff;--ld15:light-dark(#fff,#121212)}
-.herofx,.map .fp,.map .fp2{display:none}
+.map .fp2{display:none}
 .hh{text-transform:none;letter-spacing:0}
 .sz .m,.op b{letter-spacing:0}
 nav a.cta{border:0;color:var(--red)}
@@ -286,7 +330,67 @@ h1[tabindex="-1"]:focus{outline:none}
 <main>
 
 <div class="page" id="accueil">
-<section class="band red hero"><div class="w">
+<section class="band red hero"><svg xmlns="http://www.w3.org/2000/svg" class="asm-h" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<style>
+.asm-h{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:#fff}
+.asm-h path,.asm-h circle{fill:none;stroke:currentColor;stroke-linecap:round}
+.asm-h .asm-h-rv{stroke-opacity:.24;stroke-width:3;animation:asm-h-draw 2.4s cubic-bezier(.2,.7,.2,1) backwards}
+.asm-h .asm-h-rg{stroke-opacity:.22;stroke-width:1.5;stroke-dasharray:2 9;transform-box:view-box;transform-origin:1000px 300px;animation:asm-h-ring 1.6s cubic-bezier(.2,.7,.2,1) backwards}
+.asm-h .asm-h-f{stroke-opacity:.16;stroke-width:2;animation:asm-h-draw 1.8s cubic-bezier(.2,.7,.2,1) backwards}
+.asm-h .asm-h-t{stroke-opacity:.85;stroke-width:4;stroke-dasharray:3 197;stroke-dashoffset:4;animation:asm-h-go 7.5s linear infinite}
+.asm-h .asm-h-m{stroke-opacity:.85;stroke-width:4.5;stroke-dasharray:.01 199.99;stroke-dashoffset:4;animation:asm-h-go 4.2s linear infinite}
+.asm-h .asm-h-v{stroke-opacity:.85;stroke-width:4;stroke-dasharray:.01 199.99;stroke-dashoffset:4;animation:asm-h-go 2.6s linear infinite}
+.asm-h .asm-h-c{fill:currentColor;fill-opacity:.95;stroke:none}
+.asm-h .asm-h-mk{fill:currentColor;fill-opacity:.7;stroke:none;transform-box:fill-box;transform-origin:center;animation:asm-h-pop .6s cubic-bezier(.2,.7,.2,1) backwards}
+.asm-h .asm-h-p{stroke-width:2;transform-box:fill-box;transform-origin:center;animation:asm-h-pulse 2.6s ease-out infinite}
+@keyframes asm-h-draw{from{stroke-dasharray:100 100;stroke-dashoffset:100}to{stroke-dasharray:100 100;stroke-dashoffset:0}}
+@keyframes asm-h-ring{from{transform:scale(.5);opacity:0}}
+@keyframes asm-h-go{from{stroke-dashoffset:4}to{stroke-dashoffset:-100}}
+@keyframes asm-h-pop{from{transform:scale(0)}}
+@keyframes asm-h-pulse{from{transform:scale(1);opacity:.8}to{transform:scale(5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.asm-h .asm-h-t,.asm-h .asm-h-m,.asm-h .asm-h-v,.asm-h .asm-h-p{display:none}.asm-h *{animation:none!important}}
+</style>
+<!-- Chari et Logone : confluence à N'Djamena -->
+<path class="asm-h-rv" pathLength="100" d="M1240,610 C1160,480 1070,390 1000,300 C955,240 900,120 830,-30"/>
+<path class="asm-h-rv" pathLength="100" d="M850,630 C890,510 950,390 1000,300" style="animation-delay:.2s"/>
+<!-- Trois couronnes : ville, périphérie, longue distance -->
+<circle class="asm-h-rg" cx="1000" cy="300" r="70" style="animation-delay:.2s"/>
+<circle class="asm-h-rg" cx="1000" cy="300" r="160" style="animation-delay:.35s"/>
+<circle class="asm-h-rg" cx="1000" cy="300" r="290" style="animation-delay:.5s"/>
+<!-- Longue distance : lac Tchad, Nigeria, Cameroun (camions) -->
+<path class="asm-h-f" pathLength="100" d="M-20,40 C300,30 700,120 1000,300" style="animation-delay:.4s"/>
+<path class="asm-h-f" pathLength="100" d="M-20,300 C320,250 700,260 1000,300" style="animation-delay:.48s"/>
+<path class="asm-h-f" pathLength="100" d="M-20,580 C340,560 760,440 1000,300" style="animation-delay:.56s"/>
+<!-- Périphérie : Gaoui, Linia, Koundoul, nord (motos, pick-up) -->
+<path class="asm-h-f" pathLength="100" d="M1220,70 C1150,150 1070,220 1000,300" style="animation-delay:.64s"/>
+<path class="asm-h-f" pathLength="100" d="M1220,340 C1150,325 1070,312 1000,300" style="animation-delay:.72s"/>
+<path class="asm-h-f" pathLength="100" d="M1100,630 C1075,490 1035,380 1000,300" style="animation-delay:.8s"/>
+<path class="asm-h-f" pathLength="100" d="M950,-20 C970,100 988,200 1000,300" style="animation-delay:.88s"/>
+<!-- Ville : jardins et berges -->
+<path class="asm-h-f" pathLength="100" d="M870,215 Q930,240 1000,300" style="animation-delay:.96s"/>
+<path class="asm-h-f" pathLength="100" d="M1120,400 Q1062,350 1000,300" style="animation-delay:1.04s"/>
+<path class="asm-h-f" pathLength="100" d="M900,410 Q962,362 1000,300" style="animation-delay:1.12s"/>
+<!-- Arrivages en mouvement -->
+<path class="asm-h-t" pathLength="100" d="M-20,40 C300,30 700,120 1000,300" style="animation-delay:1.6s"/>
+<path class="asm-h-t" pathLength="100" d="M-20,40 C300,30 700,120 1000,300" style="animation-delay:5.35s"/>
+<path class="asm-h-t" pathLength="100" d="M-20,300 C320,250 700,260 1000,300" style="animation-delay:2.9s"/>
+<path class="asm-h-t" pathLength="100" d="M-20,300 C320,250 700,260 1000,300" style="animation-delay:6.65s"/>
+<path class="asm-h-t" pathLength="100" d="M-20,580 C340,560 760,440 1000,300" style="animation-delay:2.2s"/>
+<path class="asm-h-t" pathLength="100" d="M-20,580 C340,560 760,440 1000,300" style="animation-delay:5.95s"/>
+<path class="asm-h-m" pathLength="100" d="M1220,70 C1150,150 1070,220 1000,300" style="animation-delay:1.7s"/>
+<path class="asm-h-m" pathLength="100" d="M1220,340 C1150,325 1070,312 1000,300" style="animation-delay:2.5s"/>
+<path class="asm-h-m" pathLength="100" d="M1100,630 C1075,490 1035,380 1000,300" style="animation-delay:3.3s"/>
+<path class="asm-h-m" pathLength="100" d="M950,-20 C970,100 988,200 1000,300" style="animation-delay:4.1s"/>
+<path class="asm-h-v" pathLength="100" d="M870,215 Q930,240 1000,300" style="animation-delay:1.8s"/>
+<path class="asm-h-v" pathLength="100" d="M1120,400 Q1062,350 1000,300" style="animation-delay:2.7s"/>
+<path class="asm-h-v" pathLength="100" d="M900,410 Q962,362 1000,300" style="animation-delay:3.6s"/>
+<!-- Marchés -->
+<circle class="asm-h-mk" cx="962" cy="276" r="5" style="animation-delay:1.3s"/>
+<circle class="asm-h-mk" cx="1046" cy="322" r="5" style="animation-delay:1.42s"/>
+<circle class="asm-h-mk" cx="984" cy="346" r="5" style="animation-delay:1.54s"/>
+<circle class="asm-h-c" cx="1000" cy="300" r="9"/>
+<circle class="asm-h-p" cx="1000" cy="300" r="9"/>
+</svg><div class="w">
  <h1 tabindex="-1">Marchés de produits frais de N’Djamena</h1>
  <div class="grid kpi st" data-rv>
   <a href="#journee"><h2 class="k">Des vendeuses sans trésorerie</h2><p>Achats presque quotidiens, sans crédit formel.</p></a>
@@ -294,8 +398,7 @@ h1[tabindex="-1"]:focus{outline:none}
   <a href="#gouvernance"><h2 class="k">Des places sans titre</h2><p>Souvent louées à un particulier.</p></a>
   <a href="#options"><h2 class="k">Du stockage demandé</h2><p>Payé en espèces, à la nuit.</p></a>
  </div>
- <p class="hl" data-rv>Sur les 72 fiches vendeurs de l’enquête, <strong data-n="81.9" data-d="1" data-u=" %">81,9 %</strong> des étals sont tenus par des femmes et <strong data-n="45.8" data-d="1" data-u=" %">45,8 %</strong> des vendeuses ont été expulsées en deux ans. Faute de froid, <strong data-n="26.1" data-d="1" data-u=" %">26,1 %</strong> de la valeur de la marchandise se perd sur l’année, entre bradage et rejet. Aux étals, les ventes se règlent à <strong data-n="100" data-u=" %">100 %</strong> en espèces.</p>
- <p class="srcn">Rapport final de l’étude, p. 1, 18, 23 et 28 · fiches contrôlées sur des sites choisis : ce sont des tendances, pas des moyennes pour toute la ville.</p>
+ <p class="hl" data-rv><strong data-n="81.9" data-d="1" data-u=" %">81,9 %</strong> des étals sont tenus par des femmes, et <strong data-n="45.8" data-d="1" data-u=" %">45,8 %</strong> des vendeuses ont été expulsées en deux ans. Faute de froid, <strong data-n="26.1" data-d="1" data-u=" %">26,1 %</strong> de la valeur de la marchandise se perd sur l’année, entre bradage et rejet. Aux étals, les ventes se règlent à <strong data-n="100" data-u=" %">100 %</strong> en espèces.</p>
  <a class="go" href="#carte">Explorer la carte des marchés</a>
 </div></section>
 <div class="cont"><div class="w"><p>Votre marché n’est pas sur la carte ? Mairies, délégués, vendeuses, grossistes et transporteurs peuvent compléter AgroSouk.</p><a class="go" href="#contribuer">Ajouter une information</a></div></div>
@@ -333,18 +436,117 @@ h1[tabindex="-1"]:focus{outline:none}
   <div><b>Périphérie</b><h3>Koundoul, Linia, Gaoui</h3><p>Avec Loumia, Mandélia, Bougoumène, Djougoulier, Sao, Êtena, Ngonba, Toukra.</p></div>
   <div><b>Longue distance</b><h3>Lac Tchad, Nigeria, Cameroun</h3><p>Arrivages en sacs ; fruits camerounais toute l’année.</p></div>
  </div>
- <div class="grid modes">
-  <div><h3>Camion</h3><p>Lac Tchad, Cameroun, Nigeria. Prix au sac ou au voyage.</p></div>
-  <div><h3>Pick-up, taxi, tricycle</h3><p>Lots de tomate vers Dombolo et le marché central.</p></div>
-  <div><h3>Moto</h3><p>Périphérie et jardins vers le marché de 7 h, Taradona, Nguéli.</p></div>
-  <div><h3>Pousse-pousse</h3><p>Derniers mètres, du dépôt à l’étal.</p></div>
+ <div class="phs two" data-rv><figure class="pf"><img src="img/dechargement-bananes.webp" alt="Camion de bananes vertes déchargé en caisses de bois" width="1000" height="667" loading="lazy" decoding="async"><figcaption>Déchargement d’un camion de bananes.</figcaption></figure><figure class="pf"><img src="img/motos-chargees.webp" alt="Motos chargées de cartons et de sacs d’oranges dans une rue de marché" width="1000" height="667" loading="lazy" decoding="async"><figcaption>Motos chargées de cartons et de sacs d’oranges.</figcaption></figure></div>
+ <div class="grid modes" data-rv>
+  <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 56" class="asm asm-tk" aria-hidden="true" focusable="false">
+<style>
+.asm{color:var(--ink,#141414)}
+.asm-tk *{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.asm-tk .asm-tk-b{animation:asm-tk-bob 0.5s ease-in-out infinite alternate}
+.asm-tk .asm-tk-w{transform-box:fill-box;transform-origin:center;animation:asm-tk-spin 0.9s linear infinite}
+.asm-tk .asm-tk-g{stroke-dasharray:8 6;animation:asm-tk-road 0.9s linear infinite}
+@keyframes asm-tk-bob{to{transform:translateY(-1.2px)}}
+@keyframes asm-tk-spin{to{transform:rotate(360deg)}}
+@keyframes asm-tk-road{to{stroke-dashoffset:14}}
+.mo [data-rv]:not(.in) .asm *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.asm *{animation:none!important}}
+</style>
+<g class="asm-tk-b">
+<path d="M6 36V10h42v26"/>
+<path d="M20 10v26M34 10v26"/>
+<path d="M48 36V18h11l9 10v8"/>
+<path d="M52 22h6l5 6H52z"/>
+<path d="M6 36h62"/>
+</g>
+<g class="asm-tk-w"><circle cx="18" cy="43" r="7"/><path d="M18 38v10M13 43h10"/></g>
+<g class="asm-tk-w"><circle cx="59" cy="43" r="7"/><path d="M59 38v10M54 43h10"/></g>
+<path class="asm-tk-g" d="M2 53h76"/>
+</svg><h3>Camion</h3><p>Lac Tchad, Cameroun, Nigeria. Prix au sac ou au voyage.</p></div>
+  <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 56" class="asm asm-tc" aria-hidden="true" focusable="false">
+<style>
+.asm{color:var(--ink,#141414)}
+.asm-tc *{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.asm-tc .asm-tc-b{animation:asm-tc-bob 0.4s ease-in-out infinite alternate}
+.asm-tc .asm-tc-w{transform-box:fill-box;transform-origin:center;animation:asm-tc-spin 0.75s linear infinite}
+.asm-tc .asm-tc-g{stroke-dasharray:8 6;animation:asm-tc-road 0.75s linear infinite}
+@keyframes asm-tc-bob{to{transform:translateY(-1.2px)}}
+@keyframes asm-tc-spin{to{transform:rotate(360deg)}}
+@keyframes asm-tc-road{to{stroke-dashoffset:14}}
+.mo [data-rv]:not(.in) .asm *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.asm *{animation:none!important}}
+</style>
+<g class="asm-tc-b">
+<path d="M6 36V22h30v14"/>
+<path d="M6 29h30"/>
+<path d="M8 22a4.5 4.5 0 0 1 9 0M17 22a4.5 4.5 0 0 1 9 0M26 22a4.5 4.5 0 0 1 9 0"/>
+<path d="M36 36h18l6-14"/>
+<path d="M57 20h7"/>
+<path d="M40 28h10M45 28v8"/>
+</g>
+<path d="M60 22l4 21"/>
+<g class="asm-tc-w"><circle cx="16" cy="43" r="7"/><path d="M16 38v10M11 43h10"/></g>
+<g class="asm-tc-w"><circle cx="64" cy="43" r="7"/><path d="M64 38v10M59 43h10"/></g>
+<path class="asm-tc-g" d="M2 53h76"/>
+</svg><h3>Pick-up, taxi, tricycle</h3><p>Lots de tomate vers Dombolo et le marché central.</p></div>
+  <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 56" class="asm asm-mt" aria-hidden="true" focusable="false">
+<style>
+.asm{color:var(--ink,#141414)}
+.asm-mt *{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.asm-mt .asm-mt-b{animation:asm-mt-bob 0.3s ease-in-out infinite alternate}
+.asm-mt .asm-mt-w{transform-box:fill-box;transform-origin:center;animation:asm-mt-spin 0.6s linear infinite}
+.asm-mt .asm-mt-g{stroke-dasharray:8 6;animation:asm-mt-road 0.6s linear infinite}
+@keyframes asm-mt-bob{to{transform:translateY(-1.2px)}}
+@keyframes asm-mt-spin{to{transform:rotate(360deg)}}
+@keyframes asm-mt-road{to{stroke-dashoffset:14}}
+.mo [data-rv]:not(.in) .asm *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.asm *{animation:none!important}}
+</style>
+<g class="asm-mt-b">
+<path d="M16 43l14-11h16l16 11"/>
+<path d="M26 27h16"/>
+<path d="M30 32l-2-5M46 32l6-10"/>
+<path d="M48 20h8"/>
+<path d="M6 16h16v11H6z"/>
+<path d="M6 21.5h16"/>
+<path d="M14 27l2 5"/>
+</g>
+<path d="M52 22l10 21"/>
+<g class="asm-mt-w"><circle cx="16" cy="43" r="7"/><path d="M16 38v10M11 43h10"/></g>
+<g class="asm-mt-w"><circle cx="62" cy="43" r="7"/><path d="M62 38v10M57 43h10"/></g>
+<path class="asm-mt-g" d="M2 53h76"/>
+</svg><h3>Moto</h3><p>Périphérie et jardins vers le marché de 7 h, Taradona, Nguéli.</p></div>
+  <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 56" class="asm asm-pp" aria-hidden="true" focusable="false">
+<style>
+.asm{color:var(--ink,#141414)}
+.asm-pp *{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.asm-pp .asm-pp-b{animation:asm-pp-bob 0.7s ease-in-out infinite alternate}
+.asm-pp .asm-pp-w{transform-box:fill-box;transform-origin:center;animation:asm-pp-spin 1.4s linear infinite}
+.asm-pp .asm-pp-g{stroke-dasharray:8 6;animation:asm-pp-road 1.4s linear infinite}
+@keyframes asm-pp-bob{to{transform:translateY(-1.2px)}}
+@keyframes asm-pp-spin{to{transform:rotate(360deg)}}
+@keyframes asm-pp-road{to{stroke-dashoffset:14}}
+.mo [data-rv]:not(.in) .asm *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.asm *{animation:none!important}}
+</style>
+<g class="asm-pp-b">
+<path d="M14 30h50M14 30v-4M64 30v-4"/>
+<path d="M14 30L3 24"/>
+<path d="M20 30q-2-12 8-13q10 1 8 13"/>
+<path d="M26 17l2-3 2 3"/>
+<path d="M42 30q-2-12 8-13q10 1 8 13"/>
+<path d="M48 17l2-3 2 3"/>
+<path d="M40 30v2"/>
+</g>
+<g class="asm-pp-w"><circle cx="40" cy="42" r="9"/><path d="M40 35v14M33 42h14M35 37l10 10M35 47l10-10"/></g>
+<path class="asm-pp-g" d="M2 53h76"/>
+</svg><h3>Pousse-pousse</h3><p>Derniers mètres, du dépôt à l’étal.</p></div>
  </div>
  <div class="bars" id="bars" data-rv></div>
  <div class="grid ap2">
   <div data-rv><h3>Prix médians relevés au marché</h3>
    <p class="hh">Au kilo</p><div class="hb"><span>Oseille</span><i class="gr" style="width:39.5%"></i><b>306 FCFA</b></div><div class="hb"><span>Laitue</span><i class="gr" style="width:72.0%"></i><b>558 FCFA</b></div><div class="hb"><span>Banane</span><i class="gr" style="width:92.1%"></i><b>714 FCFA</b></div><div class="hb"><span>Tomate</span><i class="gr" style="width:93.2%"></i><b>722 FCFA</b></div><div class="hb"><span>Oignon</span><i class="gr" style="width:100.0%"></i><b>775 FCFA</b></div>
    <p class="hh">Au litre</p><div class="hb"><span>Huile d’arachide</span><i class="gr k" style="width:68.9%"></i><b>1 267 FCFA</b></div><div class="hb"><span>Beurre de karité</span><i class="gr k" style="width:100.0%"></i><b>1 840 FCFA</b></div>
-   <p class="srcn">Médianes de 50 relevés pesés valides sur les marchés urbains, du 2 au 5 décembre 2026 ; deux relevés seulement pour le karité, goyave non relevée (rapport, p. 25). En octobre 2026, le sac d’oignons est passé de 45 000 à 60 000 FCFA et la caisse de tomates du Lac Tchad de 40 000 à 50 000 FCFA (p. 28).</p>
+   <p class="srcn">Prix médians sur les marchés urbains. En octobre 2026, le sac d’oignons est passé de 45 000 à 60 000 FCFA et la caisse de tomates du Lac Tchad de 40 000 à 50 000 FCFA.</p>
   </div>
   <div data-rv><h3>Une année de marché</h3>
    <div class="sz">
@@ -353,7 +555,7 @@ h1[tabindex="-1"]:focus{outline:none}
     <div><span class="m">Juin à septembre</span><h4>Hivernage</h4><div class="rg"><i class="gu" style="bottom:65%;height:12.5%"></i><b class="avg" style="bottom:65.25%"></b></div><p class="v">Pertes de 26 à 31 %</p><p class="px">Pluies et inondations urbaines</p></div>
     <div><span class="m">Octobre</span><h4>Crue du Chari</h4><div class="rg"><span class="nc">non chiffré</span><b class="avg" style="bottom:65.25%"></b></div><p class="v">Pertes non chiffrées</p><p class="px">Prix : pic à 168</p></div>
    </div>
-   <p class="srcn">Barre rouge : part de la marchandise perdue ou bradée faute de froid. Pointillés : moyenne annuelle de 26,1 %. Indice des prix base 100 en décembre, moyenne annuelle 129,2 (rapport, p. 65 à 68).</p>
+   <p class="srcn">Barres vertes : part de la marchandise perdue ou bradée faute de froid. Pointillés : moyenne annuelle de 26,1 %. Indice des prix base 100 en décembre, moyenne annuelle 129,2.</p>
   </div>
  </div>
 <p class="also"><a class="go" href="#carte" data-vue="flux">Voir les flux sur la carte</a></p>
@@ -363,13 +565,125 @@ h1[tabindex="-1"]:focus{outline:none}
 <div class="page" id="journee">
 <section class="band"><div class="w">
  <h1 class="ph" tabindex="-1">La journée d’une vendeuse</h1>
- <div class="grid day">
-  <div><time>5 h</time><h3>Achat</h3><p>Chez le grossiste, pour un à trois jours.</p></div>
-  <div><time>6 h</time><h3>Moto-taxi</h3><p>À sa charge.</p><p class="c">250 à 2 000 FCFA</p></div>
-  <div><time>7 h</time><h3>Installation</h3><p>Table, sac au sol ou bord de voie.</p><p class="c">50 à 100 FCFA</p></div>
-  <div><time>7 h à 18 h</time><h3>Vente</h3><p>Au tas ou au koro, en espèces ; arrosage des feuilles.</p></div>
-  <div><time>Soir</time><h3>Invendus</h3><p>Revendus le lendemain, puis bradés : 100 FCFA deviennent 75 ou 50.</p></div>
+ <div class="grid day" data-rv>
+  <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="asm asm-ac" aria-hidden="true" focusable="false">
+<style>
+.asm{color:var(--ink,#141414)}
+.asm-ac *{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.asm-ac .asm-ac-s{transform-box:view-box;transform-origin:32px 56px;animation:asm-ac-drop 2.8s cubic-bezier(.2,.7,.2,1) infinite}
+.asm-ac .asm-ac-d{opacity:0;animation:asm-ac-dust 2.8s ease-out infinite}
+@keyframes asm-ac-drop{0%{transform:translateY(-16px);opacity:0}18%{transform:translateY(-16px);opacity:1}38%{transform:translateY(0) scaleY(.92)}48%,86%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes asm-ac-dust{0%,36%{opacity:0;transform:none}44%{opacity:1}62%,100%{opacity:0;transform:translateY(-3px)}}
+.mo [data-rv]:not(.in) .asm *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.asm *{animation:none!important}}
+</style>
+<g class="asm-ac-s">
+<path d="M17 56q-5-22 10-27h10q15 5 10 27z"/>
+<path d="M26 29l2-6h8l2 6"/>
+<path d="M29 23l3-5 3 5"/>
+<path d="M24 42h16"/>
+</g>
+<path class="asm-ac-d" d="M11 52l-5-2M53 52l5-2M13 47l-4-4M51 47l4-4"/>
+<path d="M6 58h52"/>
+</svg><time>5 h</time><h3>Achat</h3><p>Chez le grossiste, pour un à trois jours.</p></div>
+  <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 56" class="asm asm-mt" aria-hidden="true" focusable="false">
+<style>
+.asm{color:var(--ink,#141414)}
+.asm-mt *{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.asm-mt .asm-mt-b{animation:asm-mt-bob 0.3s ease-in-out infinite alternate}
+.asm-mt .asm-mt-w{transform-box:fill-box;transform-origin:center;animation:asm-mt-spin 0.6s linear infinite}
+.asm-mt .asm-mt-g{stroke-dasharray:8 6;animation:asm-mt-road 0.6s linear infinite}
+@keyframes asm-mt-bob{to{transform:translateY(-1.2px)}}
+@keyframes asm-mt-spin{to{transform:rotate(360deg)}}
+@keyframes asm-mt-road{to{stroke-dashoffset:14}}
+.mo [data-rv]:not(.in) .asm *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.asm *{animation:none!important}}
+</style>
+<g class="asm-mt-b">
+<path d="M16 43l14-11h16l16 11"/>
+<path d="M26 27h16"/>
+<path d="M30 32l-2-5M46 32l6-10"/>
+<path d="M48 20h8"/>
+<path d="M6 16h16v11H6z"/>
+<path d="M6 21.5h16"/>
+<path d="M14 27l2 5"/>
+</g>
+<path d="M52 22l10 21"/>
+<g class="asm-mt-w"><circle cx="16" cy="43" r="7"/><path d="M16 38v10M11 43h10"/></g>
+<g class="asm-mt-w"><circle cx="62" cy="43" r="7"/><path d="M62 38v10M57 43h10"/></g>
+<path class="asm-mt-g" d="M2 53h76"/>
+</svg><time>6 h</time><h3>Moto-taxi</h3><p>À sa charge.</p><p class="c">250 à 2 000 FCFA</p></div>
+  <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="asm asm-in" aria-hidden="true" focusable="false">
+<style>
+.asm{color:var(--ink,#141414)}
+.asm-in *{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.asm-in .asm-in-c{transform-box:view-box;transform-origin:32px 12px;animation:asm-in-open 3.6s cubic-bezier(.2,.7,.2,1) infinite}
+.asm-in .asm-in-t{transform-box:fill-box;transform-origin:50% 100%;animation:asm-in-pop 3.6s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes asm-in-open{0%{transform:scaleX(.08)}22%,84%{transform:none}100%{transform:scaleX(.08)}}
+@keyframes asm-in-pop{0%,24%{transform:scale(0)}40%,84%{transform:none}100%{transform:scale(0)}}
+.mo [data-rv]:not(.in) .asm *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.asm *{animation:none!important}}
+</style>
+<path class="asm-in-c" d="M10 20Q32 2 54 20q-5.5 4-11 0q-5.5 4-11 0q-5.5 4-11 0q-5.5 4-11 0"/>
+<path d="M32 12v28"/>
+<path d="M8 40h48M14 40l-4 16M50 40l4 16"/>
+<path class="asm-in-t" d="M13 40a5 5 0 0 1 10 0"/>
+<path class="asm-in-t" d="M41 40a5 5 0 0 1 10 0" style="animation-delay:.18s"/>
+</svg><time>7 h</time><h3>Installation</h3><p>Table, sac au sol ou bord de voie.</p><p class="c">50 à 100 FCFA</p></div>
+  <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="asm asm-ve" aria-hidden="true" focusable="false">
+<style>
+.asm{color:var(--ink,#141414)}
+.asm-ve *{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.asm-ve .asm-ve-n{animation:asm-ve-note 3.4s cubic-bezier(.2,.7,.2,1) infinite}
+.asm-ve .asm-ve-k{animation:asm-ve-hop 3.4s ease-in-out infinite}
+@keyframes asm-ve-note{0%{transform:translateX(14px);opacity:0}22%,55%{transform:none;opacity:1}75%,100%{transform:translate(-14px,14px);opacity:0}}
+@keyframes asm-ve-hop{0%,62%{transform:none}70%{transform:translateY(-4px)}78%,100%{transform:none}}
+.mo [data-rv]:not(.in) .asm *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.asm *{animation:none!important}}
+</style>
+<g class="asm-ve-n">
+<path d="M38 8h20v12H38z"/>
+<circle cx="48" cy="14" r="2.5"/>
+</g>
+<g class="asm-ve-k">
+<circle cx="24" cy="35" r="5"/>
+<circle cx="34" cy="35" r="5"/>
+<circle cx="29" cy="26.5" r="5"/>
+</g>
+<path d="M12 40h34l-5 13H17z"/>
+<path d="M8 58h48"/>
+</svg><time>7 h à 18 h</time><h3>Vente</h3><p>Au tas ou au koro, en espèces ; arrosage des feuilles.</p></div>
+  <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="asm asm-iv" aria-hidden="true" focusable="false">
+<style>
+.asm{color:var(--ink,#141414)}
+.asm-iv *{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.asm-iv text{fill:currentColor;stroke:none;font:600 15px var(--ttl,"Barlow Condensed","Arial Narrow",Arial,sans-serif);text-anchor:middle}
+.asm-iv .asm-iv-g{transform-box:view-box;transform-origin:20px 32px;animation:asm-iv-sw 3s ease-in-out infinite alternate}
+.asm-iv .asm-iv-a,.asm-iv .asm-iv-b{opacity:0}
+.asm-iv .asm-iv-a{animation:asm-iv-a 6s infinite}
+.asm-iv .asm-iv-b{animation:asm-iv-b 6s infinite}
+.asm-iv .asm-iv-c{animation:asm-iv-c 6s infinite}
+.asm-iv .asm-iv-m{animation:asm-iv-moon 6s ease-in-out infinite}
+@keyframes asm-iv-sw{from{transform:rotate(-5deg)}to{transform:rotate(3deg)}}
+@keyframes asm-iv-a{0%{opacity:0;transform:translateY(-3px)}4%,28%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(3px)}}
+@keyframes asm-iv-b{0%,33%{opacity:0;transform:translateY(-3px)}37%,61%{opacity:1;transform:none}66%,100%{opacity:0;transform:translateY(3px)}}
+@keyframes asm-iv-c{0%,66%{opacity:0;transform:translateY(-3px)}70%,95%{opacity:1;transform:none}100%{opacity:0;transform:translateY(3px)}}
+@keyframes asm-iv-moon{0%,30%{opacity:.15}70%,95%{opacity:1}100%{opacity:.15}}
+.mo [data-rv]:not(.in) .asm *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.asm *{animation:none!important}}
+</style>
+<path class="asm-iv-m" d="M53 3a7 7 0 1 0 7 10a5.5 5.5 0 0 1-7-10z"/>
+<path d="M20 32Q11 16 3 13"/>
+<g class="asm-iv-g">
+<path d="M10 32l12-12h32v24H22z"/>
+<circle cx="20" cy="32" r="2.5"/>
+<text class="asm-iv-a" x="38" y="37.5">100</text>
+<text class="asm-iv-b" x="38" y="37.5">75</text>
+<text class="asm-iv-c" x="38" y="37.5">50</text>
+</g>
+</svg><time>Soir</time><h3>Invendus</h3><p>Revendus le lendemain, puis bradés : 100 FCFA deviennent 75 ou 50.</p></div>
  </div>
+ <div class="phs two" data-rv><figure class="pf"><img src="img/etal-aubergines.webp" alt="Aubergines, poivrons et carottes posés sur une toile au sol, vendeurs accroupis" width="1000" height="667" loading="lazy" decoding="async"><figcaption>Étal au sol : aubergines, poivrons, carottes.</figcaption></figure><figure class="pf"><img src="img/oranges-perdues.webp" alt="Oranges tombées au sol ramassées à la main" width="1000" height="667" loading="lazy" decoding="async"><figcaption>Oranges tombées d’un chargement, ramassées au sol.</figcaption></figure></div>
  <div class="grid jr">
   <div data-rv><h3>Présence sur l’étal</h3>
    <div class="vb">
@@ -378,7 +692,7 @@ h1[tabindex="-1"]:focus{outline:none}
     <div><b data-n="59.2" data-d="1" data-u=" %">59,2 %</b><i class="gu" style="height:59.2%"></i><span>13-16 h</span></div>
     <div><b data-n="10.2" data-d="1" data-u=" %">10,2 %</b><i class="gu" style="height:10.2%"></i><span>Après 16 h</span></div>
    </div>
-   <p class="srcn">Part des vendeuses présentes sur leur étal, 49 questionnaires (rapport, p. 21). Après 16 h, les invendus sont bradés faute de froid.</p>
+   <p class="srcn">Part des vendeuses présentes sur leur étal. Après 16 h, les invendus sont bradés faute de froid.</p>
   </div>
   <div data-rv><h3>Aller chercher la marchandise</h3>
    <ul class="facts">
@@ -387,7 +701,6 @@ h1[tabindex="-1"]:focus{outline:none}
     <li><b>1 094 FCFA</b> par trajet et <b>29,3 minutes</b> entre domicile et marché</li>
     <li>Invendu au prix normal : <b>17,6 %</b> du stock la veille, <b>24,1 %</b> sur trois jours</li>
    </ul>
-   <p class="srcn">Rapport, p. 21.</p>
   </div>
  </div>
 </div></section>
@@ -398,10 +711,10 @@ h1[tabindex="-1"]:focus{outline:none}
    <p class="big"><strong data-n="4907" data-u=" FCFA">4 907 FCFA</strong>de coûts, soit 32,7 % de ses ventes.</p>
    <div class="stk gr" role="img" aria-label="Pertes 3 915 FCFA, transport 691 FCFA, frais de site 301 FCFA"><i style="flex:3915;background:var(--red)"></i><i style="flex:691;background:var(--ink)"></i><i style="flex:301;background:#9a9a9a"></i></div>
    <ul class="lg"><li><b style="background:var(--red)"></b>Pertes de valeur, entre bradage et rejet : <strong>3 915 FCFA</strong>, soit 79,8 % des coûts</li><li><b style="background:var(--ink)"></b>Transport pour s’approvisionner : <strong>691 FCFA</strong></li><li><b style="background:#9a9a9a"></b>Frais de site : <strong>301 FCFA</strong></li></ul>
-   <p class="srcn">Moyenne sur l’année, avec 26,1 % de pertes. Pendant la canicule de mai, les pertes seules montent à 5 400 FCFA par jour, 42,6 % des ventes (rapport, p. 23).</p>
+   <p class="srcn">Moyenne sur l’année, avec 26,1 % de pertes. Pendant la canicule de mai, les pertes seules montent à 5 400 FCFA par jour, 42,6 % des ventes.</p>
   </div>
   <div data-rv><h3>Pourquoi la marchandise se perd</h3><div class="hb"><span>Chaleur</span><i class="gr" style="width:100.0%"></i><b>63,0 %</b></div><div class="hb"><span>Manque de clients</span><i class="gr" style="width:96.7%"></i><b>60,9 %</b></div><div class="hb"><span>Pas de stockage</span><i class="gr" style="width:65.6%"></i><b>41,3 %</b></div><div class="hb"><span>Transport</span><i class="gr" style="width:51.7%"></i><b>32,6 %</b></div><div class="hb"><span>Manipulation</span><i class="gr" style="width:41.4%"></i><b>26,1 %</b></div>
-   <p class="srcn">Causes citées par 46 vendeuses, plusieurs réponses possibles (rapport, p. 21).</p>
+   <p class="srcn">Plusieurs réponses possibles.</p>
   </div>
  </div>
 </div></section>
@@ -419,7 +732,6 @@ h1[tabindex="-1"]:focus{outline:none}
   <div><h3>Ce que les vendeuses disent recevoir</h3><div class="hb"><span>« Rien »</span><i class="gr" style="width:65.2%"></i><b>65,2 %</b></div><div class="hb"><span>Vendent hors marché</span><i class="gr" style="width:61.1%"></i><b>61,1 %</b></div><p class="gsub">Pour 301 FCFA de charges par jour en moyenne.</p></div>
   <div><h3>Ce que coûte une place par jour</h3><div class="hb"><span>Louée à un particulier</span><i class="gr" style="width:100%"></i><b>666 FCFA</b></div><div class="hb"><span>Forfait du pôle pilote</span><i class="gr k" style="width:30%"></i><b>200 FCFA</b></div><p class="gsub">Soit 3,3 fois plus cher.</p></div>
  </div>
- <p class="srcn">Rapport, p. 1 et 23 · 72 fiches vendeurs, dont 46 détaillées et 11 vendeuses qui paient un particulier.</p>
 <p class="also"><a class="go" href="#carte" data-vue="gestion">Voir la gestion sur la carte</a></p>
 </div></section>
 <div class="next"><div class="w"><a class="go" href="#options">Les options d’intervention</a></div></div>
@@ -427,14 +739,48 @@ h1[tabindex="-1"]:focus{outline:none}
 <div class="page" id="options">
 <section class="band"><div class="w">
  <h1 class="ph" tabindex="-1">Options d’intervention</h1>
- <div class="grid op">
+ <div class="phs two" data-rv><figure class="pf"><img src="img/magasin-tomates.webp" alt="Vendeuses dans un magasin en tôle, bassines de tomates au sol" width="667" height="1000" loading="lazy" decoding="async"><figcaption>Magasin en tôle où les vendeuses gardent leurs tomates.</figcaption></figure><figure class="pf"><img src="img/vente-sous-arbres.webp" alt="Vendeuses de tomates installées au sol sous des arbres" width="1000" height="667" loading="lazy" decoding="async"><figcaption>Vente au sol, sous les arbres.</figcaption></figure></div>
+<div class="grid op" data-rv>
   <div><b>S0</b><h3>Statu quo</h3><p>Clientèle captée aux abords.</p><p class="v">Pertes, déplacements répétés</p></div>
   <div><b>S1</b><h3>Espace neuf</h3><p>Répond au manque de place.</p><p class="v">Ardep Timan : hangar en partie délaissé</p></div>
   <div><b>S2</b><h3>Espace réaménagé</h3><p>Avant-projet de 1 500 places à Dombolo.</p><p class="v">Risque de sous-location</p></div>
-  <div><b>S3</b><h3>Services mutualisés</h3><p>Stockage de nuit hors réseau, ombrage, eau.</p><p class="v">Levier le plus immédiat</p></div>
+  <div><b>S3</b><h3>Services mutualisés</h3><p>Stockage de nuit hors réseau, ombrage, eau.</p><p class="v">Levier le plus immédiat</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" class="asm asm-s3" aria-hidden="true" focusable="false">
+<style>
+.asm{color:var(--ink,#141414)}
+.asm-s3 *{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.asm-s3 .asm-s3-sr{transform-box:view-box;transform-origin:40px 34px;animation:asm-s3-rot 24s linear infinite}
+.asm-s3 .asm-s3-sc{animation:asm-s3-glow 3s ease-in-out infinite alternate}
+.asm-s3 .asm-s3-l{stroke-dasharray:3 9;animation:asm-s3-beam 1.2s linear infinite}
+.asm-s3 .asm-s3-e{stroke-width:5;stroke-dasharray:.01 199.99;stroke-dashoffset:4;animation:asm-s3-go 1.8s linear infinite}
+.asm-s3 .asm-s3-x{transform-box:view-box;transform-origin:192px 82px;animation:asm-s3-rot 18s linear infinite}
+.asm-s3 .asm-s3-w{animation:asm-s3-wave 2.4s ease-out infinite}
+@keyframes asm-s3-rot{to{transform:rotate(360deg)}}
+@keyframes asm-s3-glow{from{opacity:.55}to{opacity:1}}
+@keyframes asm-s3-beam{to{stroke-dashoffset:-12}}
+@keyframes asm-s3-go{from{stroke-dashoffset:4}to{stroke-dashoffset:-100}}
+@keyframes asm-s3-wave{0%{opacity:0;transform:translateX(-4px)}30%{opacity:1}100%{opacity:0;transform:translateX(6px)}}
+.mo [data-rv]:not(.in) .asm *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.asm *{animation:none!important}}
+</style>
+<circle class="asm-s3-sc" cx="40" cy="34" r="12"/>
+<g class="asm-s3-sr"><path d="M40 13v-6M40 55v6M19 34h-6M61 34h6M25.2 19.2l-4.3-4.3M54.8 48.8l4.3 4.3M25.2 48.8l-4.3 4.3M54.8 19.2l4.3-4.3"/></g>
+<path class="asm-s3-l" d="M54 48l22 16M44 52l16 26"/>
+<path d="M70 72l48-14 14 30-48 14z"/>
+<path d="M94 65l14 30M77 87l48-14"/>
+<path d="M108 95v37M98 132h20"/>
+<path d="M108 110c24 0 30 10 52 10" opacity=".4"/>
+<path class="asm-s3-e" pathLength="100" d="M108 110c24 0 30 10 52 10"/>
+<path d="M160 132V72h64v60"/>
+<path d="M156 72h72"/>
+<path d="M178 132V96h28v36M200 112v6"/>
+<g class="asm-s3-x"><path d="M192 76v12M186.8 79l10.4 6M186.8 85l10.4-6"/></g>
+<path class="asm-s3-w" d="M230 92q4 6 0 12"/>
+<path class="asm-s3-w" d="M230 108q4 6 0 12" style="animation-delay:.8s"/>
+<path d="M8 132h224"/>
+</svg></div>
  </div>
  <div class="rule"><div><strong>Deux redevances</strong><p>La place d’un côté, le service de l’autre.</p></div><div><strong>Recettes affectées</strong><p>Une part pour l’entretien du site.</p></div><div><strong>Espèces d’abord</strong><p>Mobile money testé, pas imposé.</p></div></div>
- <div class="cmp" data-rv><div class="cmph"><h3>Ce que produit chaque option</h3><div class="tg" id="cmp-tg" role="group" aria-label="Choisir l’indicateur"></div></div><p class="cmpd" id="cmp-d"></p><div id="cmp-rows"></div><p class="srcn">Investissements comparables : S1 161,57 M FCFA, S2 161,60 M FCFA, S3 166,40 M FCFA. Le portefeuille Tandem (325,57 M FCFA) associe un pôle neuf, un espace réaménagé et deux modules de froid solaire ; c’est l’option que recommande le rapport (p. 42 à 47).</p></div>
+ <div class="cmp" data-rv><div class="cmph"><h3>Ce que produit chaque option</h3><div class="tg" id="cmp-tg" role="group" aria-label="Choisir l’indicateur"></div></div><p class="cmpd" id="cmp-d"></p><div id="cmp-rows"></div><p class="srcn">Investissements comparables : S1 161,57 M FCFA, S2 161,60 M FCFA, S3 166,40 M FCFA. Le portefeuille Tandem (325,57 M FCFA) associe un pôle neuf, un espace réaménagé et deux modules de froid solaire ; c’est l’option que recommande l’étude.</p></div>
 <p class="also"><a class="go" href="#carte" data-vue="cons">Voir la conservation sur la carte</a></p>
 </div></section>
 <div class="next"><div class="w"><a class="go" href="#contribuer">Compléter AgroSouk</a></div></div>
@@ -457,6 +803,57 @@ h1[tabindex="-1"]:focus{outline:none}
   </div>
   <div class="pick"><p id="c-pickt">Touchez la carte pour placer le lieu</p><svg class="map" id="pmap" role="group" aria-label="Carte pour placer le lieu signalé ; sans souris, utilisez la liste des repères en dessous"></svg><p class="cnt" id="c-pos">Aucun lieu placé.</p><button type="button" class="gps" id="c-gps">Utiliser la position de mon téléphone</button><p class="cnt">La position sert seulement à placer le lieu ou à mesurer la distance au marché choisi.</p><label for="c-rep" style="margin-top:12px">Ou placer le lieu près d’un repère</label><select id="c-rep"><option value="">Choisir un marché proche</option></select><p class="ctl" id="c-ctl" aria-live="polite"></p></div>
  </form>
+ <div class="hows" data-rv><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="asm asm-c1" aria-hidden="true" focusable="false">
+<style>
+.asm{color:var(--ink,#141414)}
+.asm-c1 *{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.asm-c1 .asm-c1-d{animation:asm-c1-up 6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes asm-c1-up{0%,6%{transform:none;opacity:1}26%{transform:translateY(-22px);opacity:0}27%{transform:translateY(6px);opacity:0}36%,100%{transform:none;opacity:1}}
+.mo [data-rv]:not(.in) .asm *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.asm *{animation:none!important}}
+</style>
+<path d="M20 6h24a3 3 0 0 1 3 3v46a3 3 0 0 1-3 3H20a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/>
+<path d="M29 52h6"/>
+<g class="asm-c1-d">
+<path d="M24 16h16v22H24z"/>
+<path d="M28 22h8M28 27h8M28 32h5"/>
+</g>
+</svg><span>Fiche envoyée</span></div><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="asm asm-c2" aria-hidden="true" focusable="false">
+<style>
+.asm{color:var(--ink,#141414)}
+.asm-c2 *{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.asm-c2 .asm-c2-k{animation:asm-c2-chk 6s cubic-bezier(.2,.7,.2,1) infinite}
+.asm-c2 .asm-c2-r{transform-box:fill-box;transform-origin:center;animation:asm-c2-pop 6s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes asm-c2-chk{0%,38%{stroke-dasharray:100 100;stroke-dashoffset:100}52%,94%{stroke-dasharray:100 100;stroke-dashoffset:0}100%{stroke-dasharray:100 100;stroke-dashoffset:100}}
+@keyframes asm-c2-pop{0%,33%{transform:scale(.6);opacity:0}42%,94%{transform:none;opacity:1}100%{transform:scale(.6);opacity:0}}
+.mo [data-rv]:not(.in) .asm *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.asm *{animation:none!important}}
+</style>
+<path d="M12 6h22l10 10v20"/>
+<path d="M12 6v48h20"/>
+<path d="M34 6v10h10"/>
+<path d="M18 22h12M18 29h18M18 36h14"/>
+<circle class="asm-c2-r" cx="45" cy="46" r="12"/>
+<path class="asm-c2-k" pathLength="100" d="M39.5 46.5l4 4 7.5-8.5"/>
+</svg><span>Fiche vérifiée</span></div><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="asm asm-c3" aria-hidden="true" focusable="false">
+<style>
+.asm{color:var(--ink,#141414)}
+.asm-c3 *{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.asm-c3 .asm-c3-p{animation:asm-c3-drop 6s cubic-bezier(.3,.9,.3,1.2) infinite}
+.asm-c3 .asm-c3-r{transform-box:fill-box;transform-origin:center;opacity:0;animation:asm-c3-ring 6s ease-out infinite}
+@keyframes asm-c3-drop{0%,66%{transform:translateY(-18px);opacity:0}76%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes asm-c3-ring{0%,75%{transform:scale(.4);opacity:0}78%{opacity:1}94%,100%{transform:scale(1.6);opacity:0}}
+.mo [data-rv]:not(.in) .asm *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.asm *{animation:none!important}}
+</style>
+<path d="M6 18l15-6 22 6 15-6v38l-15 6-22-6-15 6z"/>
+<path d="M21 12v38M43 18v38"/>
+<ellipse class="asm-c3-r" cx="32" cy="42" rx="8" ry="3"/>
+<g class="asm-c3-p">
+<path d="M32 42c-6.5-7.5-10-12.5-10-17a10 10 0 0 1 20 0c0 4.5-3.5 9.5-10 17z"/>
+<circle cx="32" cy="25" r="3.5"/>
+</g>
+</svg><span>Repère sur la carte</span></div></div>
  <p class="how">Chaque fiche envoyée est vérifiée par l’administrateur avant d’apparaître sur la carte.</p>
  <div id="c-off" class="emp" hidden>Le formulaire s’ouvrira dès que le site sera relié à sa feuille de suivi.</div>
 </div></section>
@@ -465,7 +862,16 @@ h1[tabindex="-1"]:focus{outline:none}
 <div class="page" id="marches">
 <section class="band"><div class="w">
  <h1 class="ph" tabindex="-1">Les marchés</h1>
- <div class="grid mgrid" id="mgrid"></div>
+ <div class="mkey" id="mkey" data-rv></div>
+ <div class="mx">
+  <div class="mxmap"><svg class="map" id="mxmap" role="img" aria-label="Position des huit marchés de l’étude"></svg><p class="mxh">Survolez une fiche ou un point pour les relier.</p></div>
+  <div class="mcards" id="mgrid"></div>
+ </div>
+ <div class="phs" data-rv>
+  <figure class="pf" data-id="central"><img src="img/marche-central-porte-sud.webp" alt="Porte sud du marché central de N’Djamena, parasols et clients devant l’entrée" width="1000" height="486" loading="lazy" decoding="async"><figcaption>Marché central, porte sud. Photo Korom10, <a href="https://commons.wikimedia.org/wiki/File:March%C3%A9_central_de_N%27djamena.jpg">CC BY 4.0</a>, Wikimedia Commons.</figcaption></figure>
+  <figure class="pf" data-id="walia"><img src="img/marche-walia-inonde.webp" alt="Marché de Walia entouré d’eau après une inondation" width="1000" height="750" loading="lazy" decoding="async"><figcaption>Marché de Walia inondé, juin 2026. Photo Dreoindji Ines Service, <a href="https://commons.wikimedia.org/wiki/File:March%C3%A9_de_Walia.jpg">domaine public</a>, Wikimedia Commons.</figcaption></figure>
+  <figure class="pf"><img src="img/rue-marche-tomates.webp" alt="Allée de marché avec tas de tomates au sol et clients sous des parasols" width="1000" height="667" loading="lazy" decoding="async"><figcaption>Allée de marché, tomates vendues au tas.</figcaption></figure>
+ </div>
  <h2 class="sub">Par commune</h2>
  <div class="cgrid" id="cgrid"></div>
  <div class="obs" id="obs"></div>
@@ -526,7 +932,7 @@ h1[tabindex="-1"]:focus{outline:none}
   <div><h3>Collecte</h3><p>Questionnaires vendeurs, consommateurs, producteurs, transporteurs et transformatrices ; fiches de site ; entretiens et groupes. Saisie en ville du 2 au 5 décembre 2026, visites en périphérie les 9 et 10 décembre : 319 fiches, 12 fiches de transformatrices et 8 fiches de marché (rapport, p. 4). Chaque information porte sa source et sa date : « enquête » pour l’étude, « contribution validée » pour les fiches envoyées ensuite.</p></div>
   <div><h3>Prudence</h3><p>Les chiffres affichés viennent du rapport final, après contrôle qualité des fiches. Ils décrivent des tendances sur des sites choisis et ne valent pas pour toute la ville (rapport, p. 4). Les montants de la carte viennent des fiches et des actes municipaux. Aucun point individuel de personne enquêtée sur la carte. Directions des flux extérieurs et couronnes indicatives ; le déploiement 2027-2031 est une projection.</p></div>
   <div><h3>Relever un prix</h3><ol style="margin:0;padding-left:18px;font-size:14px"><li>Un même produit, de la qualité la moins chère.</li><li>L’unité locale (tas, koro, sac…) et, si possible, son poids.</li><li>Trois ou quatre prix, chez des vendeuses différentes.</li><li>L’heure du relevé, de préférence le matin.</li></ol><p style="margin-top:8px">Le site retient le prix du milieu (la médiane) et garde les autres dans la feuille.</p></div>
-  <div><h3>Sources</h3><ul><li>Fiches des huit marchés et fiches transport, déc. 2026</li><li>Annexe fiscale 2026, arrêté n° 102</li><li>N’Djamena 2040, projet PILIER</li><li>Avant-projet du marché Dombolo</li><li>Rapport final de mission sur les pôles de distribution agroalimentaire de N’Djamena (DDC, décembre 2026) : les pages sont citées sous chaque graphique</li><li>Données publiées : téléchargeables depuis la carte, vue par vue</li></ul></div>
+  <div><h3>Sources</h3><ul><li>Fiches des huit marchés et fiches transport, déc. 2026</li><li>Annexe fiscale 2026, arrêté n° 102</li><li>N’Djamena 2040, projet PILIER</li><li>Avant-projet du marché Dombolo</li><li>Rapport final de mission sur les pôles de distribution agroalimentaire de N’Djamena (DDC, décembre 2026)</li><li>Données publiées : téléchargeables depuis la carte, vue par vue</li><li>Photographies : équipe de terrain de l’étude ; marché central, Korom10 (CC BY 4.0) ; marché de Walia, Dreoindji Ines Service (domaine public), via Wikimedia Commons</li></ul></div>
   <div><h3>Protection des personnes</h3><ul><li>Les points de vente hors marché ne sont jamais montrés un par un : ils sont regroupés par zones d’environ 600 mètres, et une zone n’apparaît qu’à partir de trois fiches.</li><li>Les noms et téléphones des contributeurs ne quittent jamais la feuille de suivi. Ils ne sont gardés qu’avec l’accord de la personne, puis effacés après la durée annoncée.</li><li>La fonction d’un contributeur n’est affichée que si l’administrateur l’a vérifiée.</li><li>Chaque validation garde le nom de la personne qui valide et la date.</li><li>Communes : tracé indicatif, non officiel (points centraux OpenStreetMap, quartiers documentés, fiches de marché ; contour de la ville d’après les districts sanitaires)</li></ul></div>
  </div>
 </div></section>
@@ -567,8 +973,10 @@ const M=[
 ];
 M.forEach(m=>{m.t=zoneOf(m.la,m.lo);m.z=m.a||m.t;m.x=m.a&&m.t&&m.a!==m.t});
 /* Origines placées : position à l'intérieur du cadre ou ancre au bord (direction indicative) */
-const O={'Lac Tchad':[560,10],'Gaoui':[930,30],'Koundoul':[995,600],'Mandélia':[930,690],'Toukra':[760,690],'Cameroun':[5,420],'Nigeria':[5,480],'Farcha Mara':[60,10],'Nguéli':null,'Jardins de Walia':null};
-const MD={'Camion':['#141414',5,''],'Pick-up':['#555',4,''],'Taxi':['#555',4,''],'Tricycle':['#12502B',4,''],'Moto':['#1F7A44',3,''],'Pousse-pousse':['#1F7A44',3,'7 6'],'Non relevé':['#9a9a9a',2,'3 5']};
+/* Origines. Dans le cadre : coordonnées (Gaoui). Hors cadre : point du bord dans la direction du lieu (Koundoul, Mandélia, Toukra, Linia, lac Tchad à Bol). Farcha Mara, Nigeria : direction indicative. Loumia et Êtena : pas de position connue, non tracés. */
+const O={'Lac Tchad':[415,10],'Gaoui':[947,28],'Linia':[995,461],'Koundoul':[733,690],'Mandélia':[671,690],'Toukra':[793,690],'Cameroun':[300,455],'Nigeria':[5,420],'Farcha Mara':[60,10]};
+const OM={'Nguéli':'ngueli','Jardins de Walia':'walia'},NOCHIP={'Cameroun':1};
+const MD={'Camion':['#141414',5,''],'Pick-up':['#555',4,''],'Taxi':['#555',4,''],'Tricycle':['#12502B',4,''],'Moto':['#1F7A44',3,''],'Pousse-pousse':['#1F7A44',3,'7 6'],'Non relevé':['#a3a3a3',1.5,'2 5']};
 const F=[
  ['Lac Tchad','dembe',['Camion'],[0],'Fiche transport'],
  ['Loumia','taradona',['Moto'],[0],'Fiche transport'],
@@ -596,7 +1004,7 @@ const $=id=>document.getElementById(id);
 const fill=k=>k==='Cameroun'?'var(--ld16)':['var(--ld6)','var(--ld11)','var(--ld9)','var(--ld5)','var(--ld3)'][Object.keys(Z.z).indexOf(k)%5]
 function base(sel){let s='';for(const [k,v] of Object.entries(Z.z)){const hi=sel&&sel===k;s+=`<path class="z" d="${v.d}" style="fill:${hi?'var(--ld14)':fill(k)}"/><text class="zl" x="${v.c[0]}" y="${v.c[1]}" text-anchor="middle">${k==='Cameroun'?'Cameroun':esc(k)}</text>`}return s}
 const mcol=m=>m.g==='m'?'#1F7A44':m.g==='i'?'#fff':m.g==='d'?'#6b6b6b':'#141414';
-function origPt(o){return ORL[o]?xy(ORL[o][0],ORL[o][1]):O[o]||null}
+function origPt(o){return O[o]||null}
 function flows(){return F.concat(C.filter(c=>c.type==='flux').map(c=>({o:c.d.origine,d:c.d.dest,m:[c.d.mode||'Non relevé'],p:[pc(c.d.produit)],s:'Contribution validée',lat:c.lat,lng:c.lng,date:c.date,profil:c.profil})))
  .filter(f=>(!S.mode||f.m.includes(S.mode))&&(!S.orig||f.o===S.orig)&&(S.prod===''||f.p.includes(S.prod))&&(!S.zone||(M.find(m=>m.id===f.d)||{}).z===S.zone))}
 function mks(){return M.filter(m=>(!S.zone||m.z===S.zone)&&(S.vue==='flux'||!m.dep))}
@@ -605,33 +1013,51 @@ function contribs(){return C.filter(c=>c.type!=='flux'&&c.type!=='maj'&&c.type!=
 function draw(){
  const svg=$('map');svg.setAttribute('viewBox',`0 0 ${W} ${HH}`);
  if(S.vue==='cour'){svg.innerHTML=cour();legend();count();fx(svg);return}
- let s='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>'+(S.vue==='phase'?basePh():base(S.zone));
+ let s='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>'+(S.vue==='phase'?basePh():base(S.zone));
  if(S.vue==='hm'){HM.forEach(([la,lo,n])=>{const [x1,y1]=xy(la+.003,lo-.003),[x2,y2]=xy(la-.003,lo+.003);s+=`<rect x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" fill="#1F7A44" opacity="${n>=10?.85:n>=5?.55:.3}"/>`})}
- if(S.vue==='flux'){const seen={};const ch={};
-  flows().forEach((f,i)=>{const a=origPt(f.o);const m=M.find(x=>x.id===f.d);if(!a||!m)return;const b=xy(m.la,m.lo);const k=f.o+f.d;seen[k]=(seen[k]||0)+1;
-   f.m.forEach((md,j)=>{const [c,w,da]=MD[md]||MD['Non relevé'];const off=(j-(f.m.length-1)/2)*16+(seen[k]-1)*8;const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;const cx=mx-dy/L*(30+off),cy=my+dx/L*(30+off);
-    s+=`<path class="fx" d="M${a[0]},${a[1]}Q${cx},${cy} ${b[0]},${b[1]}" stroke="${c}" stroke-width="${w}" ${da?`stroke-dasharray="${da}"`:''} marker-end="url(#ar)" data-f="${i}" style="--i:${i}"><title>${esc(f.o)} → ${esc(m.n)} · ${esc(md)}</title></path>`+(md==='Non relevé'?'':`<path class="fp" d="M${a[0]},${a[1]}Q${cx},${cy} ${b[0]},${b[1]}" stroke-width="${Math.max(w-1,2)}"/>`)});
-   if(O[f.o]&&!ch[f.o]){ch[f.o]=1;s+=chip(f.o,a[0],a[1])}});
+ let P=null,obs=[];const pos=id=>P&&P.find(p=>p.m.id===id);
+ if(S.vue!=='contrib'&&S.vue!=='phase'){P=layout(mks());P.forEach(p=>obs.push({cx:p.x,cy:p.y,r:p.r+3}))}
+ if(S.vue==='flux'){const seen={},segs=[],orig={};let miss=0,drawn=0;
+  const hl=P.some(p=>p.m.id===S.sel)&&flows().some(f=>f.d===S.sel)?S.sel:'';
+  flows().forEach((f,i)=>{const t=pos(f.d);if(!t)return;let a,tr=0;
+   if(OM[f.o]&&pos(OM[f.o])){const q=pos(OM[f.o]);a=[q.x,q.y];tr=q.r+4}else a=origPt(f.o);
+   if(!a){miss++;return}drawn++;const b=[t.x,t.y];const k=f.o+'>'+f.d;seen[k]=(seen[k]||0)+1;
+   if(!OM[f.o]&&!orig[f.o])orig[f.o]=a;
+   const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+   const sg=Math.hypot(mx+nx*30-500,my+ny*30-350)>=Math.hypot(mx-nx*30-500,my-ny*30-350)?1:-1,bul=Math.min(30,L*.18);
+   f.m.forEach((md,j)=>{const [c,w,da]=MD[md]||MD['Non relevé'];const off=(j-(f.m.length-1)/2)*7+(seen[k]-1)*7;
+    const cx=mx+nx*(bul*sg+off),cy=my+ny*(bul*sg+off);
+    let ux=b[0]-cx,uy=b[1]-cy,ul=Math.hypot(ux,uy)||1;const e=[b[0]-ux/ul*(t.r+5),b[1]-uy/ul*(t.r+5)];
+    let sx=cx-a[0],sy=cy-a[1],sl=Math.hypot(sx,sy)||1;const st=[a[0]+sx/sl*tr,a[1]+sy/sl*tr];
+    const d=`M${st[0].toFixed(1)},${st[1].toFixed(1)}Q${cx.toFixed(1)},${cy.toFixed(1)} ${e[0].toFixed(1)},${e[1].toFixed(1)}`;
+    segs.push({d,c,w,da,i,md,f,n:t.m.n,on:!hl||f.d===hl||f.o==='Nguéli'&&hl==='ngueli'})})});
+  segs.sort((x,y)=>(x.md==='Non relevé'?0:1)-(y.md==='Non relevé'?0:1)||(x.on?1:0)-(y.on?1:0)||x.w-y.w);
+  segs.forEach(g=>{s+=`<path class="fx${g.on?'':' dim'}" d="${g.d}" stroke="${g.c}" stroke-width="${g.w}" ${g.da?`stroke-dasharray="${g.da}"`:''} marker-end="url(#ar)" data-f="${g.i}" style="--i:${g.i}"><title>${esc(g.f.o)} → ${esc(g.n)} · ${esc(g.md)}</title></path>`+(g.on&&hl&&g.md!=='Non relevé'?`<path class="fp" d="${g.d}" stroke-width="${Math.max(g.w-1,2)}"/>`:'')});
+  const cl=[];Object.entries(orig).forEach(([o,a])=>{s+=`<circle class="od" cx="${a[0]}" cy="${a[1]}" r="${4*SC()}"/>`;if(!NOCHIP[o])cl.push({t:o,x:a[0],y:a[1]})});
+  if(pos('walia')&&flows().some(f=>f.o==='Jardins de Walia')){const q=pos('walia');cl.push({t:'Jardins de Walia',x:q.x,y:q.y,lead:q.r})}
+  S.fl={drawn,miss};s+='\u0001'+chipsPlaced(cl,obs)+'\u0001';
  }
  if(S.vue==='contrib'||S.vue==='gestion'){contribs().forEach((c,i)=>{const [x,y]=xy(c.lat,c.lng);s+=`<g class="ct" data-c="${i}" tabindex="0" role="button" aria-label="${esc(c.nom||'Contribution')}"><rect x="${x-9}" y="${y-9}" width="18" height="18" transform="rotate(45 ${x} ${y})" fill="${S.vue==='contrib'?'#1F7A44':'#fff'}" stroke="#141414" stroke-width="3"/></g>`})}
  if(S.vue==='phase'){s+=phMk()}
- else if(S.vue!=='contrib'){mks().forEach((m,i)=>{const [x,y]=xy(m.la,m.lo);let col=mcol(m),tc='#fff';
+ else if(S.vue!=='contrib'){let lk='';P.forEach((p,i)=>{const m=p.m,x=p.x,y=p.y;let col=mcol(m),tc='#fff';
+  if(Math.hypot(p.x-p.x0,p.y-p.y0)>3)lk+=`<path class="ld" d="M${p.x0.toFixed(1)},${p.y0.toFixed(1)}L${x.toFixed(1)},${y.toFixed(1)}"/><circle class="tp" cx="${p.x0.toFixed(1)}" cy="${p.y0.toFixed(1)}" r="${3*SC()}"/>`;
   if(S.vue==='cons'){col=m.st==='oui'?'#141414':m.st==='non'?'#1F7A44':'#9a9a9a'}
   if(m.g==='i'&&S.vue!=='cons')tc='#1F7A44';
-  const n=M.indexOf(m)+1;s+=`<g class="mk${m.id===S.sel?' on':''}" data-id="${m.id}" style="--i:${i}" tabindex="0" role="button" aria-label="${esc(m.n)}"><circle cx="${x}" cy="${y}" r="${(m.dep?13:17)*SC()}" fill="${col}" ${m.g==='i'&&S.vue!=='cons'?'style="stroke:#1F7A44"':''}/><text x="${x}" y="${y}" style="fill:${tc}">${m.dep?'D':n}</text></g>`});
-  const m=M.find(x=>x.id===S.sel);if(m&&mks().includes(m)){const [x,y]=xy(m.la,m.lo);s+=`<text class="ml" x="${x+24}" y="${y-18}">${esc(m.n)}</text>`}}
- svg.innerHTML=s;legend();count();fx(svg)
+  const n=M.indexOf(m)+1;s+=`<g class="mk${m.id===S.sel?' on':''}" data-id="${m.id}" style="--i:${i}" tabindex="0" role="button" aria-label="${esc(m.n)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.r}" fill="${col}" ${m.g==='i'&&S.vue!=='cons'?'style="stroke:#1F7A44"':''}/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="fill:${tc}">${m.dep?'D':n}</text></g>`});
+  const q=pos(S.sel);if(q)s+=mlabel(q.m.n,q,obs);
+  s=s.replace('<g class="mk','\u0002<g class="mk').replace('\u0002',lk);s=s.replace(/\u0001([\s\S]*?)\u0001([\s\S]*)$/,(z,c,r)=>r+c)}
+ svg.innerHTML=s.replace(/\u0001/g,'');legend();count();fx(svg)
 }
 function legend(){let h='';
  if(S.vue==='gestion')h='<span><b class="c" style="background:#1F7A44"></b>Mairie centrale</span><span><b class="c" style="background:#141414"></b>Commune</span><span><b class="c" style="background:#fff;border:2px solid #1F7A44"></b>Sans structure</span><span>◆ Contribution validée</span>';
- if(S.vue==='flux')h=Object.entries(MD).filter(([k])=>!['Taxi'].includes(k)).map(([k,[c,w,d]])=>`<span><i class="${d?'d':''}" style="border-color:${c};border-top-width:${w}px"></i>${k==='Pick-up'?'Pick-up, taxi':k}</span>`).join('')+'<span>Origines hors carte : direction indicative</span>';
+ if(S.vue==='flux')h=Object.entries(MD).filter(([k])=>!['Taxi'].includes(k)).map(([k,[c,w,d]])=>`<span><i class="${d?'d':''}" style="border-color:${c};border-top-width:${w}px"></i>${k==='Pick-up'?'Pick-up, taxi':k}</span>`).join('')+'<span>Origines hors carte : point du bord dans leur direction</span>'+(S.fl&&S.fl.miss?`<span>Non tracés faute de position connue : Loumia vers Taradona, Êtena vers le marché de 7 h</span>`:'');
  if(S.vue==='cons')h='<span><b class="c" style="background:#141414"></b>Stockage sur place</span><span><b class="c" style="background:#1F7A44"></b>Aucun stockage</span><span><b class="c" style="background:#9a9a9a"></b>Non documenté</span><span>Aucune chambre froide relevée</span>';
  if(S.vue==='hm')h='<span><b class="c" style="background:#1F7A44;border-radius:0;opacity:.85"></b>Forte</span><span><b class="c" style="background:#1F7A44;border-radius:0;opacity:.55"></b>Moyenne</span><span><b class="c" style="background:#1F7A44;border-radius:0;opacity:.3"></b>Faible</span><span>Zones de 600 m, à partir de trois fiches</span>';
  if(S.vue==='contrib')h='<span>◆ Fiches envoyées par les contributeurs et validées par l’administrateur</span>';
- if(S.vue==='cour')h='<span>Distances du rapport final ; directions des bassins indicatives</span><span>Touchez une couronne pour le détail</span>';
+ if(S.vue==='cour')h='<span>Directions des bassins indicatives</span><span>Touchez une couronne pour le détail</span>';
  if(S.vue==='phase')h='<span><b class="c" style="background:#1F7A44;border-radius:0"></b>Ajouté à cette phase</span><span><b class="c" style="background:#12502B;border-radius:0"></b>Déjà couvert</span><span><b class="c" style="background:#CDE6D5;border-radius:0"></b>En option</span><span><b class="c" style="background:#141414"></b>Site cité par le rapport</span>';
  $('leg').innerHTML=h}
-function count(){const t={gestion:`${mks().length} marchés affichés`,flux:`${flows().length} flux affichés`,cons:`${mks().length} marchés affichés`,hm:'Vente hors marché agrégée',contrib:`${contribs().length} contributions validées`,cour:'Quatre couronnes d’approvisionnement',phase:`Phase ${S.ph} sur 3 · projection du rapport`}[S.vue];$('cnt').textContent=t}
+function count(){const t={gestion:`${mks().length} marchés affichés`,flux:S.fl?`${S.fl.drawn} flux tracés`+(S.fl.miss?` sur ${S.fl.drawn+S.fl.miss}`:''):`${flows().length} flux`,cons:`${mks().length} marchés affichés`,hm:'Vente hors marché agrégée',contrib:`${contribs().length} contributions validées`,cour:'Quatre couronnes d’approvisionnement',phase:`Phase ${S.ph} sur 3`}[S.vue];$('cnt').textContent=t}
 
 function mpanel(m){
  const ps=C.filter(c=>c.type==='prix'&&c.d.marche===m.id).slice(-5);
@@ -641,22 +1067,22 @@ function mpanel(m){
  <dt>Approvisionnement</dt><dd>${fl.length?[...new Set(fl.map(f=>f.o))].map(esc).join(', '):'Non documenté'}</dd>
  <dt>Transport</dt><dd>${[...new Set(fl.flatMap(f=>f.m))].filter(x=>x!=='Non relevé').map(esc).join(', ')||'Non relevé'}</dd>
  ${ps.length?`<dt>Prix signalés</dt><dd>${ps.map(p=>`${esc(p.d.produit_nom||p.d.produit)} : ${esc(p.d.prix)} FCFA ${esc(p.d.unite)} (${esc(p.date)}${p.profil?', '+esc(p.profil):''})`).join('<br>')}</dd>`:''}</dl>
- <p class="src"><span class="bdg">Enquête</span> Fiche de marché relevée du 2 au 5 décembre 2026.${ps.length?' Prix : contributions validées, datées.':''}</p>${m.dep?'':`<a class="go" style="color:#fff;margin-top:14px" href="#marche-${m.id}">Ouvrir la fiche du marché</a>`}`}
+ ${ps.length?'<p class="src">Prix : contributions validées, datées.</p>':''}${m.dep?'':`<a class="go" style="color:#fff;margin-top:14px" href="#marche-${m.id}">Ouvrir la fiche du marché</a>`}`}
 function cpanel(c){const d=c.d||{};return `<span class="bdg">Contribution validée</span><p class="a">Envoyée le ${esc(c.date||'')}</p><h3>${esc(c.nom||'Sans nom')}</h3><dl>
  <dt>Type</dt><dd>${esc({marche:'Marché',hors:'Point de vente hors marché',prix:'Prix observé',maj:'Correction'}[c.type]||c.type)}</dd>
  ${Object.entries(d).filter(([k,v])=>v&&!['marche','produit'].includes(k)).map(([k,v])=>`<dt>${esc(LB[k]||k)}</dt><dd>${esc(Array.isArray(v)?v.join(', '):v)}</dd>`).join('')}
  ${c.profil?`<dt>Fonction vérifiée</dt><dd>${esc(c.profil)}</dd>`:''}</dl><p class="src">Publié après validation de l’administrateur.</p>`}
-function fpanel(f){const m=M.find(x=>x.id===f.d);return `<p class="a">Flux d’approvisionnement</p><h3>${esc(f.o)} → ${esc(m?m.n:f.d)}</h3><dl><dt>Transport</dt><dd>${f.m.map(esc).join(', ')}</dd><dt>Produits</dt><dd>${f.p.map(i=>esc(pn(i))).join(', ')}</dd><dt>Source</dt><dd>${esc(f.s)}${f.date?' · '+esc(f.date)+(f.profil?' · '+esc(f.profil):''):' · enquête de décembre 2026'}</dd></dl><p class="src">${O[f.o]?'Position de l’origine indicative.':''}</p>`}
+function fpanel(f){const m=M.find(x=>x.id===f.d);return `<p class="a">Flux d’approvisionnement</p><h3>${esc(f.o)} → ${esc(m?m.n:f.d)}</h3><dl><dt>Transport</dt><dd>${f.m.map(esc).join(', ')}</dd><dt>Produits</dt><dd>${f.p.map(i=>esc(pn(i))).join(', ')}</dd><dt>Source</dt><dd>${esc(f.s)}${f.date?' · '+esc(f.date)+(f.profil?' · '+esc(f.profil):''):''}</dd></dl><p class="src">${O[f.o]?'Position de l’origine indicative.':''}</p>`}
 const LB={prix_releves:'Prix relevés (FCFA)',nb_prix:'Nombre de prix relevés',poids:'Poids de l’unité',heure:'Heure du relevé',champ:'Ce qui change',info:'Information',gestion:'Gestion',droit:'Droit de place (FCFA par jour)',equip:'Équipements',produit:'Produits',jours:'Jours et horaires',origine:'Origine',dest:'Destination',mode:'Transport',prix:'Prix (FCFA)',unite:'Unité',produit_nom:'Produit',description:'Description',quartier:'Quartier'};
 function panel(h){const p=$('panel');p.innerHTML=h;countUp(p)}
 function selM(id){S.sel=id;$('f-mk').value=id;const m=M.find(x=>x.id===id);panel(mpanel(m));draw();renderList();share()}
 
 function renderList(){if(!S.list)return;let h='';
- if(S.vue==='cour'){h='<table class="stack"><thead><tr><th>Couronne</th><th>Distance</th><th>Bassins cités</th><th>Source</th></tr></thead><tbody>'+RG.map((g,i)=>`<tr data-r="${i}"><td>${esc(g.k)}</td><td>${esc(g.km)}</td><td>${esc(g.t)}</td><td>Rapport, p. 18-19</td></tr>`).join('')+'</tbody></table>'}
+ if(S.vue==='cour'){h='<table class="stack"><thead><tr><th>Couronne</th><th>Distance</th><th>Bassins cités</th></tr></thead><tbody>'+RG.map((g,i)=>`<tr data-r="${i}"><td>${esc(g.k)}</td><td>${esc(g.km)}</td><td>${esc(g.t)}</td></tr>`).join('')+'</tbody></table>'}
  else if(S.vue==='phase'){h='<table class="stack"><thead><tr><th>Phase</th><th>Ajouts</th><th>Arrondissements</th><th>Usagères</th><th>Pertes évitées</th></tr></thead><tbody>'+PH.map(p=>`<tr><td>Phase ${p.n} · ${p.y}</td><td>${esc(p.add)}</td><td>${p.a.join(', ')}</td><td>${nf(p.u)}</td><td>${nf(p.t1)} t/an</td></tr>`).join('')+'</tbody></table>'}
- else if(S.vue==='flux'){h='<table class="stack"><thead><tr><th>Origine</th><th>Destination</th><th>Transport</th><th>Produits</th><th>Source</th></tr></thead><tbody>'+flows().map((f,i)=>{const m=M.find(x=>x.id===f.d);return `<tr data-f="${i}"><td>${esc(f.o)}</td><td>${esc(m?m.n:'')}</td><td>${f.m.map(esc).join(', ')}</td><td>${f.p.map(i=>esc(pn(i))).join(', ')}</td><td>${esc(f.s)}${f.date?' · '+esc(f.date):' · déc. 2026'}</td></tr>`}).join('')+'</tbody></table>'}
+ else if(S.vue==='flux'){h='<table class="stack"><thead><tr><th>Origine</th><th>Destination</th><th>Transport</th><th>Produits</th><th>Source</th></tr></thead><tbody>'+flows().map((f,i)=>{const m=M.find(x=>x.id===f.d);return `<tr data-f="${i}"><td>${esc(f.o)}</td><td>${esc(m?m.n:'')}</td><td>${f.m.map(esc).join(', ')}</td><td>${f.p.map(i=>esc(pn(i))).join(', ')}</td><td>${esc(f.s)}${f.date?' · '+esc(f.date):''}</td></tr>`}).join('')+'</tbody></table>'}
  else if(S.vue==='contrib'){h='<table class="stack"><thead><tr><th>Nom</th><th>Type</th><th>Commune</th><th>Date</th><th>Source</th></tr></thead><tbody>'+(contribs().map((c,i)=>`<tr data-c="${i}"><td>${esc(c.nom)}</td><td>${esc(c.type)}</td><td>${esc(zoneOf(c.lat,c.lng))}</td><td>${esc(c.date)}</td><td>${esc(c.profil||'')}</td></tr>`).join('')||'<tr><td colspan="5">Aucune contribution validée pour l’instant.</td></tr>')+'</tbody></table>'}
- else{h='<table class="stack"><thead><tr><th>Marché</th><th>Commune</th><th>Gestion</th><th>Droit de place</th><th>Conservation</th><th>Source</th></tr></thead><tbody>'+mks().map(m=>`<tr data-id="${m.id}"><td>${esc(m.n)}</td><td>${esc(m.z)}</td><td>${esc(m.ge)}</td><td>${esc(m.fe)}</td><td>${esc(m.co)}</td><td>Enquête, déc. 2026</td></tr>`).join('')+'</tbody></table>'}
+ else{h='<table class="stack"><thead><tr><th>Marché</th><th>Commune</th><th>Gestion</th><th>Droit de place</th><th>Conservation</th></tr></thead><tbody>'+mks().map(m=>`<tr data-id="${m.id}"><td>${esc(m.n)}</td><td>${esc(m.z)}</td><td>${esc(m.ge)}</td><td>${esc(m.fe)}</td><td>${esc(m.co)}</td></tr>`).join('')+'</tbody></table>'}
  $('list').innerHTML=h}
 
 function init(){
@@ -737,9 +1163,27 @@ async function load(){flushQ();if(!API)return;
 
 /* ---------- Index et fiches de marché ---------- */
 let real=M.filter(m=>!m.dep);
-function mindex(){obs();cindex();$('mgrid').innerHTML=real.map((m,i)=>`<a href="#marche-${m.id}"><b>${i+1}</b><h3>${esc(m.n)}</h3><span>Commune du ${esc(m.z)}</span><p>${esc(m.ge)}</p></a>`).join('')+C.filter(c=>c.type==='marche').map(c=>`<a href="#carte"><b>+</b><h3>${esc(c.nom)}</h3><span>Contribution validée</span><p>${esc(c.d.gestion||'Gestion non précisée')}</p></a>`).join('')}
+function mindex(){obs();cindex();
+ const og=id=>[...new Set(F.filter(f=>f.d===id).map(f=>f.o))],st={oui:'Sur place',non:'Aucun','?':'Non documenté'},gl={c:'Commune',m:'Mairie centrale',i:'Sans structure',d:'Dépôt'};
+ const ns=real.filter(m=>m.st==='oui').length,fe=real.map(m=>parseInt(String(m.fe).replace(/\s/g,''))).filter(n=>n>0);
+ $('mkey').innerHTML=`<p><b>${real.length}</b>marchés étudiés</p><p><b>${ns}</b>avec un stockage sur place</p><p><b>0</b>chambre froide</p><p><b>${Math.min(...fe)} à ${Math.max(...fe)}</b>FCFA par jour pour une place</p>`;
+ $('mgrid').innerHTML=real.map((m,i)=>{const o=og(m.id);return `<a href="#marche-${m.id}" data-id="${m.id}" data-rv style="--i:${i}"><span class="mn g-${m.g}">${i+1}</span><h3>${esc(m.n)}</h3><span class="mc">Commune du ${esc(m.z)}${m.ap?' · position approximative':''}</span><dl><dt>Gestion</dt><dd>${esc(m.ge.split(' ; ')[0])}</dd><dt>Place</dt><dd>${esc(m.fe)}</dd><dt>Stockage</dt><dd>${esc(st[m.st]||m.st)}</dd><dt>Apports</dt><dd>${o.length?esc(o.join(', ')):'Non relevés'}</dd></dl><p>${esc(m.eq)}</p></a>`}).join('')+C.filter(c=>c.type==='marche').map(c=>`<a href="#carte"><span class="mn g-c">+</span><h3>${esc(c.nom)}</h3><span class="mc">Contribution validée</span><p>${esc(c.d.gestion||'Gestion non précisée')}</p></a>`).join('');
+ drawMx();reveal($('marches'))}
+function drawMx(on){const svg=$('mxmap');if(!svg)return;let s=base('');const P=layout(real),mg=60*SC(),x0=Math.max(0,Math.min(...P.map(p=>p.x-p.r))-mg),y0=Math.max(0,Math.min(...P.map(p=>p.y-p.r))-mg),x1=Math.min(W,Math.max(...P.map(p=>p.x+p.r))+mg),y1=Math.min(HH,Math.max(...P.map(p=>p.y+p.r))+mg);svg.setAttribute('viewBox',`${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1-x0).toFixed(0)} ${(y1-y0).toFixed(0)}`);
+ P.forEach(p=>{if(Math.hypot(p.x-p.x0,p.y-p.y0)>3)s+=`<path class="ld" d="M${p.x0.toFixed(1)},${p.y0.toFixed(1)}L${p.x.toFixed(1)},${p.y.toFixed(1)}"/><circle class="tp" cx="${p.x0.toFixed(1)}" cy="${p.y0.toFixed(1)}" r="${3*SC()}"/>`});
+ P.forEach(p=>{const m=p.m,n=M.indexOf(m)+1;s+=`<g class="mk${on===m.id?' on':''}${on&&on!==m.id?' off':''}" data-id="${m.id}" tabindex="0" role="button" aria-label="${esc(m.n)}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r}" fill="${mcol(m)}" ${m.g==='i'?'style="stroke:#1F7A44"':''}/><text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" style="fill:${m.g==='i'?'#1F7A44':'#fff'}">${n}</text></g>`});
+ const q=on&&P.find(p=>p.m.id===on);if(q)s+=mlabel(q.m.n,q,P.map(p=>({cx:p.x,cy:p.y,r:p.r+3})));svg.innerHTML=s}
+function mxOn(id){if(mxOn.c===id)return;mxOn.c=id;drawMx(id);document.querySelectorAll('#marches [data-id]').forEach(e=>{if(e.tagName!=='g')e.classList.toggle('on',e.dataset.id===id)})}
+(()=>{const sec=$('marches');if(!sec)return;
+ sec.addEventListener('pointerover',e=>{const g=e.target.closest('[data-id]');if(g&&sec.contains(g))mxOn(g.dataset.id)});
+ sec.addEventListener('focusin',e=>{const g=e.target.closest('[data-id]');if(g)mxOn(g.dataset.id)});
+ sec.addEventListener('pointerleave',()=>mxOn(''));
+ $('mxmap')&&$('mxmap').addEventListener('click',e=>{const g=e.target.closest('[data-id]');if(g)location.hash='#marche-'+g.dataset.id});
+ $('mxmap')&&$('mxmap').addEventListener('keydown',e=>{const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash='#marche-'+g.dataset.id}});
+ if('IntersectionObserver' in window&&matchMedia('(max-width:900px)').matches){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)mxOn(x.target.dataset.id)}),{rootMargin:'-45% 0px -45% 0px'});new MutationObserver(()=>$('mgrid').querySelectorAll('a[data-id]').forEach(a=>io.observe(a))).observe($('mgrid'),{childList:true})}
+})();
 function fiche(id){const m=real.find(x=>x.id===id);if(!m)return false;const i=real.indexOf(m);
- $('fc').textContent=m.n;$('fn').textContent=m.n;$('fl').textContent=`Commune du ${m.z}${m.a?'':' (d’après le tracé)'}${m.ap?' · position approximative':''} · fiche d’enquête du 2 au 5 décembre 2026`;
+ $('fc').textContent=m.n;$('fn').textContent=m.n;$('fl').textContent=`Commune du ${m.z}${m.a?'':' (d’après le tracé)'}${m.ap?' · position approximative':''}`;
  $('fb').innerHTML=[['Gestion',m.ge],['Droit de place',m.fe],['Équipements',m.eq],['Conservation',m.co]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
  const fl=F.concat(C.filter(c=>c.type==='flux').map(c=>({o:c.d.origine,d:c.d.dest,m:[c.d.mode],p:[pc(c.d.produit)],s:'Contribution validée'}))).filter(f=>f.d===id);
  $('ff').innerHTML=fl.length?'<table><thead><tr><th>Origine</th><th>Transport</th><th>Produits</th></tr></thead><tbody>'+fl.map(f=>`<tr><td>${esc(f.o)}</td><td>${f.m.map(esc).join(', ')}</td><td>${f.p.map(j=>esc(pn(j))).join(', ')}</td></tr>`).join('')+'</tbody></table>':'<p>Non documenté.</p>';
@@ -767,8 +1211,6 @@ let UNITS=['le tas','le koro','le kilo','le sac','la caisse','le litre','la piè
 const pn=c=>(PRODS.find(p=>p.c===c)||{}).n||'Non précisé';
 const pc=x=>{const s=String(x??'').trim();if(PRODS.some(p=>p.c===s))return s;const p=PRODS.find(p=>p.n===s);return p?p.c:'NP'};
 const optsP=()=>PRODS.filter(p=>p.actif&&p.c!=='NP').map(p=>`<option value="${esc(p.c)}">${esc(p.n)}</option>`).join('');
-const ORL={'Nguéli':[12.0682,15.0595]};
-(()=>{const [x,y]=xy(12.0745,15.1020);O['Jardins de Walia']=[x+40,y+40];delete O['Nguéli']})();
 const HMB=HM.map(h=>h.slice());
 const APERCU=location.protocol==='file:';
 const CAN=!!API||APERCU;
@@ -786,7 +1228,7 @@ function fillSel(){const keep=(id,fn)=>{const el=$(id),v=el.value;fn(el);if([...
  keep('c-rep',el=>{el.length=1;[...real].sort((a,b)=>a.n.localeCompare(b.n,'fr')).forEach(m=>el.add(new Option(m.n,m.id)))})}
 function barsHtml(){const n=real.length,c={};F.forEach(f=>{if(real.some(m=>m.id===f.d))(c[f.o]=c[f.o]||new Set()).add(f.d)});
  const t=Object.entries(c).map(([k,s])=>[k,s.size]).sort((a,b)=>b[1]-a[1]).slice(0,4);
- return `<h3>Bassins qui approvisionnent le plus de marchés</h3><p class="srcn" style="margin:0 0 6px">Nombre de marchés de l’étude, sur ${n}, qui reçoivent des produits de ce bassin (fiches de marché et fiches transport, décembre 2026).</p>`+t.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i class="gr" style="width:${v/n*100}%"></i><span>${v} sur ${n}</span></div>`).join('')}
+ return `<h3>Bassins qui approvisionnent le plus de marchés</h3><p class="srcn" style="margin:0 0 6px">Nombre de marchés de l’étude, sur ${n}, qui reçoivent des produits de ce bassin.</p>`+t.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i class="gr" style="width:${v/n*100}%"></i><span>${v} sur ${n}</span></div>`).join('')}
 
 /* ---------- v5.1 : données tenues dans la feuille ---------- */
 function applyData(j){if(!j||!Array.isArray(j.marches)||!j.marches.length)return false;
@@ -822,7 +1264,7 @@ function commune(k){k=decodeURIComponent(k);if(!CK().includes(k))return false;co
  $('cmb').innerHTML=`<div class="cm2"><div><h2>Marchés de l’étude</h2>${ms.length?'<ul>'+ms.map(m=>`<li><a href="#marche-${m.id}">${esc(m.n)}</a> : ${esc(m.ge)} ; droit de place ${esc(m.fe)}</li>`).join('')+'</ul>':'<p>Aucun marché de l’étude dans cette commune.</p>'}
   <h2 style="margin-top:28px">Ce qui arrive dans ces marchés</h2><p>${fl.length?`${fl.length} flux documentés, depuis ${orig.map(esc).join(', ')}.`:'Aucun flux documenté.'}</p>
   <h2 style="margin-top:28px">Fiches validées sur la commune</h2>${cs.length?'<ul>'+cs.slice(-10).reverse().map(c=>`<li>${esc(c.date)} · ${esc({marche:'Marché',prix:'Prix',flux:'Flux',maj:'Correction'}[c.type]||c.type)} · ${esc(c.nom)}</li>`).join('')+'</ul>':`<p>${API?'Aucune fiche validée pour l’instant.':'Les fiches validées apparaîtront ici une fois le site relié à sa feuille de suivi.'}</p>`}</div>
-  <div><h2>Repères</h2><ul><li>Zones de vente hors marché publiées : ${hz}</li><li>Déploiement prévu par le rapport : ${ph?`phase ${ph.n} (${ph.y})`:po?'en option en phase 1':'aucune phase prévue'}</li></ul>
+  <div><h2>Repères</h2><ul><li>Zones de vente hors marché publiées : ${hz}</li><li>Déploiement prévu : ${ph?`phase ${ph.n} (${ph.y})`:po?'en option en phase 1':'aucune phase prévue'}</li></ul>
   <p style="margin-top:16px">Les référents désignés par la commune valident les fiches de leur arrondissement dans la feuille de suivi. Chaque validation garde le nom de la personne et la date.</p>
   <p class="also"><a class="go" href="#carte?vue=gestion&amp;zone=${encodeURIComponent(k)}">Voir la commune sur la carte</a></p>${CAN?`<p><a class="go" href="#contribuer">Signaler une information</a></p>`:''}</div></div>`;
  const p=CK()[(i+CK().length-1)%CK().length],n=CK()[(i+1)%CK().length];$('cmnav').innerHTML=`<a class="go" href="#commune-${encodeURIComponent(p)}">${esc(cname(p))}</a><a class="go" href="#commune-${encodeURIComponent(n)}">${esc(cname(n))}</a>`;return true}
@@ -849,7 +1291,7 @@ const ncSet=()=>{try{return localStorage.getItem('as-nc')==='1'}catch(e){return 
 
 /* ---------- v5 : apparitions et compteurs ---------- */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MO=false;
+const MO=!RM&&'IntersectionObserver' in window;
 if(MO)document.documentElement.classList.add('mo');
 const IO=MO?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');countUp(e.target);IO.unobserve(e.target)}}),{threshold:.12}):null;
 function reveal(r){if(!r)return;r.querySelectorAll('[data-rv]:not(.in)').forEach(el=>{if(IO)IO.observe(el);else el.classList.add('in')})}
@@ -863,15 +1305,28 @@ const RG=[
  {k:'Polders du Lac Tchad',km:'105 à 189 km',r:180,t:'Lac Tchad (3 marchés sur 8). Légumes-feuilles : 10 à 15 % de marchandise abîmée sur les trajets longs.',m:'Surtout en camion'},
  {k:'Cameroun et Nigeria',km:'Transfrontalier',r:260,t:'Contre-saison, fruits et pommes de terre.',m:'Surtout en camion'},
  {k:'Sud du Tchad',km:'Jusqu’à 500 km',r:340,t:'Filières de produits transformés.',m:''}];
-const DIR=[[1,'Lac Tchad',-135],[0,'Gaoui',-35],[0,'Koundoul',30],[0,'Mandélia',75],[2,'Cameroun',180],[2,'Nigeria',205],[3,'Sud du Tchad',95]];
+const DIR=[[1,'Lac Tchad',-104],[0,'Gaoui',-36],[0,'Koundoul',55],[0,'Mandélia',63],[2,'Cameroun',155],[2,'Nigeria',172],[3,'Sud du Tchad',95]];
 function chip(t,x,y){const k=SC(),w=(t.length*8.4+16)*k,h=28*k,X=Math.min(Math.max(x-w/2,2),W-w-2),Y=Math.min(Math.max(y-h/2,2),HH-h-2);return `<g class="chip"><rect x="${X}" y="${Y}" width="${w}" height="${h}"/><text x="${X+8*k}" y="${Y+19*k}">${esc(t)}</text></g>`}
+function hit(r,o){if(o.r!=null){const nx=Math.max(r.x,Math.min(o.cx,r.x+r.w)),ny=Math.max(r.y,Math.min(o.cy,r.y+r.h));return Math.hypot(nx-o.cx,ny-o.cy)<o.r}return r.x<o.x+o.w&&o.x<r.x+r.w&&r.y<o.y+o.h&&o.y<r.y+r.h}
+function place(b,obs,cands){for(const [dx,dy] of cands){const r={x:b.x+dx,y:b.y+dy,w:b.w,h:b.h};if(r.x<2||r.y<2||r.x+r.w>W-2||r.y+r.h>HH-2)continue;if(!obs.some(o=>hit(r,o)))return r}return null}
+function ring(st,n){const c=[[0,0]];for(let i=1;i<=n;i++)c.push([0,-i*st],[0,i*st],[i*st*1.8,0],[-i*st*1.8,0],[i*st*1.3,-i*st],[-i*st*1.3,-i*st],[i*st*1.3,i*st],[-i*st*1.3,i*st]);return c}
+function chipsPlaced(list,obs){const k=SC();let s='',l='';list.forEach(c=>{const w=(c.t.length*8.4+16)*k,h=28*k;const b={x:Math.min(Math.max(c.x-w/2,2),W-w-2),y:Math.min(Math.max(c.y-h/2,2),HH-h-2),w,h};
+  const r=place(b,obs,c.lead?ring(h*.6,10).slice(1):ring(h*.6,10))||b;obs.push({x:r.x-3,y:r.y-3,w:r.w+6,h:r.h+6});
+  const lx=Math.max(r.x,Math.min(c.x,r.x+r.w)),ly=Math.max(r.y,Math.min(c.y,r.y+r.h)),d=Math.hypot(lx-c.x,ly-c.y);
+  if(d>(c.lead||4)+2){const sx=c.x+(lx-c.x)/d*(c.lead||0),sy=c.y+(ly-c.y)/d*(c.lead||0);l+=`<path class="ld" d="M${sx.toFixed(1)},${sy.toFixed(1)}L${lx.toFixed(1)},${ly.toFixed(1)}"/>`}
+  s+=`<g class="chip"><rect x="${r.x.toFixed(1)}" y="${r.y.toFixed(1)}" width="${r.w.toFixed(1)}" height="${r.h.toFixed(1)}"/><text x="${(r.x+8*k).toFixed(1)}" y="${(r.y+19*k).toFixed(1)}">${esc(c.t)}</text></g>`});return l+s}
+function layout(list){const g=8*SC();const P=list.map(m=>{const [x,y]=xy(m.la,m.lo);return {m,x0:x,y0:y,x,y,r:(m.dep?13:17)*SC()}});
+ for(let it=0;it<80;it++){let mv=0;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);const need=a.r+b.r+g;if(d<need){if(d<.01){dx=1;dy=0;d=1}const q=(need-d)/2+.1;a.x-=dx/d*q;a.y-=dy/d*q;b.x+=dx/d*q;b.y+=dy/d*q;mv=1}}if(!mv)break}
+ P.forEach(p=>{p.x=Math.min(Math.max(p.x,p.r+2),W-p.r-2);p.y=Math.min(Math.max(p.y,p.r+2),HH-p.r-2)});return P}
+function mlabel(t,q,obs){const k=SC(),w=t.length*8.4*k+6,h=20*k,g=q.r+6;const c=[[g,-h-2],[g,2],[-w-g,-h-2],[-w-g,2],[-w/2,-q.r-h-6],[-w/2,q.r+6],[g,-h/2],[-w-g,-h/2]];
+ const b={x:q.x,y:q.y,w,h};const r=place(b,obs,c)||{x:q.x+g,y:q.y-h-2,w,h};obs.push(r);return `<text class="ml" x="${(r.x+3).toFixed(1)}" y="${(r.y+h*.78).toFixed(1)}">${esc(t)}</text>`}
 function cour(){const cx=500,cy=350,F2=['var(--ld4)','var(--ld7)','var(--ld10)','var(--ld12)'];let s='';
  for(let i=RG.length-1;i>=0;i--){const g=RG[i];s+=`<circle class="rg${S.rg===i?' on':''}" data-r="${i}" cx="${cx}" cy="${cy}" r="${g.r}" style="fill:${F2[i]};--i:${i}" tabindex="0" role="button" aria-label="${esc(g.k+', '+g.km)}"/>`}
- RG.forEach((g,i)=>{const pr=i?RG[i-1].r:44,y=cy-g.r+(g.r-pr)/2;s+=`<text class="rl" x="${cx}" y="${y-2}">${esc(g.km)}</text><text class="rs" x="${cx}" y="${y+15}">${esc(g.k)}</text>`});
- let c='';DIR.forEach(([ri,n,a])=>{const g=RG[ri],pr=ri?RG[ri-1].r:44,rr=ri?(pr+g.r)/2:85,t=a*Math.PI/180,x=cx+rr*Math.cos(t),y=cy+rr*Math.sin(t),x2=cx+48*Math.cos(t),y2=cy+48*Math.sin(t);
-  s+=`<path class="sp" d="M${x.toFixed(1)},${y.toFixed(1)}L${x2.toFixed(1)},${y2.toFixed(1)}"/><path class="fp2" d="M${x.toFixed(1)},${y.toFixed(1)}L${x2.toFixed(1)},${y2.toFixed(1)}"/>`;c+=chip(n,x,y)});
- return s+c+`<circle class="ctr" cx="${cx}" cy="${cy}" r="46"/><text class="ctl" x="${cx}" y="${cy}" style="font-size:14px">N’Djamena</text>`}
-function rpanel(i){const g=RG[i];return `<span class="bdg">Enquête · décembre 2026</span><p class="a">Couronne ${i+1} sur 4 · ${esc(g.km)}</p><h3>${esc(g.k)}</h3><dl><dt>Bassins cités</dt><dd>${esc(g.t)}</dd>${g.m?`<dt>Transport</dt><dd>${esc(g.m)}</dd>`:''}<dt>Coût du transport, tous trajets</dt><dd>De 100 à 3 000 FCFA par colis, jusqu’à 1,0 à 1,4 million FCFA pour un camion longue distance, avec 1 à 48 arrêts ou contrôles payants par trajet.</dd></dl><p class="src">Rapport final, p. 18-19 (fiches transport et producteurs). Distances du rapport ; directions indicatives.</p>`}
+ const k=SC(),obs=[{cx,cy,r:52}],cl=[];let lt='';RG.forEach((g,i)=>{const pr=i?RG[i-1].r:44,y=cy-g.r+(g.r-pr)/2,lh=(16+14)*k,lw=Math.max(g.km.length*9,g.k.length*7.6)*k;lt+=`<text class="rl" x="${cx}" y="${y-2}" style="stroke:${F2[i]}">${esc(g.km)}</text><text class="rs" x="${cx}" y="${y+15*k}" style="stroke:${F2[i]}">${esc(g.k)}</text>`;obs.push({x:cx-lw/2,y:y-2-16*k,w:lw,h:lh+4})});
+ DIR.forEach(([ri,n,a])=>{const g=RG[ri],pr=ri?RG[ri-1].r:44,rr=ri?(pr+g.r)/2:(pr+g.r)/2+8,t=a*Math.PI/180,x=cx+rr*Math.cos(t),y=cy+rr*Math.sin(t),x2=cx+48*Math.cos(t),y2=cy+48*Math.sin(t);
+  s+=`<path class="sp" d="M${x.toFixed(1)},${y.toFixed(1)}L${x2.toFixed(1)},${y2.toFixed(1)}"/><circle class="od" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${4*k}"/>`;cl.push({t:n,x,y})});
+ return s+lt+chipsPlaced(cl,obs)+`<circle class="ctr" cx="${cx}" cy="${cy}" r="46"/><text class="ctl" x="${cx}" y="${cy}" style="font-size:14px">N’Djamena</text>`}
+function rpanel(i){const g=RG[i];return `<p class="a">Couronne ${i+1} sur 4 · ${esc(g.km)}</p><h3>${esc(g.k)}</h3><dl><dt>Bassins cités</dt><dd>${esc(g.t)}</dd>${g.m?`<dt>Transport</dt><dd>${esc(g.m)}</dd>`:''}<dt>Coût du transport, tous trajets</dt><dd>De 100 à 3 000 FCFA par colis, jusqu’à 1,0 à 1,4 million FCFA pour un camion longue distance, avec 1 à 48 arrêts ou contrôles payants par trajet.</dd></dl><p class="src">Directions indicatives.</p>`}
 
 /* ---------- v5 : déploiement 2027-2031 (rapport, p. 71-72) ---------- */
 const PH=[
@@ -883,10 +1338,10 @@ function basePh(){const p=PH[S.ph-1],pv=S.ph>1?PH[S.ph-2].a:[];let s='';
   if(p.a.includes(k)){const old=pv.includes(k);f=old?'#12502B':'#1F7A44';nw=old?'':' nw';lab=' style="fill:#fff"'}else if(p.opt.includes(k))f='var(--ld14)';
   s+=`<path class="z${nw}" d="${v.d}" style="fill:${f}"/><text class="zl" x="${v.c[0]}" y="${v.c[1]}" text-anchor="middle"${lab}>${esc(k)}</text>`}return s}
 function phMk(){let s='';PH[S.ph-1].mk.forEach((id,i)=>{const m=M.find(x=>x.id===id);if(!m)return;const [x,y]=xy(m.la,m.lo);
- s+=`<g class="mk" data-id="${m.id}" style="--i:${i}" tabindex="0" role="button" aria-label="${esc(m.n)}"><circle cx="${x}" cy="${y}" r="${15*SC()}" fill="#141414"/><text x="${x}" y="${y}">${i+1}</text></g><text class="ml" x="${x+22}" y="${y-16}">${esc(m.n)}</text>`});return s}
+ s+=`<g class="mk" data-id="${m.id}" style="--i:${i}" tabindex="0" role="button" aria-label="${esc(m.n)}"><circle cx="${x}" cy="${y}" r="${15*SC()}" fill="#141414"/><text x="${x}" y="${y}">${m.dep?'D':M.indexOf(m)+1}</text></g><text class="ml" x="${x+22}" y="${y-16}">${esc(m.n)}</text>`});return s}
 function phpanel(){const p=PH[S.ph-1];return `<span class="bdg">Projection du rapport</span><p class="a">Phase ${p.n} sur 3 · ${p.y}</p><h3>${esc(p.t)}</h3><dl><dt>Ce qui s’ajoute</dt><dd>${esc(p.add)}</dd><dt>Arrondissements couverts</dt><dd>${p.a.join(', ')}${p.opt.length?' ; en option : '+p.opt.join(', '):''}</dd></dl>
  <div class="pt"><div><strong data-n="${p.u}">${nf(p.u)}</strong><span>usagères directes</span></div><div><strong data-n="${p.mp}">${p.mp}</strong><span>petites entreprises de transformation certifiées</span></div><div><strong data-n="${p.t1}" data-u=" t">${nf(p.t1)} t</strong><span>de pertes évitées par an (${p.v} M FCFA)</span></div><div><strong data-n="${p.e}">${p.e}</strong><span>emplois salariés</span></div></div>
- <p class="src">Cumuls en fin de phase, ${p.s} sites au total. Investissement de la phase : ${p.c} M FCFA, soit ${p.cc} M FCFA en cumul. Rapport final, p. 71-72. Chaque site reste soumis aux conditions foncières et au risque d’inondation (p. 47).</p>`}
+ <p class="src">Cumuls en fin de phase, ${p.s} sites au total. Investissement de la phase : ${p.c} M FCFA, soit ${p.cc} M FCFA en cumul. Chaque site reste soumis aux conditions foncières et au risque d’inondation.</p>`}
 function fx(svg){S.fx=0}
 function setPh(n){S.ph=n;document.querySelectorAll('#phc [data-ph]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ph===n));if(S.vue==='phase'){panel(phpanel());S.fx=1;draw();renderList();share()}}
 function stop(){if(PT){clearInterval(PT);PT=null;$('play').textContent='Lire la séquence'}}
