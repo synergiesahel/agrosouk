@@ -233,7 +233,9 @@ nav a.cta{border:0;color:var(--red)}
 nav a.cta:hover,nav a.cta[aria-current=page]{color:#fff}
 .kpi{gap:28px}
 .kpi a,.kpi a:nth-child(n){background:none;color:#fff;padding:14px 0 0;min-height:0;border-top:1px solid rgba(255,255,255,.55)}
+.kpi a{justify-content:flex-start}
 .kpi h2,.kpi a:first-child h2{font-size:24px}
+h1[tabindex="-1"]:focus{outline:none}
 .nums{gap:28px}.nums div{background:none;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.55)}
 .nums strong{font-size:clamp(28px,3vw,36px);letter-spacing:0}
 #panel .pt{gap:12px 20px}
@@ -259,7 +261,8 @@ nav a.cta:hover,nav a.cta[aria-current=page]{color:#fff}
 .op{gap:28px}
 .op div,.op div:nth-child(4){background:none;color:inherit;padding:14px 0 0;border-top:1px solid var(--g2)}
 .op div:nth-child(4){order:0;grid-column:auto}
-.op div:nth-child(4) h3{font-size:inherit}
+.op div:nth-child(4) h3{font-size:23px}
+@media(min-width:901px){.op{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .op div:nth-child(4) p{font-size:15px}
 .rule{background:none;color:inherit;padding:20px 0 0;border-top:1px solid var(--g2)}
 .cont{background:var(--bg);color:var(--ink);border-top:1px solid var(--g2)}
@@ -348,7 +351,7 @@ nav a.cta:hover,nav a.cta[aria-current=page]{color:#fff}
     <div><span class="m">Novembre à février</span><h4>Saison sèche et fraîche</h4><div class="rg"><i class="gu" style="bottom:42.5%;height:10%"></i><b class="avg" style="bottom:65.25%"></b></div><p class="v">Pertes de 17 à 21 %</p><p class="px">Prix bas : indice 92 à 100</p></div>
     <div><span class="m">Mars à mai</span><h4>Chaleur et étiage</h4><div class="rg"><i class="gu" style="bottom:85%;height:5%"></i><b class="avg" style="bottom:65.25%"></b></div><p class="v">Pic de 34 à 36 %</p><p class="px">Prix au plus haut en mai : 165</p></div>
     <div><span class="m">Juin à septembre</span><h4>Hivernage</h4><div class="rg"><i class="gu" style="bottom:65%;height:12.5%"></i><b class="avg" style="bottom:65.25%"></b></div><p class="v">Pertes de 26 à 31 %</p><p class="px">Pluies et inondations urbaines</p></div>
-    <div><span class="m">OCT.</span><h4>Crue du Chari</h4><div class="rg"><span class="nc">non chiffré</span><b class="avg" style="bottom:65.25%"></b></div><p class="v">Pertes non chiffrées</p><p class="px">Prix : pic à 168</p></div>
+    <div><span class="m">Octobre</span><h4>Crue du Chari</h4><div class="rg"><span class="nc">non chiffré</span><b class="avg" style="bottom:65.25%"></b></div><p class="v">Pertes non chiffrées</p><p class="px">Prix : pic à 168</p></div>
    </div>
    <p class="srcn">Barre rouge : part de la marchandise perdue ou bradée faute de froid. Pointillés : moyenne annuelle de 26,1 %. Indice des prix base 100 en décembre, moyenne annuelle 129,2 (rapport, p. 65 à 68).</p>
   </div>
