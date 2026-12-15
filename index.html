@@ -223,6 +223,58 @@ footer{background:var(--red);color:#fff;font-size:14px}footer a{color:#fff}
 .aud .ax{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);background:var(--g1);padding:4px 12px 10px}
 @media(max-width:900px){.og{grid-template-columns:minmax(0,1fr)}.aud .tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:28px}.fs b{display:block;font-size:14px;margin-bottom:8px}.fs a{display:block;color:#fff;text-decoration:none;font-size:14px;padding:4px 0}.fs a:hover{text-decoration:underline}.brandf{font:bold 26px Arial}@media(max-width:700px){.fs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Sobriété : fond blanc, pas de tuiles colorées, de barres d'accent, de pastilles ni d'animations décoratives */
+:root{--ld15:#fff;--ld15:light-dark(#fff,#121212)}
+.herofx,.map .fp,.map .fp2{display:none}
+.hh{text-transform:none;letter-spacing:0}
+.sz .m,.op b{letter-spacing:0}
+nav a.cta{border:0;color:var(--red)}
+nav a.cta:hover,nav a.cta[aria-current=page]{color:#fff}
+.kpi{gap:28px}
+.kpi a,.kpi a:nth-child(n){background:none;color:#fff;padding:14px 0 0;min-height:0;border-top:1px solid rgba(255,255,255,.55)}
+.kpi h2,.kpi a:first-child h2{font-size:24px}
+.nums{gap:28px}.nums div{background:none;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.55)}
+.nums strong{font-size:clamp(28px,3vw,36px);letter-spacing:0}
+#panel .pt{gap:12px 20px}
+#panel .pt div{background:none;padding:8px 0 0;border-top:1px solid rgba(255,255,255,.55)}
+#panel .pt strong{font-size:20px}
+#panel .bdg{display:block;background:none;color:#fff;padding:0}
+.srcb,.srcb.c{background:none;color:inherit;padding:0;margin-right:8px}
+.fl3{gap:28px}
+.fl3 div,.fl3 div:nth-child(n){background:none;color:inherit;padding:14px 0 0;min-height:0;border-top:1px solid var(--g2)}
+.modes div,.how div{border-top-width:1px;border-top-color:var(--g2)}
+.met div{border-top-width:1px;border-top-color:var(--g2)}
+.how{margin-top:24px}
+.proto{border-left:0;border-top:1px solid var(--g2)}
+.day{border-top-width:1px;border-left-width:1px}
+.day div::before{display:none}
+.blk{background:var(--bg);color:var(--ink)}
+.gov{gap:28px}
+.gov>div,.gov>div:nth-child(n){background:none;color:inherit;padding:14px 0 0;border-top:1px solid var(--g2)}
+.gov>div:nth-child(3){border-top:0;padding-top:28px}
+.gfig .hb i.k{background:var(--ink)}
+.gfig .gsub,.blk .srcn{color:var(--mute)}
+.gfig strong{font-size:clamp(28px,3vw,36px)}
+.op{gap:28px}
+.op div,.op div:nth-child(4){background:none;color:inherit;padding:14px 0 0;border-top:1px solid var(--g2)}
+.op div:nth-child(4){order:0;grid-column:auto}
+.op div:nth-child(4) h3{font-size:inherit}
+.op div:nth-child(4) p{font-size:15px}
+.rule{background:none;color:inherit;padding:20px 0 0;border-top:1px solid var(--g2)}
+.cont{background:var(--bg);color:var(--ink);border-top:1px solid var(--g2)}
+.mgrid a:hover,.cgrid a:hover{background:var(--g1);color:inherit}
+.mgrid a:hover b{color:var(--mute)}.cgrid a:hover span{color:inherit}
+.mgrid a:hover h3,.cgrid a:hover h3{text-decoration:underline}
+.fb div:nth-child(2){background:var(--g1);color:inherit}
+.fb div:nth-child(2) dt{color:var(--mute)}
+.stat{gap:20px}.stat div{background:none;color:inherit;padding:10px 0 0;border-top:1px solid var(--g2)}
+.stat strong{font-size:26px}
+.aud .tl{gap:20px}.aud .tl div{background:none;color:inherit;padding:10px 0 0;border-top:1px solid var(--g2)}
+.aud .tl strong{font-size:24px}
+.adm b{font-size:24px}
+.tiles strong{font-size:22px}.fig strong{font-size:26px}
+.cc .big strong{font-size:clamp(32px,4vw,44px)}
 </style>
 </head>
 <body>
@@ -231,7 +283,7 @@ footer{background:var(--red);color:#fff;font-size:14px}footer a{color:#fff}
 <main>
 
 <div class="page" id="accueil">
-<section class="band red hero"><svg class="herofx" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20,60 Q500,80 1010,300"/><path class="p" d="M-20,60 Q500,80 1010,300" style="animation-delay:-0.00s"/><path d="M-20,300 Q520,250 1010,300"/><path class="p" d="M-20,300 Q520,250 1010,300" style="animation-delay:-0.33s"/><path d="M-20,560 Q480,520 1010,300"/><path class="p" d="M-20,560 Q480,520 1010,300" style="animation-delay:-0.66s"/><path d="M300,-20 Q620,160 1010,300"/><path class="p" d="M300,-20 Q620,160 1010,300" style="animation-delay:-0.99s"/><path d="M760,-20 Q860,150 1010,300"/><path class="p" d="M760,-20 Q860,150 1010,300" style="animation-delay:-1.32s"/><path d="M1220,40 Q1120,170 1010,300"/><path class="p" d="M1220,40 Q1120,170 1010,300" style="animation-delay:-1.65s"/><path d="M1220,580 Q1110,440 1010,300"/><path class="p" d="M1220,580 Q1110,440 1010,300" style="animation-delay:-1.98s"/><path d="M520,620 Q760,460 1010,300"/><path class="p" d="M520,620 Q760,460 1010,300" style="animation-delay:-2.31s"/><circle cx="1010" cy="300" r="9"/><circle class="ring" cx="1010" cy="300" r="9"/></svg><div class="w">
+<section class="band red hero"><div class="w">
  <h1 tabindex="-1">Marchés de produits frais de N’Djamena</h1>
  <div class="grid kpi st" data-rv>
   <a href="#journee"><h2 class="k">Des vendeuses sans trésorerie</h2><p>Achats presque quotidiens, sans crédit formel.</p></a>
@@ -241,16 +293,16 @@ footer{background:var(--red);color:#fff;font-size:14px}footer a{color:#fff}
  </div>
  <p class="hl" data-rv>Sur les 72 fiches vendeurs de l’enquête, <strong data-n="81.9" data-d="1" data-u=" %">81,9 %</strong> des étals sont tenus par des femmes et <strong data-n="45.8" data-d="1" data-u=" %">45,8 %</strong> des vendeuses ont été expulsées en deux ans. Faute de froid, <strong data-n="26.1" data-d="1" data-u=" %">26,1 %</strong> de la valeur de la marchandise se perd sur l’année, entre bradage et rejet. Aux étals, les ventes se règlent à <strong data-n="100" data-u=" %">100 %</strong> en espèces.</p>
  <p class="srcn">Rapport final de l’étude, p. 1, 18, 23 et 28 · fiches contrôlées sur des sites choisis : ce sont des tendances, pas des moyennes pour toute la ville.</p>
- <a class="go" href="#carte">Explorer la carte des marchés →</a>
+ <a class="go" href="#carte">Explorer la carte des marchés</a>
 </div></section>
-<div class="cont"><div class="w"><p>Votre marché n’est pas sur la carte ? Mairies, délégués, vendeuses, grossistes et transporteurs peuvent compléter AgroSouk.</p><a class="go" href="#contribuer">Ajouter une information →</a></div></div>
+<div class="cont"><div class="w"><p>Votre marché n’est pas sur la carte ? Mairies, délégués, vendeuses, grossistes et transporteurs peuvent compléter AgroSouk.</p><a class="go" href="#contribuer">Ajouter une information</a></div></div>
 </div>
 <div class="page" id="carte">
 <section class="band"><div class="w">
  <h1 class="ph" tabindex="-1">Carte des marchés</h1>
  <div class="bar1" id="bar1">
   <div><label for="f-vue">Afficher</label><select id="f-vue">
-   <option value="gestion">Gestion des marchés</option><option value="flux">Flux d’approvisionnement</option><option value="cons">Conservation et stockage</option><option value="hm">Vente hors marché</option><option value="contrib">Contributions validées</option><option value="cour">Couronnes d’approvisionnement</option><option value="phase">Déploiement 2027–2031</option></select></div>
+   <option value="gestion">Gestion des marchés</option><option value="flux">Flux d’approvisionnement</option><option value="cons">Conservation et stockage</option><option value="hm">Vente hors marché</option><option value="contrib">Contributions validées</option><option value="cour">Couronnes d’approvisionnement</option><option value="phase">Déploiement 2027-2031</option></select></div>
   <div><label for="f-zone">Commune</label><select id="f-zone"><option value="">Toutes</option></select></div>
   <div><label for="f-prod">Produits</label><select id="f-prod"><option value="">Tous</option></select></div>
   <div><label for="f-mode">Transport</label><select id="f-mode"><option value="">Tous</option></select></div>
@@ -258,7 +310,7 @@ footer{background:var(--red);color:#fff;font-size:14px}footer a{color:#fff}
   <div><label for="f-mk">Marché</label><select id="f-mk"></select></div>
  </div>
  <div class="vt"><button id="v-map" aria-pressed="true">Carte</button><button id="v-list" aria-pressed="false">Liste</button><button id="ftog" type="button" aria-expanded="false" aria-controls="bar1">Filtres</button><button class="reset" id="reset">Réinitialiser</button></div>
- <div class="phc" id="phc" hidden role="group" aria-label="Phase du déploiement"><button data-ph="1" aria-pressed="true">Phase 1 · 2027–2028</button><button data-ph="2" aria-pressed="false">Phase 2 · 2029–2030</button><button data-ph="3" aria-pressed="false">Phase 3 · 2031 et après</button><button id="play" type="button">Lire la séquence</button></div>
+ <div class="phc" id="phc" hidden role="group" aria-label="Phase du déploiement"><button data-ph="1" aria-pressed="true">Phase 1 · 2027-2028</button><button data-ph="2" aria-pressed="false">Phase 2 · 2029-2030</button><button data-ph="3" aria-pressed="false">Phase 3 · 2031 et après</button><button id="play" type="button">Lire la séquence</button></div>
  <div class="mapbox" id="mapbox">
   <div class="mapwrap"><svg class="map" id="map" role="group" aria-label="Carte des marchés de N’Djamena : touchez un marché, un flux ou une couronne pour le détail ; la vue Liste donne les mêmes informations"></svg><div class="leg" id="leg"></div><p class="lim">Limites des communes : tracé indicatif, non officiel.</p></div>
   <aside id="panel" aria-live="polite"></aside>
@@ -268,7 +320,7 @@ footer{background:var(--red);color:#fff;font-size:14px}footer a{color:#fff}
  <div class="dl"><button type="button" id="dl-csv">Télécharger les données (tableur)</button><button type="button" id="dl-png">Image de la carte</button><button type="button" id="dl-lnk">Copier le lien de cette vue</button><span id="dl-msg" aria-live="polite"></span></div>
 <p class="also"><a class="go" href="#contribuer">Signaler un marché ou un flux</a></p>
 </div></section>
-<div class="next"><div class="w"><a class="go" href="#approvisionnement">D’où viennent les produits →</a></div></div>
+<div class="next"><div class="w"><a class="go" href="#approvisionnement">D’où viennent les produits</a></div></div>
 </div>
 <div class="page" id="approvisionnement">
 <section class="band gry"><div class="w">
@@ -293,9 +345,9 @@ footer{background:var(--red);color:#fff;font-size:14px}footer a{color:#fff}
   </div>
   <div data-rv><h3>Une année de marché</h3>
    <div class="sz">
-    <div><span class="m">NOV.–FÉV.</span><h4>Saison sèche et fraîche</h4><div class="rg"><i class="gu" style="bottom:42.5%;height:10%"></i><b class="avg" style="bottom:65.25%"></b></div><p class="v">Pertes 17–21 %</p><p class="px">Prix bas : indice 92 à 100</p></div>
-    <div><span class="m">MARS–MAI</span><h4>Chaleur et étiage</h4><div class="rg"><i class="gu" style="bottom:85%;height:5%"></i><b class="avg" style="bottom:65.25%"></b></div><p class="v">Pic 34–36 %</p><p class="px">Prix au plus haut en mai : 165</p></div>
-    <div><span class="m">JUIN–SEPT.</span><h4>Hivernage</h4><div class="rg"><i class="gu" style="bottom:65%;height:12.5%"></i><b class="avg" style="bottom:65.25%"></b></div><p class="v">Pertes 26–31 %</p><p class="px">Pluies et inondations urbaines</p></div>
+    <div><span class="m">Novembre à février</span><h4>Saison sèche et fraîche</h4><div class="rg"><i class="gu" style="bottom:42.5%;height:10%"></i><b class="avg" style="bottom:65.25%"></b></div><p class="v">Pertes de 17 à 21 %</p><p class="px">Prix bas : indice 92 à 100</p></div>
+    <div><span class="m">Mars à mai</span><h4>Chaleur et étiage</h4><div class="rg"><i class="gu" style="bottom:85%;height:5%"></i><b class="avg" style="bottom:65.25%"></b></div><p class="v">Pic de 34 à 36 %</p><p class="px">Prix au plus haut en mai : 165</p></div>
+    <div><span class="m">Juin à septembre</span><h4>Hivernage</h4><div class="rg"><i class="gu" style="bottom:65%;height:12.5%"></i><b class="avg" style="bottom:65.25%"></b></div><p class="v">Pertes de 26 à 31 %</p><p class="px">Pluies et inondations urbaines</p></div>
     <div><span class="m">OCT.</span><h4>Crue du Chari</h4><div class="rg"><span class="nc">non chiffré</span><b class="avg" style="bottom:65.25%"></b></div><p class="v">Pertes non chiffrées</p><p class="px">Prix : pic à 168</p></div>
    </div>
    <p class="srcn">Barre rouge : part de la marchandise perdue ou bradée faute de froid. Pointillés : moyenne annuelle de 26,1 %. Indice des prix base 100 en décembre, moyenne annuelle 129,2 (rapport, p. 65 à 68).</p>
@@ -303,7 +355,7 @@ footer{background:var(--red);color:#fff;font-size:14px}footer a{color:#fff}
  </div>
 <p class="also"><a class="go" href="#carte" data-vue="flux">Voir les flux sur la carte</a></p>
 </div></section>
-<div class="next"><div class="w"><a class="go" href="#journee">La journée d’une vendeuse →</a></div></div>
+<div class="next"><div class="w"><a class="go" href="#journee">La journée d’une vendeuse</a></div></div>
 </div>
 <div class="page" id="journee">
 <section class="band"><div class="w">
@@ -312,15 +364,15 @@ footer{background:var(--red);color:#fff;font-size:14px}footer a{color:#fff}
   <div><time>5 h</time><h3>Achat</h3><p>Chez le grossiste, pour un à trois jours.</p></div>
   <div><time>6 h</time><h3>Moto-taxi</h3><p>À sa charge.</p><p class="c">250 à 2 000 FCFA</p></div>
   <div><time>7 h</time><h3>Installation</h3><p>Table, sac au sol ou bord de voie.</p><p class="c">50 à 100 FCFA</p></div>
-  <div><time>7–18 h</time><h3>Vente</h3><p>Au tas ou au koro, en espèces ; arrosage des feuilles.</p></div>
+  <div><time>7 h à 18 h</time><h3>Vente</h3><p>Au tas ou au koro, en espèces ; arrosage des feuilles.</p></div>
   <div><time>Soir</time><h3>Invendus</h3><p>Revendus le lendemain, puis bradés : 100 FCFA deviennent 75 ou 50.</p></div>
  </div>
  <div class="grid jr">
   <div data-rv><h3>Présence sur l’étal</h3>
    <div class="vb">
-    <div><b data-n="75.5" data-d="1" data-u=" %">75,5 %</b><i class="gu" style="height:75.5%"></i><span>7–10 h</span></div>
-    <div><b data-n="69.4" data-d="1" data-u=" %">69,4 %</b><i class="gu" style="height:69.4%"></i><span>10–13 h</span></div>
-    <div><b data-n="59.2" data-d="1" data-u=" %">59,2 %</b><i class="gu" style="height:59.2%"></i><span>13–16 h</span></div>
+    <div><b data-n="75.5" data-d="1" data-u=" %">75,5 %</b><i class="gu" style="height:75.5%"></i><span>7-10 h</span></div>
+    <div><b data-n="69.4" data-d="1" data-u=" %">69,4 %</b><i class="gu" style="height:69.4%"></i><span>10-13 h</span></div>
+    <div><b data-n="59.2" data-d="1" data-u=" %">59,2 %</b><i class="gu" style="height:59.2%"></i><span>13-16 h</span></div>
     <div><b data-n="10.2" data-d="1" data-u=" %">10,2 %</b><i class="gu" style="height:10.2%"></i><span>Après 16 h</span></div>
    </div>
    <p class="srcn">Part des vendeuses présentes sur leur étal, 49 questionnaires (rapport, p. 21). Après 16 h, les invendus sont bradés faute de froid.</p>
@@ -350,7 +402,7 @@ footer{background:var(--red);color:#fff;font-size:14px}footer a{color:#fff}
   </div>
  </div>
 </div></section>
-<div class="next"><div class="w"><a class="go" href="#gouvernance">Qui gère les places →</a></div></div>
+<div class="next"><div class="w"><a class="go" href="#gouvernance">Qui gère les places</a></div></div>
 </div>
 <div class="page" id="gouvernance">
 <section class="band blk"><div class="w">
@@ -367,7 +419,7 @@ footer{background:var(--red);color:#fff;font-size:14px}footer a{color:#fff}
  <p class="srcn">Rapport, p. 1 et 23 · 72 fiches vendeurs, dont 46 détaillées et 11 vendeuses qui paient un particulier.</p>
 <p class="also"><a class="go" href="#carte" data-vue="gestion">Voir la gestion sur la carte</a></p>
 </div></section>
-<div class="next"><div class="w"><a class="go" href="#options">Les options d’intervention →</a></div></div>
+<div class="next"><div class="w"><a class="go" href="#options">Les options d’intervention</a></div></div>
 </div>
 <div class="page" id="options">
 <section class="band"><div class="w">
@@ -382,7 +434,7 @@ footer{background:var(--red);color:#fff;font-size:14px}footer a{color:#fff}
  <div class="cmp" data-rv><div class="cmph"><h3>Ce que produit chaque option</h3><div class="tg" id="cmp-tg" role="group" aria-label="Choisir l’indicateur"></div></div><p class="cmpd" id="cmp-d"></p><div id="cmp-rows"></div><p class="srcn">Investissements comparables : S1 161,57 M FCFA, S2 161,60 M FCFA, S3 166,40 M FCFA. Le portefeuille Tandem (325,57 M FCFA) associe un pôle neuf, un espace réaménagé et deux modules de froid solaire ; c’est l’option que recommande le rapport (p. 42 à 47).</p></div>
 <p class="also"><a class="go" href="#carte" data-vue="cons">Voir la conservation sur la carte</a></p>
 </div></section>
-<div class="next"><div class="w"><a class="go" href="#contribuer">Compléter AgroSouk →</a></div></div>
+<div class="next"><div class="w"><a class="go" href="#contribuer">Compléter AgroSouk</a></div></div>
 </div>
 <div class="page" id="contribuer">
 <section class="band"><div class="w">
@@ -402,7 +454,7 @@ footer{background:var(--red);color:#fff;font-size:14px}footer a{color:#fff}
   </div>
   <div class="pick"><p id="c-pickt">Touchez la carte pour placer le lieu</p><svg class="map" id="pmap" role="group" aria-label="Carte pour placer le lieu signalé ; sans souris, utilisez la liste des repères en dessous"></svg><p class="cnt" id="c-pos">Aucun lieu placé.</p><button type="button" class="gps" id="c-gps">Utiliser la position de mon téléphone</button><p class="cnt">La position sert seulement à placer le lieu ou à mesurer la distance au marché choisi.</p><label for="c-rep" style="margin-top:12px">Ou placer le lieu près d’un repère</label><select id="c-rep"><option value="">Choisir un marché proche</option></select><p class="ctl" id="c-ctl" aria-live="polite"></p></div>
  </form>
- <div class="grid how"><div><b>1</b>Vous envoyez une fiche.</div><div><b>2</b>L’administrateur la vérifie.</div><div><b>3</b>Elle apparaît sur la carte.</div></div>
+ <p class="how">Chaque fiche envoyée est vérifiée par l’administrateur avant d’apparaître sur la carte.</p>
  <div id="c-off" class="emp" hidden>Le formulaire s’ouvrira dès que le site sera relié à sa feuille de suivi.</div>
 </div></section>
 </div>
@@ -416,7 +468,7 @@ footer{background:var(--red);color:#fff;font-size:14px}footer a{color:#fff}
  <div class="obs" id="obs"></div>
 <p class="also"><a class="go" href="#contribuer" data-pre="marche:">Ajouter un marché absent</a></p>
 </div></section>
-<div class="next"><div class="w"><a class="go" href="#carte">Voir la carte →</a></div></div>
+<div class="next"><div class="w"><a class="go" href="#carte">Voir la carte</a></div></div>
 </div>
 
 <div class="page" id="fiche">
@@ -460,7 +512,7 @@ footer{background:var(--red);color:#fff;font-size:14px}footer a{color:#fff}
 <section class="band"><div class="w">
  <h1 class="ph" tabindex="-1">Page introuvable</h1>
  <p>Cette adresse ne correspond à aucune page d’AgroSouk.</p>
- <a class="go" href="#carte">Aller à la carte des marchés →</a>
+ <a class="go" href="#carte">Aller à la carte des marchés</a>
 </div></section>
 </div>
 
@@ -469,13 +521,13 @@ footer{background:var(--red);color:#fff;font-size:14px}footer a{color:#fff}
  <h1 class="ph" tabindex="-1">Méthode et sources</h1>
  <div class="grid met">
   <div><h3>Collecte</h3><p>Questionnaires vendeurs, consommateurs, producteurs, transporteurs et transformatrices ; fiches de site ; entretiens et groupes. Saisie en ville du 2 au 5 décembre 2026, visites en périphérie les 9 et 10 décembre : 319 fiches, 12 fiches de transformatrices et 8 fiches de marché (rapport, p. 4). Chaque information porte sa source et sa date : « enquête » pour l’étude, « contribution validée » pour les fiches envoyées ensuite.</p></div>
-  <div><h3>Prudence</h3><p>Les chiffres affichés viennent du rapport final, après contrôle qualité des fiches. Ils décrivent des tendances sur des sites choisis et ne valent pas pour toute la ville (rapport, p. 4). Les montants de la carte viennent des fiches et des actes municipaux. Aucun point individuel de personne enquêtée sur la carte. Directions des flux extérieurs et couronnes indicatives ; le déploiement 2027–2031 est une projection.</p></div>
+  <div><h3>Prudence</h3><p>Les chiffres affichés viennent du rapport final, après contrôle qualité des fiches. Ils décrivent des tendances sur des sites choisis et ne valent pas pour toute la ville (rapport, p. 4). Les montants de la carte viennent des fiches et des actes municipaux. Aucun point individuel de personne enquêtée sur la carte. Directions des flux extérieurs et couronnes indicatives ; le déploiement 2027-2031 est une projection.</p></div>
   <div><h3>Relever un prix</h3><ol style="margin:0;padding-left:18px;font-size:14px"><li>Un même produit, de la qualité la moins chère.</li><li>L’unité locale (tas, koro, sac…) et, si possible, son poids.</li><li>Trois ou quatre prix, chez des vendeuses différentes.</li><li>L’heure du relevé, de préférence le matin.</li></ol><p style="margin-top:8px">Le site retient le prix du milieu (la médiane) et garde les autres dans la feuille.</p></div>
   <div><h3>Sources</h3><ul><li>Fiches des huit marchés et fiches transport, déc. 2026</li><li>Annexe fiscale 2026, arrêté n° 102</li><li>N’Djamena 2040, projet PILIER</li><li>Avant-projet du marché Dombolo</li><li>Rapport final de mission sur les pôles de distribution agroalimentaire de N’Djamena (DDC, décembre 2026) : les pages sont citées sous chaque graphique</li><li>Données publiées : téléchargeables depuis la carte, vue par vue</li></ul></div>
   <div><h3>Protection des personnes</h3><ul><li>Les points de vente hors marché ne sont jamais montrés un par un : ils sont regroupés par zones d’environ 600 mètres, et une zone n’apparaît qu’à partir de trois fiches.</li><li>Les noms et téléphones des contributeurs ne quittent jamais la feuille de suivi. Ils ne sont gardés qu’avec l’accord de la personne, puis effacés après la durée annoncée.</li><li>La fonction d’un contributeur n’est affichée que si l’administrateur l’a vérifiée.</li><li>Chaque validation garde le nom de la personne qui valide et la date.</li><li>Communes : tracé indicatif, non officiel (points centraux OpenStreetMap, quartiers documentés, fiches de marché ; contour de la ville d’après les districts sanitaires)</li></ul></div>
  </div>
 </div></section>
-<div class="next"><div class="w"><a class="go" href="#accueil">Retour à l’accueil →</a></div></div>
+<div class="next"><div class="w"><a class="go" href="#accueil">Retour à l’accueil</a></div></div>
 </div>
 
 </main>
@@ -586,7 +638,7 @@ function mpanel(m){
  <dt>Approvisionnement</dt><dd>${fl.length?[...new Set(fl.map(f=>f.o))].map(esc).join(', '):'Non documenté'}</dd>
  <dt>Transport</dt><dd>${[...new Set(fl.flatMap(f=>f.m))].filter(x=>x!=='Non relevé').map(esc).join(', ')||'Non relevé'}</dd>
  ${ps.length?`<dt>Prix signalés</dt><dd>${ps.map(p=>`${esc(p.d.produit_nom||p.d.produit)} : ${esc(p.d.prix)} FCFA ${esc(p.d.unite)} (${esc(p.date)}${p.profil?', '+esc(p.profil):''})`).join('<br>')}</dd>`:''}</dl>
- <p class="src"><span class="bdg">Enquête</span> Fiche de marché relevée du 2 au 5 décembre 2026.${ps.length?' Prix : contributions validées, datées.':''}</p>${m.dep?'':`<a class="go" style="color:#fff;margin-top:14px" href="#marche-${m.id}">Ouvrir la fiche du marché →</a>`}`}
+ <p class="src"><span class="bdg">Enquête</span> Fiche de marché relevée du 2 au 5 décembre 2026.${ps.length?' Prix : contributions validées, datées.':''}</p>${m.dep?'':`<a class="go" style="color:#fff;margin-top:14px" href="#marche-${m.id}">Ouvrir la fiche du marché</a>`}`}
 function cpanel(c){const d=c.d||{};return `<span class="bdg">Contribution validée</span><p class="a">Envoyée le ${esc(c.date||'')}</p><h3>${esc(c.nom||'Sans nom')}</h3><dl>
  <dt>Type</dt><dd>${esc({marche:'Marché',hors:'Point de vente hors marché',prix:'Prix observé',maj:'Correction'}[c.type]||c.type)}</dd>
  ${Object.entries(d).filter(([k,v])=>v&&!['marche','produit'].includes(k)).map(([k,v])=>`<dt>${esc(LB[k]||k)}</dt><dd>${esc(Array.isArray(v)?v.join(', '):v)}</dd>`).join('')}
@@ -597,7 +649,7 @@ function panel(h){const p=$('panel');p.innerHTML=h;countUp(p)}
 function selM(id){S.sel=id;$('f-mk').value=id;const m=M.find(x=>x.id===id);panel(mpanel(m));draw();renderList();share()}
 
 function renderList(){if(!S.list)return;let h='';
- if(S.vue==='cour'){h='<table class="stack"><thead><tr><th>Couronne</th><th>Distance</th><th>Bassins cités</th><th>Source</th></tr></thead><tbody>'+RG.map((g,i)=>`<tr data-r="${i}"><td>${esc(g.k)}</td><td>${esc(g.km)}</td><td>${esc(g.t)}</td><td>Rapport, p. 18–19</td></tr>`).join('')+'</tbody></table>'}
+ if(S.vue==='cour'){h='<table class="stack"><thead><tr><th>Couronne</th><th>Distance</th><th>Bassins cités</th><th>Source</th></tr></thead><tbody>'+RG.map((g,i)=>`<tr data-r="${i}"><td>${esc(g.k)}</td><td>${esc(g.km)}</td><td>${esc(g.t)}</td><td>Rapport, p. 18-19</td></tr>`).join('')+'</tbody></table>'}
  else if(S.vue==='phase'){h='<table class="stack"><thead><tr><th>Phase</th><th>Ajouts</th><th>Arrondissements</th><th>Usagères</th><th>Pertes évitées</th></tr></thead><tbody>'+PH.map(p=>`<tr><td>Phase ${p.n} · ${p.y}</td><td>${esc(p.add)}</td><td>${p.a.join(', ')}</td><td>${nf(p.u)}</td><td>${nf(p.t1)} t/an</td></tr>`).join('')+'</tbody></table>'}
  else if(S.vue==='flux'){h='<table class="stack"><thead><tr><th>Origine</th><th>Destination</th><th>Transport</th><th>Produits</th><th>Source</th></tr></thead><tbody>'+flows().map((f,i)=>{const m=M.find(x=>x.id===f.d);return `<tr data-f="${i}"><td>${esc(f.o)}</td><td>${esc(m?m.n:'')}</td><td>${f.m.map(esc).join(', ')}</td><td>${f.p.map(i=>esc(pn(i))).join(', ')}</td><td>${esc(f.s)}${f.date?' · '+esc(f.date):' · déc. 2026'}</td></tr>`}).join('')+'</tbody></table>'}
  else if(S.vue==='contrib'){h='<table class="stack"><thead><tr><th>Nom</th><th>Type</th><th>Commune</th><th>Date</th><th>Source</th></tr></thead><tbody>'+(contribs().map((c,i)=>`<tr data-c="${i}"><td>${esc(c.nom)}</td><td>${esc(c.type)}</td><td>${esc(zoneOf(c.lat,c.lng))}</td><td>${esc(c.date)}</td><td>${esc(c.profil||'')}</td></tr>`).join('')||'<tr><td colspan="5">Aucune contribution validée pour l’instant.</td></tr>')+'</tbody></table>'}
@@ -695,7 +747,7 @@ function fiche(id){const m=real.find(x=>x.id===id);if(!m)return false;const i=re
  const sv=$('fmap');sv.setAttribute('viewBox',`0 0 ${W} ${HH}`);const [x,y]=xy(m.la,m.lo);sv.innerHTML=base(m.z)+`<circle cx="${x}" cy="${y}" r="20" fill="#DC0018" stroke="#fff" stroke-width="5"/>`;
  $('fa').innerHTML=`${CAN?`<a href="#contribuer" data-pre="prix:${id}">Signaler un prix ici</a><a href="#contribuer" data-pre="maj:${id}">Corriger cette fiche</a><a href="#contribuer" data-pre="flux:${id}">Signaler un arrivage</a>`:''}<a href="#carte" data-sel="${id}">Voir sur la carte</a>`;
  const p=real[(i+real.length-1)%real.length],n=real[(i+1)%real.length];
- $('fnav').innerHTML=`<a class="go" href="#marche-${p.id}">← ${esc(p.n)}</a><a class="go" href="#marche-${n.id}">${esc(n.n)} →</a>`;return true}
+ $('fnav').innerHTML=`<a class="go" href="#marche-${p.id}">${esc(p.n)}</a><a class="go" href="#marche-${n.id}">${esc(n.n)}</a>`;return true}
 function stats(){audience();if(!API){$('stat').innerHTML='<div style="grid-column:1/-1">Les compteurs de fiches publiées s’affichent une fois le site relié à sa feuille Google.</div>';return}const T=[['marche','Marchés'],['hors','Points hors marché'],['flux','Flux'],['prix','Prix'],['maj','Corrections']];$('stat').innerHTML=T.map(([k,l])=>`<div><strong>${C.filter(c=>c.type===k).length}</strong>${l} publiés</div>`).join('')}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-pre],[data-sel]');if(!a)return;
  if(a.dataset.sel){S.sel=a.dataset.sel;setTimeout(()=>selM(a.dataset.sel),0);return}
@@ -769,8 +821,8 @@ function commune(k){k=decodeURIComponent(k);if(!CK().includes(k))return false;co
   <h2 style="margin-top:28px">Fiches validées sur la commune</h2>${cs.length?'<ul>'+cs.slice(-10).reverse().map(c=>`<li>${esc(c.date)} · ${esc({marche:'Marché',prix:'Prix',flux:'Flux',maj:'Correction'}[c.type]||c.type)} · ${esc(c.nom)}</li>`).join('')+'</ul>':`<p>${API?'Aucune fiche validée pour l’instant.':'Les fiches validées apparaîtront ici une fois le site relié à sa feuille de suivi.'}</p>`}</div>
   <div><h2>Repères</h2><ul><li>Zones de vente hors marché publiées : ${hz}</li><li>Déploiement prévu par le rapport : ${ph?`phase ${ph.n} (${ph.y})`:po?'en option en phase 1':'aucune phase prévue'}</li></ul>
   <p style="margin-top:16px">Les référents désignés par la commune valident les fiches de leur arrondissement dans la feuille de suivi. Chaque validation garde le nom de la personne et la date.</p>
-  <p class="also"><a class="go" href="#carte?vue=gestion&amp;zone=${encodeURIComponent(k)}">Voir la commune sur la carte →</a></p>${CAN?`<p><a class="go" href="#contribuer">Signaler une information →</a></p>`:''}</div></div>`;
- const p=CK()[(i+CK().length-1)%CK().length],n=CK()[(i+1)%CK().length];$('cmnav').innerHTML=`<a class="go" href="#commune-${encodeURIComponent(p)}">← ${esc(cname(p))}</a><a class="go" href="#commune-${encodeURIComponent(n)}">${esc(cname(n))} →</a>`;return true}
+  <p class="also"><a class="go" href="#carte?vue=gestion&amp;zone=${encodeURIComponent(k)}">Voir la commune sur la carte</a></p>${CAN?`<p><a class="go" href="#contribuer">Signaler une information</a></p>`:''}</div></div>`;
+ const p=CK()[(i+CK().length-1)%CK().length],n=CK()[(i+1)%CK().length];$('cmnav').innerHTML=`<a class="go" href="#commune-${encodeURIComponent(p)}">${esc(cname(p))}</a><a class="go" href="#commune-${encodeURIComponent(n)}">${esc(cname(n))}</a>`;return true}
 
 /* ---------- v5.1 : mise en route ---------- */
 function init51(){
@@ -794,7 +846,7 @@ const ncSet=()=>{try{return localStorage.getItem('as-nc')==='1'}catch(e){return 
 
 /* ---------- v5 : apparitions et compteurs ---------- */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MO=!RM&&'IntersectionObserver' in window;
+const MO=false;
 if(MO)document.documentElement.classList.add('mo');
 const IO=MO?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');countUp(e.target);IO.unobserve(e.target)}}),{threshold:.12}):null;
 function reveal(r){if(!r)return;r.querySelectorAll('[data-rv]:not(.in)').forEach(el=>{if(IO)IO.observe(el);else el.classList.add('in')})}
@@ -816,12 +868,12 @@ function cour(){const cx=500,cy=350,F2=['var(--ld4)','var(--ld7)','var(--ld10)',
  let c='';DIR.forEach(([ri,n,a])=>{const g=RG[ri],pr=ri?RG[ri-1].r:44,rr=ri?(pr+g.r)/2:85,t=a*Math.PI/180,x=cx+rr*Math.cos(t),y=cy+rr*Math.sin(t),x2=cx+48*Math.cos(t),y2=cy+48*Math.sin(t);
   s+=`<path class="sp" d="M${x.toFixed(1)},${y.toFixed(1)}L${x2.toFixed(1)},${y2.toFixed(1)}"/><path class="fp2" d="M${x.toFixed(1)},${y.toFixed(1)}L${x2.toFixed(1)},${y2.toFixed(1)}"/>`;c+=chip(n,x,y)});
  return s+c+`<circle class="ctr" cx="${cx}" cy="${cy}" r="46"/><text class="ctl" x="${cx}" y="${cy}" style="font-size:14px">N’Djamena</text>`}
-function rpanel(i){const g=RG[i];return `<span class="bdg">Enquête · décembre 2026</span><p class="a">Couronne ${i+1} sur 4 · ${esc(g.km)}</p><h3>${esc(g.k)}</h3><dl><dt>Bassins cités</dt><dd>${esc(g.t)}</dd>${g.m?`<dt>Transport</dt><dd>${esc(g.m)}</dd>`:''}<dt>Coût du transport, tous trajets</dt><dd>De 100 à 3 000 FCFA par colis, jusqu’à 1,0 à 1,4 million FCFA pour un camion longue distance, avec 1 à 48 arrêts ou contrôles payants par trajet.</dd></dl><p class="src">Rapport final, p. 18–19 (fiches transport et producteurs). Distances du rapport ; directions indicatives.</p>`}
+function rpanel(i){const g=RG[i];return `<span class="bdg">Enquête · décembre 2026</span><p class="a">Couronne ${i+1} sur 4 · ${esc(g.km)}</p><h3>${esc(g.k)}</h3><dl><dt>Bassins cités</dt><dd>${esc(g.t)}</dd>${g.m?`<dt>Transport</dt><dd>${esc(g.m)}</dd>`:''}<dt>Coût du transport, tous trajets</dt><dd>De 100 à 3 000 FCFA par colis, jusqu’à 1,0 à 1,4 million FCFA pour un camion longue distance, avec 1 à 48 arrêts ou contrôles payants par trajet.</dd></dl><p class="src">Rapport final, p. 18-19 (fiches transport et producteurs). Distances du rapport ; directions indicatives.</p>`}
 
 /* ---------- v5 : déploiement 2027-2031 (rapport, p. 71-72) ---------- */
 const PH=[
- {n:1,y:'2027–2028',t:'Pilote Tandem',a:['3e','7e','8e'],opt:['1er','2e'],add:'Un pôle neuf sous bail OHADA (corridor 7e–8e ou 2e), un espace réaménagé en partenariat public-privé (Taradona ou Dombolo) et deux modules de froid solaire.',mk:['taradona','dombolo'],c:'325,6',cc:'325,6',u:790,mp:31,t1:302,v:'190,6',e:21,s:4},
- {n:2,y:'2029–2030',t:'Polarités du schéma directeur',a:['1er','2e','3e','6e','7e','8e'],opt:[],add:'Un pôle neuf avec boutique-témoin (2e), un pôle neuf à Diguel (8e), deux espaces réaménagés (Dombolo, deuxième lot ; Lotako, 6e) et deux modules de froid solaire.',mk:['dombolo'],c:'567,9',cc:'893,5',u:1950,mp:87,t1:757,v:'478,6',e:55,s:10},
+ {n:1,y:'2027-2028',t:'Pilote Tandem',a:['3e','7e','8e'],opt:['1er','2e'],add:'Un pôle neuf sous bail OHADA (corridor 7e et 8e ou 2e), un espace réaménagé en partenariat public-privé (Taradona ou Dombolo) et deux modules de froid solaire.',mk:['taradona','dombolo'],c:'325,6',cc:'325,6',u:790,mp:31,t1:302,v:'190,6',e:21,s:4},
+ {n:2,y:'2029-2030',t:'Polarités du schéma directeur',a:['1er','2e','3e','6e','7e','8e'],opt:[],add:'Un pôle neuf avec boutique-témoin (2e), un pôle neuf à Diguel (8e), deux espaces réaménagés (Dombolo, deuxième lot ; Lotako, 6e) et deux modules de froid solaire.',mk:['dombolo'],c:'567,9',cc:'893,5',u:1950,mp:87,t1:757,v:'478,6',e:55,s:10},
  {n:3,y:'2031 et après',t:'Grand N’Djamena',a:['1er','2e','3e','4e','6e','7e','8e','9e','10e'],opt:[],add:'Un pôle au sud, hors zone de crue (9e, Toukra ou Nguéli, après les digues), un pôle au nord (10e, Lamadji) et deux modules de froid solaire (marché à mil, Farcha).',mk:['mil','ngueli'],c:'406,3',cc:'1 299,8',u:2730,mp:123,t1:1061,v:'670,9',e:77,s:14}];
 function basePh(){const p=PH[S.ph-1],pv=S.ph>1?PH[S.ph-2].a:[];let s='';
  for(const [k,v] of Object.entries(Z.z)){let f=fill(k),nw='',lab='';
@@ -831,8 +883,8 @@ function phMk(){let s='';PH[S.ph-1].mk.forEach((id,i)=>{const m=M.find(x=>x.id==
  s+=`<g class="mk" data-id="${m.id}" style="--i:${i}" tabindex="0" role="button" aria-label="${esc(m.n)}"><circle cx="${x}" cy="${y}" r="${15*SC()}" fill="#141414"/><text x="${x}" y="${y}">${i+1}</text></g><text class="ml" x="${x+22}" y="${y-16}">${esc(m.n)}</text>`});return s}
 function phpanel(){const p=PH[S.ph-1];return `<span class="bdg">Projection du rapport</span><p class="a">Phase ${p.n} sur 3 · ${p.y}</p><h3>${esc(p.t)}</h3><dl><dt>Ce qui s’ajoute</dt><dd>${esc(p.add)}</dd><dt>Arrondissements couverts</dt><dd>${p.a.join(', ')}${p.opt.length?' ; en option : '+p.opt.join(', '):''}</dd></dl>
  <div class="pt"><div><strong data-n="${p.u}">${nf(p.u)}</strong><span>usagères directes</span></div><div><strong data-n="${p.mp}">${p.mp}</strong><span>petites entreprises de transformation certifiées</span></div><div><strong data-n="${p.t1}" data-u=" t">${nf(p.t1)} t</strong><span>de pertes évitées par an (${p.v} M FCFA)</span></div><div><strong data-n="${p.e}">${p.e}</strong><span>emplois salariés</span></div></div>
- <p class="src">Cumuls en fin de phase, ${p.s} sites au total. Investissement de la phase : ${p.c} M FCFA, soit ${p.cc} M FCFA en cumul. Rapport final, p. 71–72. Chaque site reste soumis aux conditions foncières et au risque d’inondation (p. 47).</p>`}
-function fx(svg){if(!S.fx)return;S.fx=0;svg.classList.remove('an');void svg.getBoundingClientRect();svg.classList.add('an')}
+ <p class="src">Cumuls en fin de phase, ${p.s} sites au total. Investissement de la phase : ${p.c} M FCFA, soit ${p.cc} M FCFA en cumul. Rapport final, p. 71-72. Chaque site reste soumis aux conditions foncières et au risque d’inondation (p. 47).</p>`}
+function fx(svg){S.fx=0}
 function setPh(n){S.ph=n;document.querySelectorAll('#phc [data-ph]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ph===n));if(S.vue==='phase'){panel(phpanel());S.fx=1;draw();renderList();share()}}
 function stop(){if(PT){clearInterval(PT);PT=null;$('play').textContent='Lire la séquence'}}
 
@@ -858,7 +910,7 @@ function rows(){const E='Enquête AgroSouk, 2-5 déc. 2026';
  if(S.vue==='gestion')contribs().forEach(c=>r.push([c.nom,zoneOf(c.lat,c.lng),(c.d||{}).gestion||'','','','','',c.lat,c.lng,'Contribution validée, '+c.date+(c.profil?', '+c.profil:'')]));return r}
 function csv(){const q=v=>{const s=String(v??'');return /[";\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
  const t='﻿'+rows().map(r=>r.map(q).join(';')).join('\r\n');save(new Blob([t],{type:'text/csv;charset=utf-8'}),`agrosouk_${S.vue}_${today()}.csv`);dmsg('Tableur téléchargé')}
-const VN={gestion:'Gestion des marchés',flux:'Flux d’approvisionnement',cons:'Conservation et stockage',hm:'Vente hors marché',contrib:'Contributions validées',cour:'Couronnes d’approvisionnement',phase:'Déploiement 2027–2031'};
+const VN={gestion:'Gestion des marchés',flux:'Flux d’approvisionnement',cons:'Conservation et stockage',hm:'Vente hors marché',contrib:'Contributions validées',cour:'Couronnes d’approvisionnement',phase:'Déploiement 2027-2031'};
 async function png(){try{const svg=$('map'),cl=svg.cloneNode(true);
  const P=['fill','fill-opacity','stroke','stroke-width','stroke-dasharray','stroke-opacity','font-family','font-size','font-weight','text-anchor','dominant-baseline','paint-order','stroke-linejoin'];
  const a=[svg,...svg.querySelectorAll('*')],b=[cl,...cl.querySelectorAll('*')];a.forEach((el,i)=>{const cs=getComputedStyle(el);b[i].setAttribute('style',P.map(p=>`${p}:${cs.getPropertyValue(p)}`).join(';'))});
@@ -907,7 +959,7 @@ function obs(){const el=$('obs');if(!el)return;const h='<h3 class="t">Ce que dis
 const PN={accueil:'Accueil',carte:'Carte',marches:'Marchés',approvisionnement:'Approvisionnement',journee:'Journée',gouvernance:'Gouvernance',options:'Options',methode:'Méthode',contribuer:'Contribuer',administrer:'Administration',communes:'Communes',introuvable:'Page introuvable'};
 const plab=k=>{if(String(k).startsWith('commune:'))return 'Commune · '+k.slice(8)+' arrondissement';if(String(k).startsWith('fiche:')){const m=M.find(x=>x.id===k.slice(6));return 'Fiche · '+(m?m.n:k.slice(6))}return PN[k]||k};
 const dfr=s=>{const m=String(s).match(/(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]:s};
-async function audience(){const el=$('aud');const gl=/^[a-z0-9-]+$/.test(GC)?`<a class="go" href="https://${GC}.goatcounter.com" target="_blank" rel="noopener">Statistiques détaillées sur GoatCounter →</a>`:'';
+async function audience(){const el=$('aud');const gl=/^[a-z0-9-]+$/.test(GC)?`<a class="go" href="https://${GC}.goatcounter.com" target="_blank" rel="noopener">Statistiques détaillées sur GoatCounter</a>`:'';
  if(!API){el.innerHTML='<p class="emp">La fréquentation s’affiche ici une fois le site relié à sa feuille Google. Chaque page vue y est notée sans nom, sans adresse et sans cookie.</p>'+gl;return}
  el.innerHTML='<p class="emp">Chargement de la fréquentation…</p>';
  try{const j=await (await fetch(API+'?action=stats')).json();if(!j||!j.jours||!j.jours.length)throw 0;const mx=Math.max(1,...j.jours.map(d=>d.v));
