@@ -3,15 +3,223 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AgroSouk · marchés de produits frais de N’Djamena</title>
-<meta name="description" content="AgroSouk, observatoire des marchés de produits frais de N’Djamena : carte des marchés, flux d’approvisionnement, prix, vente hors marché et contributions validées.">
+<title>Marchés de N’Djamena : carte, prix et approvisionnement · AgroSouk</title>
+<meta name="description" content="Carte des huit marchés de produits frais de N’Djamena, prix médians relevés en décembre 2026, flux d’approvisionnement, taxes et journée des vendeuses.">
+<link rel="canonical" href="https://agrosouk.synergiesahel.org/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1F7A44">
+
 <meta property="og:type" content="website">
-<meta property="og:title" content="AgroSouk · marchés de produits frais de N’Djamena">
-<meta property="og:description" content="AgroSouk, observatoire des marchés de produits frais de N’Djamena : carte des marchés, flux d’approvisionnement, prix, vente hors marché et contributions validées.">
-<meta property="og:image" content="https://agrosouk.synergiesahel.org/agrosouk-partage.png">
+<meta property="og:site_name" content="AgroSouk">
+<meta property="og:title" content="Marchés de N’Djamena : carte, prix et approvisionnement">
+<meta property="og:description" content="Carte des huit marchés de produits frais de N’Djamena, prix médians relevés en décembre 2026, flux d’approvisionnement, taxes et journée des vendeuses.">
 <meta property="og:url" content="https://agrosouk.synergiesahel.org/">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://agrosouk.synergiesahel.org/agrosouk-partage.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AgroSouk, marchés de produits frais de N’Djamena">
+
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Marchés de N’Djamena : carte, prix et approvisionnement">
+<meta name="twitter:description" content="Carte des huit marchés de produits frais de N’Djamena, prix médians relevés en décembre 2026, flux d’approvisionnement, taxes et journée des vendeuses.">
+<meta name="twitter:image" content="https://agrosouk.synergiesahel.org/agrosouk-partage.png">
+<meta name="twitter:image:alt" content="AgroSouk, marchés de produits frais de N’Djamena">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://synergiesahel.org/#organisation",
+      "name": "Synergie Sahel",
+      "url": "https://synergiesahel.org/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "N’Djamena",
+        "addressCountry": "TD"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://agrosouk.synergiesahel.org/#site",
+      "url": "https://agrosouk.synergiesahel.org/",
+      "name": "AgroSouk",
+      "alternateName": "AgroSouk, marchés de produits frais de N’Djamena",
+      "inLanguage": "fr",
+      "publisher": {
+        "@id": "https://synergiesahel.org/#organisation"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://agrosouk.synergiesahel.org/#page",
+      "url": "https://agrosouk.synergiesahel.org/",
+      "name": "Marchés de N’Djamena : carte, prix et approvisionnement",
+      "description": "Carte des huit marchés de produits frais de N’Djamena, prix médians relevés en décembre 2026, flux d’approvisionnement, taxes et journée des vendeuses.",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://agrosouk.synergiesahel.org/#site"
+      },
+      "primaryImageOfPage": "https://agrosouk.synergiesahel.org/agrosouk-partage.png",
+      "about": {
+        "@id": "https://agrosouk.synergiesahel.org/#donnees"
+      },
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15"
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://agrosouk.synergiesahel.org/#donnees",
+      "name": "AgroSouk : marchés de produits frais de N’Djamena, enquête de décembre 2026",
+      "description": "Fiches des huit marchés de produits frais de N’Djamena et fiches transport relevées du 2 au 10 décembre 2026 : localisation des marchés, gestion et frais de place, prix médians au kilo et au litre, flux d’approvisionnement, pertes faute de froid et vente hors marché regroupée par zones. Données téléchargeables depuis la carte, vue par vue.",
+      "url": "https://agrosouk.synergiesahel.org/",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "creator": {
+        "@id": "https://synergiesahel.org/#organisation"
+      },
+      "publisher": {
+        "@id": "https://synergiesahel.org/#organisation"
+      },
+      "temporalCoverage": "2026-12-02/2026-12-10",
+      "measurementTechnique": "Questionnaires vendeurs, consommateurs, producteurs, transporteurs et transformatrices ; fiches de site ; entretiens et groupes",
+      "variableMeasured": [
+        "Prix médian au kilo et au litre",
+        "Part de la marchandise perdue ou bradée faute de froid",
+        "Frais de place par jour",
+        "Mode de transport de la marchandise",
+        "Structure de gestion du marché"
+      ],
+      "keywords": [
+        "marchés de N’Djamena",
+        "produits frais",
+        "prix des légumes",
+        "approvisionnement urbain",
+        "vendeuses",
+        "Tchad"
+      ],
+      "spatialCoverage": [
+        {
+          "@type": "City",
+          "name": "N’Djamena",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "N’Djamena",
+            "addressCountry": "TD"
+          }
+        },
+        {
+          "@type": "Place",
+          "name": "Ardep Timan",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 12.1297,
+            "longitude": 14.9786
+          },
+          "containedInPlace": {
+            "@type": "City",
+            "name": "N’Djamena"
+          }
+        },
+        {
+          "@type": "Place",
+          "name": "Marché central",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 12.1073,
+            "longitude": 15.051
+          },
+          "containedInPlace": {
+            "@type": "City",
+            "name": "N’Djamena"
+          }
+        },
+        {
+          "@type": "Place",
+          "name": "Marché à mil",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 12.1128,
+            "longitude": 15.0555
+          },
+          "containedInPlace": {
+            "@type": "City",
+            "name": "N’Djamena"
+          }
+        },
+        {
+          "@type": "Place",
+          "name": "Dembé",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 12.1062,
+            "longitude": 15.087
+          },
+          "containedInPlace": {
+            "@type": "City",
+            "name": "N’Djamena"
+          }
+        },
+        {
+          "@type": "Place",
+          "name": "Dombolo",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 12.1038,
+            "longitude": 15.0586
+          },
+          "containedInPlace": {
+            "@type": "City",
+            "name": "N’Djamena"
+          }
+        },
+        {
+          "@type": "Place",
+          "name": "Taradona",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 12.099,
+            "longitude": 15.0983
+          },
+          "containedInPlace": {
+            "@type": "City",
+            "name": "N’Djamena"
+          }
+        },
+        {
+          "@type": "Place",
+          "name": "Walia",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 12.0745,
+            "longitude": 15.102
+          },
+          "containedInPlace": {
+            "@type": "City",
+            "name": "N’Djamena"
+          }
+        },
+        {
+          "@type": "Place",
+          "name": "Marché de 7 h",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 12.0664,
+            "longitude": 15.1028
+          },
+          "containedInPlace": {
+            "@type": "City",
+            "name": "N’Djamena"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231F7A44'/%3E%3Cpath d='M14 50 L32 12 L50 50' fill='none' stroke='%23fff' stroke-width='8'/%3E%3Cpath d='M21 37 H43' stroke='%23fff' stroke-width='7'/%3E%3C/svg%3E">
 
 <style>
@@ -1218,7 +1426,7 @@ const CAN=!!API||APERCU;
 const CONTACT_EFFACEMENT='';
 const DUREE_CONTACT='12 mois';
 const SC=()=>matchMedia('(max-width:600px)').matches?1.8:1;
-const TT={accueil:'AgroSouk · marchés de produits frais de N’Djamena',carte:'Carte des marchés',marches:'Les marchés',communes:'Les communes',approvisionnement:'Approvisionnement',journee:'La journée d’une vendeuse',gouvernance:'Gestion des marchés',options:'Options d’intervention',contribuer:'Contribuer',administrer:'Administration',methode:'Méthode et sources',introuvable:'Page introuvable'};
+const TT={accueil:'Marchés de N’Djamena : carte, prix et approvisionnement · AgroSouk',carte:'Carte des marchés de N’Djamena',marches:'Liste des marchés de N’Djamena',communes:'Marchés par commune de N’Djamena',approvisionnement:'Approvisionnement des marchés de N’Djamena',journee:'La journée d’une vendeuse au marché',gouvernance:'Gestion et taxes des marchés de N’Djamena',options:'Options d’intervention sur les marchés',contribuer:'Contribuer',administrer:'Administration',methode:'Méthode et sources de l’enquête',introuvable:'Page introuvable'};
 let ROUTED=false,lastSC=0;
 
 function fillSel(){const keep=(id,fn)=>{const el=$(id),v=el.value;fn(el);if([...el.options].some(o=>o.value===v))el.value=v};
