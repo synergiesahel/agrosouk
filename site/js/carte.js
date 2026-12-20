@@ -13,8 +13,60 @@ function base(sel) {
   return s;
 }
 const mcol = (m) => (m.g === 'm' ? '#1F7A44' : m.g === 'i' ? '#fff' : m.g === 'd' ? '#6b6b6b' : '#141414');
+/* Origines : position sur le dessin, calculée une fois depuis OG. Repère : le marché central. Hors du cadre,
+   le point est sur le bord (marge de 8), dans la direction réelle ; à moins de 2 km du cadre, il est ramené
+   au bord le plus proche. */
+const O = (() => {
+  const c = M.find((m) => m.id === 'central'),
+    [cx, cy] = xy(c.la, c.lo),
+    g = 8,
+    out = {};
+  for (const [n, v] of Object.entries(OG)) {
+    if (v.la == null) {
+      out[n] = { p: [v.x, v.y], v };
+      continue;
+    }
+    const [x, y] = xy(v.la, v.lo),
+      d = km(c.la, c.lo, v.la, v.lo),
+      inF = x >= g && x <= W - g && y >= g && y <= HH - g;
+    let p = [x, y],
+      bord = false;
+    if (!inF) {
+      bord = Math.max(g - x, x - (W - g), g - y, y - (HH - g), 0) < (2 / d) * Math.hypot(x - cx, y - cy);
+      if (bord) p = [Math.min(Math.max(x, g), W - g), Math.min(Math.max(y, g), HH - g)];
+      else {
+        const dx = x - cx,
+          dy = y - cy,
+          t = Math.min(
+            dx > 0 ? (W - g - cx) / dx : dx < 0 ? (g - cx) / dx : Infinity,
+            dy > 0 ? (HH - g - cy) / dy : dy < 0 ? (g - cy) / dy : Infinity,
+          );
+        p = [cx + dx * t, cy + dy * t];
+      }
+    }
+    out[n] = { p: p.map((z) => +z.toFixed(1)), v, km: Math.round(d), hors: !inF && !bord, bord };
+  }
+  return out;
+})();
 function origPt(o) {
-  return O[o] || null;
+  return O[o] ? O[o].p : null;
+}
+/* Étiquette d'une origine : nom, et distance pour une origine hors du cadre (sauf pays). */
+const olab = (o) => (O[o] && O[o].hors && !O[o].v.pays ? `${o} · ${O[o].km} km` : o);
+function onote(o) {
+  const q = O[o];
+  if (!q) return '';
+  const v = q.v;
+  if (v.la == null)
+    return v.nv
+      ? 'Position de l’origine non vérifiée, placée d’après l’ordre des villages relevé par l’étude.'
+      : 'Position de l’origine indicative.';
+  return (
+    (v.pays
+      ? `Direction indicative, vers ${esc(v.lieu)}.`
+      : `${v.lieu ? esc(v.lieu[0].toUpperCase() + v.lieu.slice(1)) + ', à ' : 'À '}${q.km} km du marché central à vol d’oiseau${q.hors ? ', hors du cadre : point du bord dans sa direction' : q.bord ? ', en limite du cadre' : ''}.`) +
+    (v.pays ? '' : ' Position OpenStreetMap' + (v.nv ? ', rapprochement à confirmer.' : '.'))
+  );
 }
 function allFlows() {
   return F.concat(
@@ -199,7 +251,7 @@ function draw() {
     const cl = [];
     Object.entries(orig).forEach(([o, a]) => {
       s += `<circle class="od" cx="${a[0]}" cy="${a[1]}" r="${4 * SC()}"/>`;
-      if (!NOCHIP[o]) cl.push({ t: o, x: a[0], y: a[1], o });
+      if (!NOCHIP[o]) cl.push({ t: olab(o), x: a[0], y: a[1], o });
     });
     if (pos('walia') && segs.some((g) => g.f.o === 'Jardins de Walia')) {
       const q = pos('walia');
@@ -259,7 +311,7 @@ function legend() {
       (S.fl && S.fl.ghost
         ? `<span><i class="d" style="border-color:${GHOST[0]};border-top-width:${GHOST[1]}px"></i>Écarté par le filtre Transport ou Produit</span>`
         : '') +
-      '<span>Origines hors carte : point du bord dans leur direction ; touchez une origine pour isoler ses flux</span>' +
+      '<span>Origines hors carte : point du bord dans leur direction, distance au marché central à vol d’oiseau ; touchez une origine pour isoler ses flux</span>' +
       (S.fl && S.fl.miss
         ? `<span>Non tracés faute de position connue : ${S.fl.missing.map(esc).join(', ')}</span>`
         : '');
@@ -322,7 +374,7 @@ function cpanel(c) {
 }
 function fpanel(f) {
   const m = M.find((x) => x.id === f.d);
-  return `<p class="a">Flux d’approvisionnement</p><h3>${esc(f.o)} → ${esc(m ? m.n : f.d)}</h3><dl><dt>Transport</dt><dd>${f.m.map(esc).join(', ')}</dd><dt>Produits</dt><dd>${f.p.map((i) => esc(pn(i))).join(', ')}</dd><dt>Source</dt><dd>${esc(f.s)}${f.date ? ' · ' + esc(f.date) + (f.profil ? ' · ' + esc(f.profil) : '') : ''}</dd></dl><p class="src">${O[f.o] ? 'Position de l’origine indicative.' : ''}</p>`;
+  return `<p class="a">Flux d’approvisionnement</p><h3>${esc(f.o)} → ${esc(m ? m.n : f.d)}</h3><dl><dt>Transport</dt><dd>${f.m.map(esc).join(', ')}</dd><dt>Produits</dt><dd>${f.p.map((i) => esc(pn(i))).join(', ')}</dd><dt>Source</dt><dd>${esc(f.s)}${f.date ? ' · ' + esc(f.date) + (f.profil ? ' · ' + esc(f.profil) : '') : ''}</dd></dl><p class="src">${onote(f.o)}</p>`;
 }
 const LB = {
   prix_releves: 'Prix relevés (FCFA)',
@@ -675,7 +727,13 @@ function cour() {
     lt += `<text class="rl" x="${cx}" y="${y - 2}" style="stroke:${F2[i]}">${esc(g.km)}</text><text class="rs" x="${cx}" y="${y + 15 * k}" style="stroke:${F2[i]}">${esc(g.k)}</text>`;
     obs.push({ x: cx - lw / 2, y: y - 2 - 16 * k, w: lw, h: lh + 4 });
   });
-  DIR.forEach(([ri, n, a]) => {
+  const c0 = M.find((m) => m.id === 'central');
+  DIR.forEach(([ri, n, a0]) => {
+    const v = OG[n],
+      a =
+        a0 != null
+          ? a0
+          : (Math.atan2(-(v.la - c0.la), (v.lo - c0.lo) * Math.cos((c0.la * Math.PI) / 180)) * 180) / Math.PI;
     const g = RG[ri],
       pr = ri ? RG[ri - 1].r : 44,
       rr = ri ? (pr + g.r) / 2 : (pr + g.r) / 2 + 8,
