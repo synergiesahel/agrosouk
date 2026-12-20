@@ -2,9 +2,17 @@
 
 Les dates sont celles des changements dans le dépôt. Le numéro de version figure aussi dans les liens `?v=` de `site/index.html`.
 
-## 1.0.0 : non publiée
+## 1.1.0 : non publiée
 
-Restructuration du code pour la remise au client. Le visiteur voit la même page, à trois changements près : libellés de boutons courts, textes alignés sur le service Supabase, champ de clé dans la page Administrer.
+- Carte : les marchés sont nommés à côté de leur point, au lieu d'un numéro, sur la carte principale, la carte des phases et la mini-carte de la section Marchés ; le dépôt de Nguéli garde la lettre D.
+- Liste des marchés de la section Marchés : pastille de couleur sans numéro.
+- 15 autres marchés recensés par la carte des marchés de la Commune de N'Djamena, non enquêtés, en points gris (position indicative), avec une ligne de légende.
+- Flux : origines Êtena et Loumia ajoutées sur le bord sud, dans l'ordre Toukra, Koundoul, Êtena, Mandélia, Loumia ; Toukra placé sur son quartier ; 27 flux tracés sur 27. Position d'Êtena non vérifiée.
+- Placement des noms : les noms des marchés passent avant les étiquettes d'origine des flux ; la mini-carte s'élargit pour montrer les noms en entier.
+
+## 1.0.0 : 20 décembre 2026
+
+Restructuration du code pour la remise au client. Le visiteur voit la même page, à quatre changements près : libellés de boutons courts, textes alignés sur le service Supabase, champ de clé dans la page Administrer, formulaire de contribution et compteur reliés au service.
 
 - Page découpée : `index.html` passe de 230 Ko à 78 Ko, indentation comprise (15 Ko compressé au lieu de 94 Ko) ; styles dans `css/`, scripts dans dix fichiers de `js/`, données de l'étude à part dans `js/donnees.js`.
 - Police des titres et logo DDC sortis du code (fichiers WOFF2 et JPEG au lieu du base64), icône en fichier SVG.

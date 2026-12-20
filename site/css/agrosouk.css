@@ -258,15 +258,11 @@ textarea {
   color: var(--mute);
 }
 .mn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
+  display: inline-block;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: #141414;
-  color: #fff;
-  font: bold 16px Arial;
   border: 3px solid #fff;
   box-shadow: 0 0 0 1px var(--g2);
 }
@@ -275,7 +271,6 @@ textarea {
 }
 .mn.g-i {
   background: #fff;
-  color: #1f7a44;
   border-color: #1f7a44;
   box-shadow: none;
 }
@@ -881,6 +876,19 @@ svg.map {
   stroke-width: 5;
   pointer-events: none;
 }
+.map .mcp {
+  fill: #b5b5b5;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.map .mcl {
+  font: 12px Arial;
+  fill: #5a5a5a;
+  paint-order: stroke;
+  stroke: var(--g1);
+  stroke-width: 4;
+  pointer-events: none;
+}
 .map .fx {
   fill: none;
   cursor: pointer;
@@ -1212,6 +1220,10 @@ svg.map {
   .map .ml {
     font-size: 30px;
     stroke-width: 8;
+  }
+  .map .mcl {
+    font-size: 22px;
+    stroke-width: 6;
   }
   .map .chip text {
     font-size: 26px;

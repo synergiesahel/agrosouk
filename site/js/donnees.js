@@ -55,13 +55,14 @@ const HM = [
 ];
 
 /* Marchés de l'étude. id : identifiant (adresse #marche-id) ; n : nom ; a : arrondissement ;
-   la, lo : latitude, longitude ; g : type de gestion (c commune, m mairie centrale, i informel, d dépôt) ;
+   c : nom court affiché à côté du point sur la carte ; la, lo : latitude, longitude ; g : type de gestion (c commune, m mairie centrale, i informel, d dépôt) ;
    ge : gestion ; fe : droit de place ; eq : équipements ; st : stockage sur place (oui, non, ?) ;
    co : conservation ; ap : 1 si position approximative ; dep : 1 pour un dépôt (hors liste des marchés). */
 const M = [
   {
     id: 'ardep',
     n: 'Ardep Timan',
+    c: 'Ardep Timan',
     a: '1er',
     la: 12.1297,
     lo: 14.9786,
@@ -75,6 +76,7 @@ const M = [
   {
     id: 'central',
     n: 'Marché central',
+    c: 'Marché central',
     a: '3e',
     la: 12.1073,
     lo: 15.051,
@@ -88,6 +90,7 @@ const M = [
   {
     id: 'mil',
     n: 'Marché à mil',
+    c: 'Marché à mil',
     a: '4e',
     la: 12.1128,
     lo: 15.0555,
@@ -101,6 +104,7 @@ const M = [
   {
     id: 'dembe',
     n: 'Dembé',
+    c: 'Dembé',
     a: '6e',
     la: 12.1062,
     lo: 15.087,
@@ -114,6 +118,7 @@ const M = [
   {
     id: 'dombolo',
     n: 'Dombolo',
+    c: 'Dombolo',
     a: '3e',
     la: 12.1038,
     lo: 15.0586,
@@ -127,6 +132,7 @@ const M = [
   {
     id: 'taradona',
     n: 'Taradona',
+    c: 'Taradona',
     a: '7e',
     la: 12.099,
     lo: 15.0983,
@@ -140,6 +146,7 @@ const M = [
   {
     id: 'walia',
     n: 'Walia',
+    c: 'Walia',
     a: '9e',
     la: 12.0745,
     lo: 15.102,
@@ -154,6 +161,7 @@ const M = [
   {
     id: 'h7',
     n: 'Marché de 7 h',
+    c: 'Marché de 7 h',
     a: '9e',
     la: 12.0664,
     lo: 15.1028,
@@ -168,6 +176,7 @@ const M = [
   {
     id: 'ngueli',
     n: 'Dépôt de Nguéli',
+    c: 'Dépôt de Nguéli',
     a: '',
     la: 12.0682,
     lo: 15.0595,
@@ -181,20 +190,45 @@ const M = [
   },
 ];
 
-/* Origines des produits. Dans le cadre : coordonnées sur le dessin (Gaoui). Hors cadre : point du bord
-   dans la direction du lieu (Koundoul, Mandélia, Toukra, Linia, lac Tchad à Bol). Farcha Mara, Nigeria :
-   direction indicative. Loumia et Êtena : pas de position connue, non tracés. */
+/* Origines des produits. Dans le cadre : coordonnées sur le dessin (Gaoui ; Toukra, d’après la carte des marchés
+   de la Commune). Hors cadre : point du bord dans la direction du lieu, vu du marché central (Koundoul, Êtena,
+   Mandélia, Loumia, Linia, lac Tchad à Bol). Sur l’axe sud, l’ordre depuis N’Djamena est Toukra, Koundoul, Êtena,
+   Mandélia, Loumia. Êtena : position déduite de cet ordre, entre Koundoul et Mandélia, non vérifiée.
+   Farcha Mara, Nigeria : direction indicative. */
 const O = {
   'Lac Tchad': [415, 10],
   Gaoui: [947, 28],
   Linia: [995, 461],
   Koundoul: [733, 690],
+  Êtena: [693, 690],
   Mandélia: [671, 690],
-  Toukra: [793, 690],
+  Loumia: [643, 690],
+  Toukra: [744, 647],
   Cameroun: [300, 455],
   Nigeria: [5, 420],
   'Farcha Mara': [60, 10],
 };
+/* Autres marchés recensés par la carte des marchés de la Commune de N’Djamena et non enquêtés par l’étude.
+   n : nom ; a : arrondissement d’après cette carte ; la, lo : position indicative (100 à 300 m) ;
+   t : r marché de référence, q marché de quartier. Points gris sans fiche sur la carte. */
+const MC = [
+  { n: 'Marché Al Afia', a: '4e', la: 12.1328, lo: 15.0572, t: 'r' },
+  { n: 'Marché du Cinquantenaire', a: '6e', la: 12.1056, lo: 15.0845, t: 'r' },
+  { n: 'Marché Abena', a: '7e', la: 12.1007, lo: 15.1175, t: 'q' },
+  { n: 'Marché Addalah', a: '7e', la: 12.1166, lo: 15.1193, t: 'q' },
+  { n: 'Marché Champ de Fils', a: '5e', la: 12.1141, lo: 15.0706, t: 'q' },
+  { n: 'Marché Gozator', a: '10e', la: 12.1595, lo: 15.0622, t: 'q' },
+  { n: 'Marché de Darassalam', a: '8e', la: 12.1455, lo: 15.1067, t: 'q' },
+  { n: 'Marché de Diguel', a: '8e', la: 12.141, lo: 15.0704, t: 'q' },
+  { n: 'Marché de Diguel Nord', a: '8e', la: 12.1542, lo: 15.0836, t: 'q' },
+  { n: 'Marché de Gassi', a: '7e', la: 12.0885, lo: 15.1383, t: 'q' },
+  { n: 'Marché de Goudji Charafa', a: '10e', la: 12.1811, lo: 15.0426, t: 'q' },
+  { n: 'Marché de Milezi', a: '1er', la: 12.132, lo: 14.9698, t: 'q' },
+  { n: 'Marché de Moursal', a: '6e', la: 12.0945, lo: 15.0743, t: 'q' },
+  { n: 'Marché d’Abéna', a: '7e', la: 12.0979, lo: 15.1151, t: 'q' },
+  { n: 'Marché d’Ambatta', a: '7e', la: 12.0946, lo: 15.1561, t: 'q' },
+];
+
 const OM = { Nguéli: 'ngueli', 'Jardins de Walia': 'walia' },
   NOCHIP = { Cameroun: 1 };
 

@@ -14,7 +14,7 @@ function mindex() {
     real
       .map((m, i) => {
         const o = og(m.id);
-        return `<a href="#marche-${m.id}" data-id="${m.id}" data-rv style="--i:${i}"><span class="mn g-${m.g}">${i + 1}</span><h3>${esc(m.n)}</h3><span class="mc">Commune du ${esc(m.z)}${m.ap ? ' · position approximative' : ''}</span><dl><dt>Gestion</dt><dd>${esc(m.ge.split(' ; ')[0])}</dd><dt>Place</dt><dd>${esc(m.fe)}</dd><dt>Stockage</dt><dd>${esc(st[m.st] || m.st)}</dd><dt>Apports</dt><dd>${o.length ? esc(o.join(', ')) : 'Non relevés'}</dd></dl><p>${esc(m.eq)}</p></a>`;
+        return `<a href="#marche-${m.id}" data-id="${m.id}" data-rv style="--i:${i}"><span class="mn g-${m.g}" aria-hidden="true"></span><h3>${esc(m.n)}</h3><span class="mc">Commune du ${esc(m.z)}${m.ap ? ' · position approximative' : ''}</span><dl><dt>Gestion</dt><dd>${esc(m.ge.split(' ; ')[0])}</dd><dt>Place</dt><dd>${esc(m.fe)}</dd><dt>Stockage</dt><dd>${esc(st[m.st] || m.st)}</dd><dt>Apports</dt><dd>${o.length ? esc(o.join(', ')) : 'Non relevés'}</dd></dl><p>${esc(m.eq)}</p></a>`;
       })
       .join('') +
     C.filter((c) => c.type === 'marche')
@@ -31,29 +31,36 @@ function drawMx(on) {
   if (!svg) return;
   let s = base('');
   const P = layout(real),
-    mg = 60 * SC(),
-    x0 = Math.max(0, Math.min(...P.map((p) => p.x - p.r)) - mg),
-    y0 = Math.max(0, Math.min(...P.map((p) => p.y - p.r)) - mg),
-    x1 = Math.min(W, Math.max(...P.map((p) => p.x + p.r)) + mg),
-    y1 = Math.min(HH, Math.max(...P.map((p) => p.y + p.r)) + mg);
+    k = SC(),
+    mg = 30 * k;
+  /* Noms courts à côté des points, placés hors des points et des noms d'arrondissement ; le cadre s'élargit
+     pour les montrer en entier. Les noms ne changent pas au survol, pour que le cadre reste fixe. */
+  const obs = P.map((p) => ({ cx: p.x, cy: p.y, r: p.r + 3 }));
+  Object.entries(Z.z).forEach(([n, v]) => {
+    const w = (n === 'Cameroun' ? 80 : 30) * k,
+      h = 18 * k;
+    obs.push({ x: v.c[0] - w / 2, y: v.c[1] - h * 0.8, w, h });
+  });
+  let lb = '';
+  const bx = P.map((p) => ({ x: p.x - p.r, y: p.y - p.r, w: 2 * p.r, h: 2 * p.r }));
+  P.forEach((p) => {
+    lb += mlabel(p.m.c || p.m.n, p, obs);
+    bx.push(obs[obs.length - 1]);
+  });
+  const x0 = Math.max(0, Math.min(...bx.map((r) => r.x)) - mg),
+    y0 = Math.max(0, Math.min(...bx.map((r) => r.y)) - mg),
+    x1 = Math.min(W, Math.max(...bx.map((r) => r.x + r.w)) + mg),
+    y1 = Math.min(HH, Math.max(...bx.map((r) => r.y + r.h)) + mg);
   svg.setAttribute('viewBox', `${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}`);
   P.forEach((p) => {
     if (Math.hypot(p.x - p.x0, p.y - p.y0) > 3)
-      s += `<path class="ld" d="M${p.x0.toFixed(1)},${p.y0.toFixed(1)}L${p.x.toFixed(1)},${p.y.toFixed(1)}"/><circle class="tp" cx="${p.x0.toFixed(1)}" cy="${p.y0.toFixed(1)}" r="${3 * SC()}"/>`;
+      s += `<path class="ld" d="M${p.x0.toFixed(1)},${p.y0.toFixed(1)}L${p.x.toFixed(1)},${p.y.toFixed(1)}"/><circle class="tp" cx="${p.x0.toFixed(1)}" cy="${p.y0.toFixed(1)}" r="${3 * k}"/>`;
   });
   P.forEach((p) => {
-    const m = p.m,
-      n = M.indexOf(m) + 1;
-    s += `<g class="mk${on === m.id ? ' on' : ''}${on && on !== m.id ? ' off' : ''}" data-id="${m.id}" tabindex="0" role="button" aria-label="${esc(m.n)}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r}" fill="${mcol(m)}" ${m.g === 'i' ? 'style="stroke:#1F7A44"' : ''}/><text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" style="fill:${m.g === 'i' ? '#1F7A44' : '#fff'}">${n}</text></g>`;
+    const m = p.m;
+    s += `<g class="mk${on === m.id ? ' on' : ''}${on && on !== m.id ? ' off' : ''}" data-id="${m.id}" tabindex="0" role="button" aria-label="${esc(m.n)}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r}" fill="${mcol(m)}" ${m.g === 'i' ? 'style="stroke:#1F7A44"' : ''}/></g>`;
   });
-  const q = on && P.find((p) => p.m.id === on);
-  if (q)
-    s += mlabel(
-      q.m.n,
-      q,
-      P.map((p) => ({ cx: p.x, cy: p.y, r: p.r + 3 })),
-    );
-  svg.innerHTML = s;
+  svg.innerHTML = s + lb;
 }
 function mxOn(id) {
   if (mxOn.c === id) return;
