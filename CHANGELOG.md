@@ -2,7 +2,15 @@
 
 Les dates sont celles des changements dans le dépôt. Le numéro de version figure aussi dans les liens `?v=` de `site/index.html`.
 
-## 1.1.0 : non publiée
+## 1.1.1 : 20 décembre 2026
+
+- Flux : les origines restent reliées aux marchés qu'elles approvisionnent quand un filtre Transport ou Produit est actif ; les flux écartés par ces filtres sont tracés en grisé et le compteur indique leur nombre.
+- Flux au transport non relevé (Koundoul, Linia, Gaoui, Farcha Mara, Cameroun) : trait plus foncé et plus épais, lisible sur le fond de carte.
+- Origines cliquables : toucher une origine isole ses flux, la toucher à nouveau rétablit l'ensemble.
+- Légende : la liste des flux non tracés faute de position est calculée au lieu d'être écrite en dur.
+- Numéro de version des liens `?v=` porté à 1.1.1 pour que les navigateurs rechargent les fichiers.
+
+## 1.1.0 : 20 décembre 2026
 
 - Carte : les marchés sont nommés à côté de leur point, au lieu d'un numéro, sur la carte principale, la carte des phases et la mini-carte de la section Marchés ; le dépôt de Nguéli garde la lettre D.
 - Liste des marchés de la section Marchés : pastille de couleur sans numéro.
