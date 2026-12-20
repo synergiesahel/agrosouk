@@ -39,13 +39,19 @@ Une ligne par flux : `['origine', 'id du marché', ['transports'], [produits], '
 ['Lac Tchad', 'dombolo', ['Pick-up', 'Tricycle'], [1], 'Fiches transport'],
 ```
 
-- Origine : un nom présent dans `O` (point sur la carte ou au bord) ou dans `OM` (origine qui est elle-même un repère, comme Nguéli). Une origine absente des deux n'est pas tracée et est comptée dans « flux tracés sur … ».
+- Origine : un nom présent dans `OG` (origine positionnée) ou dans `OM` (origine qui est elle-même un repère, comme Nguéli). Une origine absente des deux n'est pas tracée et est comptée dans « flux tracés sur … ».
 - Transports : noms présents dans `MD` (Camion, Pick-up, Taxi, Tricycle, Moto, Pousse-pousse, Non relevé).
 - Produits : 0 légumes-feuilles, 1 légumes-fruits, 2 bulbes, 3 racines et tubercules, 4 fruits importés, 5 non précisé.
 
-## Origines (`O`) et transports (`MD`)
+## Origines (`OG`) et transports (`MD`)
 
-`O` donne la position de chaque origine sur le dessin de la carte (x de 0 à 1000, y de 0 à 697). Pour une origine hors du cadre, choisir un point du bord dans sa direction. `MD` donne pour chaque transport la couleur, l'épaisseur du trait et le pointillé.
+`OG` donne pour chaque origine sa latitude et sa longitude (`la`, `lo`), relevées dans OpenStreetMap (recherche sur nominatim.openstreetmap.org, ou clic droit « Afficher l'adresse » sur openstreetmap.org). La carte calcule seule la position : dans le cadre, au point exact ; hors du cadre, sur le bord, dans la direction réelle vue du marché central, avec la distance à vol d'oiseau dans l'étiquette. Champs facultatifs : `lieu` (point OSM retenu quand il diffère du nom de l'origine), `nv: 1` (position ou rapprochement à confirmer), `pays: 1` (pays : direction seule, sans distance). Une origine sans coordonnées connues peut recevoir un point fixe du dessin (`x` de 0 à 1000, `y` de 0 à 697), comme Êtena.
+
+Exemple : `Koundoul: { la: 11.9761, lo: 15.1518 },`
+
+La vue « Couronnes » reprend ces coordonnées pour orienter les bassins listés dans `DIR` ; un angle écrit à la main dans `DIR` (en degrés, 0 à l'est, sens horaire) reste prioritaire.
+
+`MD` donne pour chaque transport la couleur, l'épaisseur du trait et le pointillé.
 
 ## Zones de vente hors marché (`HM`)
 
