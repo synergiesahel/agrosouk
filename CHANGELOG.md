@@ -2,6 +2,12 @@
 
 Les dates sont celles des changements dans le dépôt. Le numéro de version figure aussi dans les liens `?v=` de `site/index.html`.
 
+## 1.2.1 : 20 décembre 2026
+
+- Carte : trois échelles, N'Djamena, Région et Tchad. Aux échelles Région et Tchad, la vue Flux place chaque lieu d'origine à sa position OpenStreetMap, le relie à N'Djamena avec sa distance au marché central et regroupe les flux internes à la ville ; filtres, lien de partage et export restent valables. Toucher N'Djamena ramène à la ville.
+- Frontières des pays : Natural Earth 1:50 m (domaine public), tracé simplifié, citées dans la page Méthode.
+- Cameroun placé dans la direction de Maroua et Êtena entre Koundoul et Mandélia aux échelles larges, positions signalées comme indicatives.
+
 ## 1.2.0 : 20 décembre 2026
 
 Design et contenus avant la remise au client.
