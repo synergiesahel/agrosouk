@@ -231,9 +231,9 @@
     </script>
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/agrosouk.css?v=1.2.0" />
-    <link rel="stylesheet" href="css/animations.css?v=1.2.0" />
-    <link rel="stylesheet" href="css/aplats.css?v=1.2.0" />
+    <link rel="stylesheet" href="css/agrosouk.css?v=1.2.1" />
+    <link rel="stylesheet" href="css/animations.css?v=1.2.1" />
+    <link rel="stylesheet" href="css/aplats.css?v=1.2.1" />
     <script>
       /* Les apparitions animées sont préparées avant l'affichage (voir js/pages.js). */ if (
         !matchMedia('(prefers-reduced-motion: reduce)').matches &&
@@ -489,6 +489,11 @@
               ><button id="v-list" aria-pressed="false">Liste</button
               ><button id="ftog" type="button" aria-expanded="false" aria-controls="bar1">Filtres</button
               ><button class="reset" id="reset">Réinitialiser</button>
+            </div>
+            <div class="vt ech" id="ech" role="group" aria-label="Échelle de la carte">
+              <button type="button" data-ech="ville" aria-pressed="true">N’Djamena</button
+              ><button type="button" data-ech="region" aria-pressed="false">Région</button
+              ><button type="button" data-ech="pays" aria-pressed="false">Tchad</button>
             </div>
             <div class="phc" id="phc" hidden role="group" aria-label="Phase du déploiement">
               <button data-ph="1" aria-pressed="true" aria-label="2027-2028, phase 1">2027-2028</button
@@ -1886,6 +1891,7 @@
                   <li>
                     Positions des lieux d’origine : OpenStreetMap (Nominatim et Overpass), relevé du 20 décembre 2026
                   </li>
+                  <li>Frontières des pays (échelles Région et Tchad) : Natural Earth 1:50 m, domaine public</li>
                   <li>Données publiées : téléchargeables depuis la carte, vue par vue</li>
                   <li>
                     Photographies : équipe de terrain de l’étude ; marché central, Korom10 (CC BY 4.0) ; marché de
@@ -1960,16 +1966,16 @@
       </div>
     </footer>
 
-    <script src="js/reglages.js?v=1.2.0"></script>
-    <script src="js/donnees.js?v=1.2.0"></script>
-    <script src="js/outils.js?v=1.2.0"></script>
-    <script src="js/etat.js?v=1.2.0"></script>
-    <script src="js/carte.js?v=1.2.0"></script>
-    <script src="js/service.js?v=1.2.0"></script>
-    <script src="js/contribution.js?v=1.2.0"></script>
-    <script src="js/sections.js?v=1.2.0"></script>
-    <script src="js/pages.js?v=1.2.0"></script>
-    <script src="js/mouvement.js?v=1.2.0"></script>
-    <script src="js/demarrage.js?v=1.2.0"></script>
+    <script src="js/reglages.js?v=1.2.1"></script>
+    <script src="js/donnees.js?v=1.2.1"></script>
+    <script src="js/outils.js?v=1.2.1"></script>
+    <script src="js/etat.js?v=1.2.1"></script>
+    <script src="js/carte.js?v=1.2.1"></script>
+    <script src="js/service.js?v=1.2.1"></script>
+    <script src="js/contribution.js?v=1.2.1"></script>
+    <script src="js/sections.js?v=1.2.1"></script>
+    <script src="js/pages.js?v=1.2.1"></script>
+    <script src="js/mouvement.js?v=1.2.1"></script>
+    <script src="js/demarrage.js?v=1.2.1"></script>
   </body>
 </html>
