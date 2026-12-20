@@ -14,6 +14,13 @@ Design et contenus avant la remise au client.
 - Adresse du dépôt de Nguéli renvoyée vers son repère sur la carte au lieu de « Page introuvable ».
 - Logo DDC réduit à 240 px de large (9,6 Ko au lieu de 24 Ko).
 
+## 1.1.2 : 20 décembre 2026
+
+- Origines des flux positionnées d'après OpenStreetMap (Nominatim et Overpass) : coordonnées de Gaoui, Toukra, Koundoul, Linia, Mandélia, Loumia, Farcha Mara (village de Mara, rapprochement à confirmer), lac Tchad (Bol) et Nigeria (direction de Maiduguri) dans `OG` ; la carte calcule la position, dans le cadre ou sur le bord dans la direction réelle.
+- Étiquettes des origines hors du cadre complétées par la distance au marché central à vol d'oiseau ; la fiche d'un flux indique la provenance de la position.
+- Vue « Couronnes » : directions calculées depuis les mêmes coordonnées ; Linia ajouté.
+- Êtena, absent d'OpenStreetMap, reste placé d'après l'ordre des villages relevé par l'étude, signalé comme non vérifié.
+
 ## 1.1.1 : 20 décembre 2026
 
 - Flux : les origines restent reliées aux marchés qu'elles approvisionnent quand un filtre Transport ou Produit est actif ; les flux écartés par ces filtres sont tracés en grisé et le compteur indique leur nombre.
