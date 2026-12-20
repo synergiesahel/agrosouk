@@ -1,6 +1,6 @@
 {
   "name": "agrosouk",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "AgroSouk, observatoire des marchés de produits frais de N'Djamena",
   "type": "module",
