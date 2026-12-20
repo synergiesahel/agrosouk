@@ -197,7 +197,8 @@ const M = [
    d'oiseau. x, y : point fixé à la main sur le dessin, sans coordonnées. */
 const OG = {
   Gaoui: { la: 12.1794, lo: 15.1487 },
-  Toukra: { la: 12.0315, lo: 15.0996 },
+  /* Toukra : centre de sa zone administrative OSM, au sud du marché de 7 h et avant Koundoul sur l'axe sud. */
+  Toukra: { la: 12.0401, lo: 15.1138, lieu: 'centre de la zone de Toukra' },
   Koundoul: { la: 11.9761, lo: 15.1518 },
   Linia: { la: 12.0562, lo: 15.3038 },
   Mandélia: { la: 11.7284, lo: 15.2457 },
