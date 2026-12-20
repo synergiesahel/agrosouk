@@ -13,6 +13,12 @@ Design et contenus avant la remise au client.
 - Téléphone : plus de débord horizontal sur la carte, liens du menu masqués sous le bouton Contribuer.
 - Adresse du dépôt de Nguéli renvoyée vers son repère sur la carte au lieu de « Page introuvable ».
 - Logo DDC réduit à 240 px de large (9,6 Ko au lieu de 24 Ko).
+- Reprend les changements de la 1.1.3 (Toukra, étiquettes des origines, page Méthode tournée vers l'alimentation du site).
+
+## 1.1.3 : 20 décembre 2026
+
+- Carte des flux : Toukra placé au centre de sa zone OpenStreetMap, au sud du marché de 7 h et avant Koundoul ; les étiquettes des origines posées sur un bord sont rangées dans l'ordre de leurs points (Loumia, Mandélia, Êtena, Koundoul au sud).
+- Page Méthode réécrite pour décrire l'alimentation continue du site : sources, fiches que chacun peut envoyer, contrôles à l'envoi, validation, mise à jour des chiffres, sources et protection des personnes ; lien vers Contribuer.
 
 ## 1.1.2 : 20 décembre 2026
 
