@@ -43,7 +43,7 @@ const TT = {
   options: 'Options d’intervention sur les marchés',
   contribuer: 'Contribuer',
   administrer: 'Administration',
-  methode: 'Méthode et sources de l’enquête',
+  methode: 'Méthode : alimentation du site et sources',
   introuvable: 'Page introuvable',
 };
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
