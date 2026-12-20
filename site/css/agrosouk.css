@@ -901,6 +901,17 @@ svg.map {
 .map .fx.dim {
   opacity: 0.22;
 }
+.map .fx.gh {
+  opacity: 0.7;
+  cursor: pointer;
+}
+.map .chip.or {
+  cursor: pointer;
+}
+.map .chip.or:hover rect,
+.map .chip.or:focus rect {
+  fill: #1f7a44;
+}
 .map .ld {
   fill: none;
   stroke: #141414;

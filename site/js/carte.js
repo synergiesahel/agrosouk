@@ -16,7 +16,7 @@ const mcol = (m) => (m.g === 'm' ? '#1F7A44' : m.g === 'i' ? '#fff' : m.g === 'd
 function origPt(o) {
   return O[o] || null;
 }
-function flows() {
+function allFlows() {
   return F.concat(
     C.filter((c) => c.type === 'flux').map((c) => ({
       o: c.d.origine,
@@ -29,13 +29,17 @@ function flows() {
       date: c.date,
       profil: c.profil,
     })),
-  ).filter(
-    (f) =>
-      (!S.mode || f.m.includes(S.mode)) &&
-      (!S.orig || f.o === S.orig) &&
-      (S.prod === '' || f.p.includes(S.prod)) &&
-      (!S.zone || (M.find((m) => m.id === f.d) || {}).z === S.zone),
   );
+}
+/* Flux retenus par le lieu (commune, origine) : ceux que les filtres Transport et Produit écartent restent
+   dessinés en grisé, pour que chaque origine reste reliée aux marchés qu'elle approvisionne. */
+const inPlace = (f) => (!S.orig || f.o === S.orig) && (!S.zone || (M.find((m) => m.id === f.d) || {}).z === S.zone);
+const inKind = (f) => (!S.mode || f.m.includes(S.mode)) && (S.prod === '' || f.p.includes(S.prod));
+function flows() {
+  return allFlows().filter((f) => inPlace(f) && inKind(f));
+}
+function ghostFlows() {
+  return allFlows().filter((f) => inPlace(f) && !inKind(f));
 }
 function mks() {
   return M.filter((m) => (!S.zone || m.z === S.zone) && (S.vue === 'flux' || !m.dep));
@@ -105,9 +109,13 @@ function draw() {
       segs = [],
       orig = {};
     let miss = 0,
-      drawn = 0;
+      drawn = 0,
+      ghost = 0;
+    const missing = [];
     const hl = P.some((p) => p.m.id === S.sel) && flows().some((f) => f.d === S.sel) ? S.sel : '';
-    flows().forEach((f, i) => {
+    const vis = flows().map((f, i) => ({ f, i, g: false })),
+      gh = ghostFlows().map((f) => ({ f, i: -1, g: true }));
+    vis.concat(gh).forEach(({ f, i, g }) => {
       const t = pos(f.d);
       if (!t) return;
       let a,
@@ -118,10 +126,14 @@ function draw() {
         tr = q.r + 4;
       } else a = origPt(f.o);
       if (!a) {
-        miss++;
+        if (!g) {
+          miss++;
+          missing.push(f.o + ' vers ' + t.m.n);
+        }
         return;
       }
-      drawn++;
+      if (g) ghost++;
+      else drawn++;
       const b = [t.x, t.y];
       const k = f.o + '>' + f.d;
       seen[k] = (seen[k] || 0) + 1;
@@ -138,8 +150,8 @@ function draw() {
             ? 1
             : -1,
         bul = Math.min(30, L * 0.18);
-      f.m.forEach((md, j) => {
-        const [c, w, da] = MD[md] || MD['Non relevé'];
+      (g ? ['Non relevé'] : f.m).forEach((md, j) => {
+        const [c, w, da] = g ? GHOST : MD[md] || MD['Non relevé'];
         const off = (j - (f.m.length - 1) / 2) * 7 + (seen[k] - 1) * 7;
         const cx = mx + nx * (bul * sg + off),
           cy = my + ny * (bul * sg + off);
@@ -152,16 +164,32 @@ function draw() {
           sl = Math.hypot(sx, sy) || 1;
         const st = [a[0] + (sx / sl) * tr, a[1] + (sy / sl) * tr];
         const d = `M${st[0].toFixed(1)},${st[1].toFixed(1)}Q${cx.toFixed(1)},${cy.toFixed(1)} ${e[0].toFixed(1)},${e[1].toFixed(1)}`;
-        segs.push({ d, c, w, da, i, md, f, n: t.m.n, on: !hl || f.d === hl || (f.o === 'Nguéli' && hl === 'ngueli') });
+        segs.push({
+          d,
+          c,
+          w,
+          da,
+          i,
+          g,
+          md,
+          f,
+          n: t.m.n,
+          on: !g && (!hl || f.d === hl || (f.o === 'Nguéli' && hl === 'ngueli')),
+        });
       });
     });
     segs.sort(
       (x, y) =>
+        (x.g ? 0 : 1) - (y.g ? 0 : 1) ||
         (x.md === 'Non relevé' ? 0 : 1) - (y.md === 'Non relevé' ? 0 : 1) ||
         (x.on ? 1 : 0) - (y.on ? 1 : 0) ||
         x.w - y.w,
     );
     segs.forEach((g) => {
+      if (g.g) {
+        s += `<path class="fx gh" d="${g.d}" stroke="${g.c}" stroke-width="${g.w}" stroke-dasharray="${g.da}" marker-end="url(#ar)" data-o="${esc(g.f.o)}"><title>${esc(g.f.o)} → ${esc(g.n)} · ${esc(g.f.m.join(', '))} (écarté par le filtre)</title></path>`;
+        return;
+      }
       s +=
         `<path class="fx${g.on ? '' : ' dim'}" d="${g.d}" stroke="${g.c}" stroke-width="${g.w}" ${g.da ? `stroke-dasharray="${g.da}"` : ''} marker-end="url(#ar)" data-f="${g.i}" style="--i:${g.i}"><title>${esc(g.f.o)} → ${esc(g.n)} · ${esc(g.md)}</title></path>` +
         (g.on && hl && g.md !== 'Non relevé'
@@ -171,13 +199,13 @@ function draw() {
     const cl = [];
     Object.entries(orig).forEach(([o, a]) => {
       s += `<circle class="od" cx="${a[0]}" cy="${a[1]}" r="${4 * SC()}"/>`;
-      if (!NOCHIP[o]) cl.push({ t: o, x: a[0], y: a[1] });
+      if (!NOCHIP[o]) cl.push({ t: o, x: a[0], y: a[1], o });
     });
-    if (pos('walia') && flows().some((f) => f.o === 'Jardins de Walia')) {
+    if (pos('walia') && segs.some((g) => g.f.o === 'Jardins de Walia')) {
       const q = pos('walia');
-      cl.push({ t: 'Jardins de Walia', x: q.x, y: q.y, lead: q.r });
+      cl.push({ t: 'Jardins de Walia', x: q.x, y: q.y, lead: q.r, o: 'Jardins de Walia' });
     }
-    S.fl = { drawn, miss };
+    S.fl = { drawn, miss, ghost, missing };
     s += '\u0001' + chipsPlaced(cl, obs) + '\u0001';
   }
   if (S.vue === 'contrib' || S.vue === 'gestion') {
@@ -228,9 +256,12 @@ function legend() {
             `<span><i class="${d ? 'd' : ''}" style="border-color:${c};border-top-width:${w}px"></i>${k === 'Pick-up' ? 'Pick-up, taxi' : k}</span>`,
         )
         .join('') +
-      '<span>Origines hors carte : point du bord dans leur direction</span>' +
+      (S.fl && S.fl.ghost
+        ? `<span><i class="d" style="border-color:${GHOST[0]};border-top-width:${GHOST[1]}px"></i>Écarté par le filtre Transport ou Produit</span>`
+        : '') +
+      '<span>Origines hors carte : point du bord dans leur direction ; touchez une origine pour isoler ses flux</span>' +
       (S.fl && S.fl.miss
-        ? `<span>Non tracés faute de position connue : Loumia vers Taradona, Êtena vers le marché de 7 h</span>`
+        ? `<span>Non tracés faute de position connue : ${S.fl.missing.map(esc).join(', ')}</span>`
         : '');
   if (S.vue === 'cons')
     h =
@@ -252,7 +283,9 @@ function count() {
   const t = {
     gestion: `${mks().length} marchés affichés`,
     flux: S.fl
-      ? `${S.fl.drawn} flux tracés` + (S.fl.miss ? ` sur ${S.fl.drawn + S.fl.miss}` : '')
+      ? `${S.fl.drawn} flux tracés` +
+        (S.fl.miss ? ` sur ${S.fl.drawn + S.fl.miss}` : '') +
+        (S.fl.ghost ? ` · ${S.fl.ghost} autre${S.fl.ghost > 1 ? 's' : ''} en grisé` : '')
       : `${flows().length} flux`,
     cons: `${mks().length} marchés affichés`,
     hm: 'Vente hors marché agrégée',
@@ -429,9 +462,13 @@ function initCarte() {
   $('v-map').onclick = () => setView(false);
   $('v-list').onclick = () => setView(true);
   const hit = (e) => {
-    const g = e.target.closest('[data-id],[data-c],[data-f],[data-r]');
+    const g = e.target.closest('[data-id],[data-c],[data-f],[data-r],[data-o]');
     if (!g) return;
-    if (g.dataset.id) {
+    if (g.dataset.o) {
+      $('f-orig').value = $('f-orig').value === g.dataset.o ? '' : g.dataset.o;
+      SYNC();
+      if (S.list) setView(false);
+    } else if (g.dataset.id) {
       selM(g.dataset.id);
       if (S.list) setView(false);
     } else if (g.dataset.c) {
@@ -553,7 +590,7 @@ function chipsPlaced(list, obs) {
         sy = c.y + ((ly - c.y) / d) * (c.lead || 0);
       l += `<path class="ld" d="M${sx.toFixed(1)},${sy.toFixed(1)}L${lx.toFixed(1)},${ly.toFixed(1)}"/>`;
     }
-    s += `<g class="chip"><rect x="${r.x.toFixed(1)}" y="${r.y.toFixed(1)}" width="${r.w.toFixed(1)}" height="${r.h.toFixed(1)}"/><text x="${(r.x + 8 * k).toFixed(1)}" y="${(r.y + 19 * k).toFixed(1)}">${esc(c.t)}</text></g>`;
+    s += `<g class="chip${c.o ? ' or' : ''}"${c.o ? ` data-o="${esc(c.o)}" tabindex="0" role="button" aria-label="Flux venant de ${esc(c.o)}"` : ''}><rect x="${r.x.toFixed(1)}" y="${r.y.toFixed(1)}" width="${r.w.toFixed(1)}" height="${r.h.toFixed(1)}"/><text x="${(r.x + 8 * k).toFixed(1)}" y="${(r.y + 19 * k).toFixed(1)}">${esc(c.t)}</text></g>`;
   });
   return l + s;
 }
