@@ -251,7 +251,14 @@ function draw() {
     const cl = [];
     Object.entries(orig).forEach(([o, a]) => {
       s += `<circle class="od" cx="${a[0]}" cy="${a[1]}" r="${4 * SC()}"/>`;
-      if (!NOCHIP[o]) cl.push({ t: olab(o), x: a[0], y: a[1], o });
+      if (!NOCHIP[o])
+        cl.push({
+          t: olab(o),
+          x: a[0],
+          y: a[1],
+          o,
+          edge: !!O[o] && (O[o].hors || (O[o].v.la == null && !O[o].v.pays)),
+        });
     });
     if (pos('walia') && segs.some((g) => g.f.o === 'Jardins de Walia')) {
       const q = pos('walia');
@@ -619,11 +626,54 @@ function ring(st, n) {
     );
   return c;
 }
+/* Étiquettes des origines posées sur un même bord : rangées dans l'ordre de leurs points le long de ce bord,
+   sans chevauchement, pour que chaque étiquette reste à côté de son point et dans le bon ordre. */
+function packEdge(list, obs) {
+  const k = SC(),
+    h = 28 * k,
+    gap = 6 * k,
+    out = new Map(),
+    side = (c) => (c.y > HH - 20 ? 'b' : c.y < 20 ? 't' : c.x < 20 ? 'l' : c.x > W - 20 ? 'r' : ''),
+    groups = {};
+  list.forEach((c) => {
+    const e = side(c);
+    if (e) (groups[e] = groups[e] || []).push(c);
+  });
+  for (const [e, g] of Object.entries(groups)) {
+    const hz = e === 'b' || e === 't',
+      len = hz ? W : HH,
+      it = g
+        .map((c) => {
+          const w = (c.t.length * 8.4 + 16) * k,
+            sz = hz ? w : h;
+          return { c, w, sz, m: hz ? c.x : c.y, a: (hz ? c.x : c.y) - sz / 2 };
+        })
+        .sort((p, q) => p.m - q.m);
+    for (let n = 1; n < it.length; n++) it[n].a = Math.max(it[n].a, it[n - 1].a + it[n - 1].sz + gap);
+    let over = it.length ? it[it.length - 1].a + it[it.length - 1].sz - (len - 2) : 0;
+    if (over > 0) it.forEach((p) => (p.a -= over));
+    for (let n = 0; n < it.length; n++) it[n].a = Math.max(it[n].a, n ? it[n - 1].a + it[n - 1].sz + gap : 2);
+    it.forEach((p) => {
+      const r = hz
+        ? { x: p.a, y: e === 'b' ? HH - h - 2 : 2, w: p.w, h }
+        : { x: e === 'l' ? 2 : W - p.w - 2, y: p.a, w: p.w, h };
+      out.set(p.c, r);
+    });
+  }
+  return out;
+}
 function chipsPlaced(list, obs) {
   const k = SC();
   let s = '',
     l = '';
-  list.forEach((c) => {
+  /* Étiquettes des origines posées sur le bord d'abord, rangées dans l'ordre ; les autres se placent ensuite. */
+  const edge = packEdge(
+      list.filter((c) => c.edge),
+      obs,
+    ),
+    rest = list.filter((c) => !edge.has(c));
+  edge.forEach((r) => obs.push({ x: r.x - 3, y: r.y - 3, w: r.w + 6, h: r.h + 6 }));
+  [...edge.keys(), ...rest].forEach((c) => {
     const w = (c.t.length * 8.4 + 16) * k,
       h = 28 * k;
     const b = {
@@ -632,9 +682,12 @@ function chipsPlaced(list, obs) {
       w,
       h,
     };
-    const r =
-      place(b, obs, c.lead ? ring(h * 0.6, 10).slice(1) : ring(h * 0.6, 10)) || place(b, obs, ring(h * 0.6, 24)) || b;
-    obs.push({ x: r.x - 3, y: r.y - 3, w: r.w + 6, h: r.h + 6 });
+    let r = edge.get(c);
+    if (!r) {
+      r =
+        place(b, obs, c.lead ? ring(h * 0.6, 10).slice(1) : ring(h * 0.6, 10)) || place(b, obs, ring(h * 0.6, 24)) || b;
+      obs.push({ x: r.x - 3, y: r.y - 3, w: r.w + 6, h: r.h + 6 });
+    }
     const lx = Math.max(r.x, Math.min(c.x, r.x + r.w)),
       ly = Math.max(r.y, Math.min(c.y, r.y + r.h)),
       d = Math.hypot(lx - c.x, ly - c.y);
