@@ -240,8 +240,10 @@ const MD = {
   Tricycle: ['#12502B', 4, ''],
   Moto: ['#1F7A44', 3, ''],
   'Pousse-pousse': ['#1F7A44', 3, '7 6'],
-  'Non relevé': ['#a3a3a3', 1.5, '2 5'],
+  'Non relevé': ['#6b6b6b', 2.5, '5 5'],
 };
+/* Trait des flux écartés par les filtres Transport ou Produit, gardés pour relier l'origine au marché. */
+const GHOST = ['#b0b0b0', 1.5, '2 5'];
 
 /* Flux d'approvisionnement : [origine, marché d'arrivée, transports, produits, source].
    Produits : 0 légumes-feuilles, 1 légumes-fruits, 2 bulbes, 3 racines et tubercules, 4 fruits importés, 5 non précisé. */
