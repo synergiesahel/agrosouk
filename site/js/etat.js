@@ -14,6 +14,7 @@ const S = {
   rg: 0,
   fx: 1,
   ind: 'usag',
+  ech: 'ville',
 };
 let pos = null;
 let ROUTED = false,

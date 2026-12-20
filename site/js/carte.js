@@ -116,8 +116,21 @@ function contribs() {
 function draw() {
   const svg = $('map');
   svg.setAttribute('viewBox', `0 0 ${W} ${HH}`);
+  const lim = document.querySelector('#mapbox .lim');
+  if (lim)
+    lim.textContent =
+      S.ech !== 'ville' && S.vue === 'flux'
+        ? 'Frontières : Natural Earth (domaine public), tracé simplifié.'
+        : 'Limites des communes : tracé indicatif, non officiel.';
   if (S.vue === 'cour') {
     svg.innerHTML = cour();
+    legend();
+    count();
+    fx(svg);
+    return;
+  }
+  if (S.vue === 'flux' && S.ech !== 'ville') {
+    svg.innerHTML = geo();
     legend();
     count();
     fx(svg);
@@ -318,7 +331,9 @@ function legend() {
       (S.fl && S.fl.ghost
         ? `<span><i class="d" style="border-color:${GHOST[0]};border-top-width:${GHOST[1]}px"></i>Écarté par le filtre Transport ou Produit</span>`
         : '') +
-      '<span>Origines hors carte : point du bord dans leur direction, distance au marché central à vol d’oiseau ; touchez une origine pour isoler ses flux</span>' +
+      (S.ech !== 'ville'
+        ? '<span>Lieux d’origine à leur position OpenStreetMap, distance au marché central à vol d’oiseau ; touchez une origine pour isoler ses flux, N’Djamena pour revenir à la ville</span>'
+        : '<span>Origines hors carte : point du bord dans leur direction, distance au marché central à vol d’oiseau ; touchez une origine pour isoler ses flux</span>') +
       (S.fl && S.fl.miss
         ? `<span>Non tracés faute de position connue : ${S.fl.missing.map(esc).join(', ')}</span>`
         : '');
@@ -328,7 +343,11 @@ function legend() {
   if (S.vue === 'hm')
     h =
       '<span><b class="c" style="background:#1F7A44;border-radius:0;opacity:.85"></b>Forte</span><span><b class="c" style="background:#1F7A44;border-radius:0;opacity:.55"></b>Moyenne</span><span><b class="c" style="background:#1F7A44;border-radius:0;opacity:.3"></b>Faible</span><span>Zones de 600 m, à partir de trois fiches</span>';
-  if (['gestion', 'flux', 'cons', 'hm'].includes(S.vue) && typeof MC !== 'undefined')
+  if (
+    ['gestion', 'flux', 'cons', 'hm'].includes(S.vue) &&
+    typeof MC !== 'undefined' &&
+    !(S.vue === 'flux' && S.ech !== 'ville')
+  )
     h += '<span><b class="c" style="background:#b5b5b5"></b>Autre marché recensé par la Commune, non enquêté</span>';
   if (S.vue === 'contrib') h = '<span>◆ Fiches envoyées par les contributeurs et validées par l’administrateur</span>';
   if (S.vue === 'cour')
@@ -342,7 +361,10 @@ function count() {
   const t = {
     gestion: `${mks().length} marchés affichés`,
     flux: S.fl
-      ? `${S.fl.drawn} flux tracés` +
+      ? (S.ech !== 'ville'
+          ? `${S.fl.drawn} flux depuis ${S.fl.norig} lieu${S.fl.norig > 1 ? 'x' : ''} d’origine` +
+            (S.fl.inCity ? ` · ${S.fl.inCity} flux internes à la ville regroupés dans N’Djamena` : '')
+          : `${S.fl.drawn} flux tracés`) +
         (S.fl.miss ? ` sur ${S.fl.drawn + S.fl.miss}` : '') +
         (S.fl.ghost ? ` · ${S.fl.ghost} autre${S.fl.ghost > 1 ? 's' : ''} en grisé` : '')
       : `${flows().length} flux`,
@@ -496,6 +518,13 @@ function initCarte() {
       else if (was === 'cour' || was === 'phase') panel(mpanel(M.find((m) => m.id === S.sel)));
     }
     $('phc').hidden = S.vue !== 'phase';
+    if (S.vue !== 'flux' && S.ech !== 'ville') {
+      S.ech = 'ville';
+      document
+        .querySelectorAll('#ech [data-ech]')
+        .forEach((b) => b.setAttribute('aria-pressed', b.dataset.ech === 'ville'));
+    }
+    $('ech').hidden = S.vue === 'cour' || S.vue === 'phase';
     if (S.vue !== 'phase') stop();
     draw();
     renderList();
@@ -520,11 +549,17 @@ function initCarte() {
   };
   SETVIEW = setView;
   $('v-map').onclick = () => setView(false);
+  document.querySelectorAll('#ech [data-ech]').forEach((b) => (b.onclick = () => setEch(b.dataset.ech)));
   $('v-list').onclick = () => setView(true);
   const hit = (e) => {
-    const g = e.target.closest('[data-id],[data-c],[data-f],[data-r],[data-o]');
+    const g = e.target.closest('[data-id],[data-c],[data-f],[data-r],[data-o],[data-g],[data-zoom]');
     if (!g) return;
-    if (g.dataset.o) {
+    if (g.dataset.zoom) {
+      setEch(g.dataset.zoom);
+    } else if (g.dataset.g) {
+      panel(gpanel(g.dataset.g));
+      if (S.list) setView(false);
+    } else if (g.dataset.o) {
       $('f-orig').value = $('f-orig').value === g.dataset.o ? '' : g.dataset.o;
       SYNC();
       if (S.list) setView(false);
@@ -760,6 +795,176 @@ function mlabel(t, q, obs, cl = 'ml', opt = false) {
   obs.push(r);
   return `<text class="${cl}" x="${(r.x + 3).toFixed(1)}" y="${(r.y + h * 0.78).toFixed(1)}">${esc(t)}</text>`;
 }
+/* Échelles larges (Région, Tchad) : les lieux d'origine à leur position réelle, reliés à N'Djamena. */
+const gxy = (la, lo) => {
+  const [a0, a1, b0, b1] = ECH[S.ech];
+  return [((lo - a0) / (a1 - a0)) * W, ((b1 - la) / (b1 - b0)) * HH];
+};
+function gpos(o) {
+  const v = OG[o];
+  if (!v) return null;
+  if (v.gla != null) return [v.gla, v.glo];
+  return v.la != null ? [v.la, v.lo] : null;
+}
+function gpt(o, cx, cy) {
+  const [x, y] = gxy(...gpos(o)),
+    g = 8;
+  if (x >= g && x <= W - g && y >= g && y <= HH - g) return [x, y];
+  const dx = x - cx,
+    dy = y - cy,
+    t = Math.min(
+      dx > 0 ? (W - g - cx) / dx : dx < 0 ? (g - cx) / dx : Infinity,
+      dy > 0 ? (HH - g - cy) / dy : dy < 0 ? (g - cy) / dy : Infinity,
+    );
+  return [cx + dx * t, cy + dy * t];
+}
+function gkm(o) {
+  const c = M.find((m) => m.id === 'central'),
+    g = gpos(o);
+  return g ? Math.round(km(c.la, c.lo, g[0], g[1])) : 0;
+}
+function gnote(o) {
+  const v = OG[o];
+  if (!v) return '';
+  if (v.pays) return `Direction indicative, vers ${esc(v.lieu)}.`;
+  if (v.la == null) return `À ${gkm(o)} km du marché central à vol d’oiseau. ${onote(o)}`;
+  return onote(o);
+}
+function geo() {
+  const k = SC(),
+    c = M.find((m) => m.id === 'central'),
+    [cx, cy] = gxy(c.la, c.lo),
+    obs = [],
+    cl = [],
+    segs = [];
+  let s =
+    '<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>';
+  for (const [n, d] of Object.entries(PAYS)) {
+    const path = d
+      .split(';')
+      .map(
+        (r) =>
+          'M' +
+          r
+            .split(',')
+            .map((pt) => {
+              const [lo, la] = pt.split(' ').map(Number),
+                [x, y] = gxy(la, lo);
+              return x.toFixed(1) + ',' + y.toFixed(1);
+            })
+            .join('L') +
+          'Z',
+      )
+      .join('');
+    s += `<path class="pz${n === 'Tchad' ? ' td' : ''}" d="${path}"/>`;
+  }
+  Object.entries(PAYS_LB[S.ech] || {}).forEach(([n, [la, lo]]) => {
+    const [x, y] = gxy(la, lo);
+    s += `<text class="pl" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(n)}</text>`;
+    const w = n.length * 9 * k;
+    obs.push({ x: x - w / 2, y: y - 14 * k, w, h: 18 * k });
+  });
+  /* Flux : un trait par origine et par transport ; les origines situées dans la ville sont regroupées dans N'Djamena. */
+  const vis = flows(),
+    gh = ghostFlows(),
+    byO = {};
+  let inCity = 0,
+    miss = 0,
+    drawn = 0,
+    ghost = 0;
+  const missing = [];
+  vis.forEach((f) => {
+    if (OM[f.o]) return inCity++;
+    if (!gpos(f.o)) {
+      miss++;
+      missing.push(f.o);
+      return;
+    }
+    drawn++;
+    const b = (byO[f.o] = byO[f.o] || { m: new Set(), d: new Set(), g: false });
+    f.m.forEach((x) => b.m.add(x));
+    b.d.add(f.d);
+  });
+  gh.forEach((f) => {
+    if (OM[f.o] || !gpos(f.o)) return;
+    ghost++;
+    if (!byO[f.o]) byO[f.o] = { m: new Set(), d: new Set(), g: true };
+    if (byO[f.o].g) byO[f.o].d.add(f.d);
+  });
+  const hl = S.orig;
+  Object.entries(byO).forEach(([o, b], i) => {
+    const [ax, ay] = gpt(o, cx, cy),
+      dx = cx - ax,
+      dy = cy - ay,
+      L = Math.hypot(dx, dy) || 1,
+      nx = -dy / L,
+      ny = dx / L,
+      modes = b.g ? ['Non relevé'] : [...b.m];
+    modes.forEach((md, j) => {
+      const [col, w, da] = b.g ? GHOST : MD[md] || MD['Non relevé'],
+        off = (j - (modes.length - 1) / 2) * 6 * k,
+        bul = Math.min(40, L * 0.15) + off,
+        qx = (ax + cx) / 2 + nx * bul,
+        qy = (ay + cy) / 2 + ny * bul,
+        ux = cx - qx,
+        uy = cy - qy,
+        ul = Math.hypot(ux, uy) || 1,
+        ex = cx - (ux / ul) * 9 * k,
+        ey = cy - (uy / ul) * 9 * k;
+      segs.push({
+        g: b.g,
+        md,
+        html: `<path class="fx${b.g ? ' gh' : hl && hl !== o ? ' dim' : ''}" d="M${ax.toFixed(1)},${ay.toFixed(1)}Q${qx.toFixed(1)},${qy.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}" stroke="${col}" stroke-width="${w * k}" ${da ? `stroke-dasharray="${da}"` : ''} marker-end="url(#ar)" data-g="${esc(o)}" style="--i:${i}"><title>${esc(o)} → N’Djamena · ${b.d.size} marché${b.d.size > 1 ? 's' : ''} · ${esc(b.g ? 'écarté par le filtre' : md)}</title></path>`,
+      });
+    });
+  });
+  segs
+    .sort((x, y) => (x.g ? 0 : 1) - (y.g ? 0 : 1) || (x.md === 'Non relevé' ? 0 : 1) - (y.md === 'Non relevé' ? 0 : 1))
+    .forEach((g) => (s += g.html));
+  /* N'Djamena : le cadre de la carte de la ville, ou un point s'il est trop petit à cette échelle. */
+  const [x0, y0] = gxy(Z.box[3], Z.box[0]),
+    [x1, y1] = gxy(Z.box[2], Z.box[1]),
+    big = x1 - x0 > 24;
+  const near = Object.keys(byO).filter((o) => Math.hypot(...gpt(o, cx, cy).map((v, n) => v - [cx, cy][n])) < 26 * k);
+  s += `<g class="ndj" data-zoom="ville" tabindex="0" role="button" aria-label="Revenir à l’échelle de N’Djamena">${
+    big
+      ? `<rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${(x1 - x0).toFixed(1)}" height="${(y1 - y0).toFixed(1)}"/>`
+      : `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${8 * k}"/>`
+  }<title>N’Djamena${near.length ? ' et périphérie proche : ' + esc(near.join(', ')) : ''} · touchez pour revenir à la ville</title></g>`;
+  obs.push(big ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } : { cx, cy, r: 10 * k });
+  Object.keys(byO).forEach((o) => {
+    const [x, y] = gpt(o, cx, cy);
+    s += `<circle class="od" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${4 * k}"/>`;
+    obs.push({ cx: x, cy: y, r: 5 * k });
+    if (!near.includes(o)) cl.push({ t: OG[o].pays ? o : `${o} · ${gkm(o)} km`, x, y, o });
+  });
+  cl.unshift({ t: near.length ? 'N’Djamena et périphérie' : 'N’Djamena', x: cx, y: big ? y0 - 16 * k : cy - 22 * k });
+  S.fl = { drawn, miss, ghost, missing, inCity, norig: Object.values(byO).filter((b) => !b.g).length, near };
+  return s + chipsPlaced(cl, obs);
+}
+function gpanel(o) {
+  const fl = flows().filter((f) => f.o === o),
+    gfl = fl.length ? fl : ghostFlows().filter((f) => f.o === o),
+    ms = [...new Set(gfl.map((f) => (M.find((m) => m.id === f.d) || {}).n || f.d))],
+    md = [...new Set(gfl.flatMap((f) => f.m))].filter((x) => x !== 'Non relevé'),
+    pr = [...new Set(gfl.flatMap((f) => f.p))].map(pn);
+  return `<p class="a">Flux d’approvisionnement${fl.length ? '' : ', écartés par le filtre'}</p><h3>${esc(o)} → N’Djamena</h3><dl><dt>Marchés approvisionnés</dt><dd>${ms.map(esc).join(', ')}</dd><dt>Transport</dt><dd>${md.map(esc).join(', ') || 'Non relevé'}</dd><dt>Produits</dt><dd>${pr.map(esc).join(', ')}</dd></dl><p class="src">${gnote(o)}</p>`;
+}
+function setEch(e) {
+  if (!ECH[e] && e !== 'ville') return;
+  S.ech = e;
+  if (e !== 'ville' && S.vue !== 'flux') {
+    S.vue = 'flux';
+    $('f-vue').value = 'flux';
+    $('phc').hidden = true;
+    stop();
+  }
+  S.fx = 1;
+  document.querySelectorAll('#ech [data-ech]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ech === e));
+  draw();
+  renderList();
+  share();
+}
 function cour() {
   const cx = 500,
     cy = 350,
@@ -881,6 +1086,7 @@ function qs() {
   else if (S.vue === 'cour') p.set('rg', S.rg);
   else p.set('mk', S.sel);
   if (S.list) p.set('v', 'liste');
+  if (S.ech !== 'ville') p.set('ech', S.ech);
   return p.toString();
 }
 function share() {
@@ -911,6 +1117,9 @@ function applyQ(q) {
   const mk = p.get('mk');
   if (mk && M.some((m) => m.id === mk) && !['cour', 'phase'].includes(S.vue)) selM(mk);
   SETVIEW(p.get('v') === 'liste');
+  const e = p.get('ech');
+  if (e && ECH[e] && S.vue === 'flux') setEch(e);
+  else if (S.ech !== 'ville') setEch('ville');
 }
 function save(blob, name) {
   const a = document.createElement('a');

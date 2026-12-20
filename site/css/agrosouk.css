@@ -849,6 +849,40 @@ svg.map {
   stroke: var(--bg);
   stroke-width: 4;
 }
+.map .pz {
+  fill: var(--ld6);
+  stroke: var(--bg);
+  stroke-width: 1.5;
+}
+.map .pz.td {
+  fill: var(--ld14);
+}
+.map .pl {
+  font: bold 15px Arial;
+  fill: var(--ld1);
+  text-anchor: middle;
+  pointer-events: none;
+}
+.map .ndj {
+  cursor: pointer;
+}
+.map .ndj rect {
+  fill: rgba(20, 20, 20, 0.12);
+  stroke: #141414;
+  stroke-width: 2;
+}
+.map .ndj circle {
+  fill: #141414;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.map .ndj:hover rect,
+.map .ndj:focus rect {
+  fill: rgba(31, 122, 68, 0.25);
+}
+.vt.ech button {
+  padding: 8px 14px;
+}
 .map .zl {
   font: bold 16px Arial;
   fill: var(--ld1);
