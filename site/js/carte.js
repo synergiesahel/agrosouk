@@ -40,6 +40,13 @@ function flows() {
 function mks() {
   return M.filter((m) => (!S.zone || m.z === S.zone) && (S.vue === 'flux' || !m.dep));
 }
+function mcs() {
+  if (typeof MC === 'undefined' || S.vue === 'cour') return [];
+  return MC.filter((m) => !S.zone || zoneOf(m.la, m.lo) === S.zone).map((m) => {
+    const [x, y] = xy(m.la, m.lo);
+    return { m, x, y, r: 5 * SC() };
+  });
+}
 function contribs() {
   return C.filter(
     (c) =>
@@ -71,11 +78,27 @@ function draw() {
     });
   }
   let P = null,
-    obs = [];
+    obs = [],
+    ml = '';
   const pos = (id) => P && P.find((p) => p.m.id === id);
   if (S.vue !== 'contrib' && S.vue !== 'phase') {
     P = layout(mks());
     P.forEach((p) => obs.push({ cx: p.x, cy: p.y, r: p.r + 3 }));
+    Object.entries(Z.z).forEach(([k, v]) => {
+      const w = (k === 'Cameroun' ? 80 : 30) * SC(),
+        h = 18 * SC();
+      obs.push({ x: v.c[0] - w / 2, y: v.c[1] - h * 0.8, w, h });
+    });
+    mcs().forEach((q) => {
+      s += `<circle class="mcp" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${q.r}"><title>${esc(q.m.n)} · non enquêté</title></circle>`;
+      obs.push({ cx: q.x, cy: q.y, r: q.r + 2 });
+    });
+    /* Noms des marchés placés avant les étiquettes d'origine des flux, qui s'écartent ensuite. */
+    const q = pos(S.sel);
+    if (q) ml += mlabel(q.m.n, q, obs);
+    P.forEach((p) => {
+      if (p !== q) ml += mlabel(p.m.c || p.m.n, p, obs);
+    });
   }
   if (S.vue === 'flux') {
     const seen = {},
@@ -179,11 +202,10 @@ function draw() {
         col = m.st === 'oui' ? '#141414' : m.st === 'non' ? '#1F7A44' : '#9a9a9a';
       }
       if (m.g === 'i' && S.vue !== 'cons') tc = '#1F7A44';
-      const n = M.indexOf(m) + 1;
-      s += `<g class="mk${m.id === S.sel ? ' on' : ''}" data-id="${m.id}" style="--i:${i}" tabindex="0" role="button" aria-label="${esc(m.n)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.r}" fill="${col}" ${m.g === 'i' && S.vue !== 'cons' ? 'style="stroke:#1F7A44"' : ''}/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="fill:${tc}">${m.dep ? 'D' : n}</text></g>`;
+      s += `<g class="mk${m.id === S.sel ? ' on' : ''}" data-id="${m.id}" style="--i:${i}" tabindex="0" role="button" aria-label="${esc(m.n)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.r}" fill="${col}" ${m.g === 'i' && S.vue !== 'cons' ? 'style="stroke:#1F7A44"' : ''}/>${m.dep ? `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="fill:${tc}">D</text>` : ''}</g>`;
     });
-    const q = pos(S.sel);
-    if (q) s += mlabel(q.m.n, q, obs);
+    s += ml;
+    if (S.vue === 'gestion' || S.vue === 'cons') mcs().forEach((p) => (s += mlabel(p.m.n, p, obs, 'mcl', true)));
     s = s.replace('<g class="mk', '\u0002<g class="mk').replace('\u0002', lk);
     s = s.replace(/\u0001([\s\S]*?)\u0001([\s\S]*)$/, (z, c, r) => r + c);
   }
@@ -216,6 +238,8 @@ function legend() {
   if (S.vue === 'hm')
     h =
       '<span><b class="c" style="background:#1F7A44;border-radius:0;opacity:.85"></b>Forte</span><span><b class="c" style="background:#1F7A44;border-radius:0;opacity:.55"></b>Moyenne</span><span><b class="c" style="background:#1F7A44;border-radius:0;opacity:.3"></b>Faible</span><span>Zones de 600 m, à partir de trois fiches</span>';
+  if (['gestion', 'flux', 'cons', 'hm'].includes(S.vue) && typeof MC !== 'undefined')
+    h += '<span><b class="c" style="background:#b5b5b5"></b>Autre marché recensé par la Commune, non enquêté</span>';
   if (S.vue === 'contrib') h = '<span>◆ Fiches envoyées par les contributeurs et validées par l’administrateur</span>';
   if (S.vue === 'cour')
     h = '<span>Directions des bassins indicatives</span><span>Touchez une couronne pour le détail</span>';
@@ -518,7 +542,8 @@ function chipsPlaced(list, obs) {
       w,
       h,
     };
-    const r = place(b, obs, c.lead ? ring(h * 0.6, 10).slice(1) : ring(h * 0.6, 10)) || b;
+    const r =
+      place(b, obs, c.lead ? ring(h * 0.6, 10).slice(1) : ring(h * 0.6, 10)) || place(b, obs, ring(h * 0.6, 24)) || b;
     obs.push({ x: r.x - 3, y: r.y - 3, w: r.w + 6, h: r.h + 6 });
     const lx = Math.max(r.x, Math.min(c.x, r.x + r.w)),
       ly = Math.max(r.y, Math.min(c.y, r.y + r.h)),
@@ -570,8 +595,8 @@ function layout(list) {
   });
   return P;
 }
-function mlabel(t, q, obs) {
-  const k = SC(),
+function mlabel(t, q, obs, cl = 'ml', opt = false) {
+  const k = SC() * (cl === 'mcl' ? 0.8 : 1),
     w = t.length * 8.4 * k + 6,
     h = 20 * k,
     g = q.r + 6;
@@ -586,9 +611,11 @@ function mlabel(t, q, obs) {
     [-w - g, -h / 2],
   ];
   const b = { x: q.x, y: q.y, w, h };
-  const r = place(b, obs, c) || { x: q.x + g, y: q.y - h - 2, w, h };
+  const f = place(b, obs, c);
+  if (!f && opt) return '';
+  const r = f || { x: q.x + g, y: q.y - h - 2, w, h };
   obs.push(r);
-  return `<text class="ml" x="${(r.x + 3).toFixed(1)}" y="${(r.y + h * 0.78).toFixed(1)}">${esc(t)}</text>`;
+  return `<text class="${cl}" x="${(r.x + 3).toFixed(1)}" y="${(r.y + h * 0.78).toFixed(1)}">${esc(t)}</text>`;
 }
 function cour() {
   const cx = 500,
@@ -658,7 +685,7 @@ function phMk() {
     const m = M.find((x) => x.id === id);
     if (!m) return;
     const [x, y] = xy(m.la, m.lo);
-    s += `<g class="mk" data-id="${m.id}" style="--i:${i}" tabindex="0" role="button" aria-label="${esc(m.n)}"><circle cx="${x}" cy="${y}" r="${15 * SC()}" fill="#141414"/><text x="${x}" y="${y}">${m.dep ? 'D' : M.indexOf(m) + 1}</text></g><text class="ml" x="${x + 22}" y="${y - 16}">${esc(m.n)}</text>`;
+    s += `<g class="mk" data-id="${m.id}" style="--i:${i}" tabindex="0" role="button" aria-label="${esc(m.n)}"><circle cx="${x}" cy="${y}" r="${15 * SC()}" fill="#141414"/>${m.dep ? `<text x="${x}" y="${y}">D</text>` : ''}</g><text class="ml" x="${x + 22}" y="${y - 16}">${esc(m.n)}</text>`;
   });
   return s;
 }
