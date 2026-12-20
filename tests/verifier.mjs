@@ -65,6 +65,19 @@ async function ouvrir(nav, base, ecran, adresse) {
   await p.setViewport(ecran);
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   p.erreurs = [];
+  /* Le service Supabase n'accepte que les envois venus du site publié : pendant les tests, ses réponses sont
+     simulées (aucune fiche, envois acceptés) pour ne rien écrire dans la base réelle. */
+  await p.setRequestInterception(true);
+  p.on('request', (q) => {
+    if (!q.url().includes('.supabase.co/functions/')) return q.continue();
+    const liste = q.method() === 'GET';
+    q.respond({
+      status: 200,
+      contentType: 'application/json',
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      body: JSON.stringify(liste ? { fiches: [], zones: [] } : { ok: true, id: 'ESSAI' }),
+    });
+  });
   p.on('console', (m) => {
     if (['error', 'warning'].includes(m.type())) p.erreurs.push(m.text());
   });
