@@ -190,23 +190,26 @@ const M = [
   },
 ];
 
-/* Origines des produits. Dans le cadre : coordonnées sur le dessin (Gaoui ; Toukra, d’après la carte des marchés
-   de la Commune). Hors cadre : point du bord dans la direction du lieu, vu du marché central (Koundoul, Êtena,
-   Mandélia, Loumia, Linia, lac Tchad à Bol). Sur l’axe sud, l’ordre depuis N’Djamena est Toukra, Koundoul, Êtena,
-   Mandélia, Loumia. Êtena : position déduite de cet ordre, entre Koundoul et Mandélia, non vérifiée.
-   Farcha Mara, Nigeria : direction indicative. */
-const O = {
-  'Lac Tchad': [415, 10],
-  Gaoui: [947, 28],
-  Linia: [995, 461],
-  Koundoul: [733, 690],
-  Êtena: [693, 690],
-  Mandélia: [671, 690],
-  Loumia: [643, 690],
-  Toukra: [744, 647],
-  Cameroun: [300, 455],
-  Nigeria: [5, 420],
-  'Farcha Mara': [60, 10],
+/* Origines des produits : coordonnées OpenStreetMap (Nominatim et Overpass, relevé du 20 décembre 2026).
+   la, lo : latitude et longitude du lieu ; lieu : nom du point OSM retenu quand il diffère ; nv : rapprochement
+   ou position non vérifiés. Dans le cadre de la carte, l'origine est placée à sa position ; hors du cadre, elle
+   est placée sur le bord, dans sa direction vue du marché central, et son étiquette donne la distance à vol
+   d'oiseau. x, y : point fixé à la main sur le dessin, sans coordonnées. */
+const OG = {
+  Gaoui: { la: 12.1794, lo: 15.1487 },
+  Toukra: { la: 12.0315, lo: 15.0996 },
+  Koundoul: { la: 11.9761, lo: 15.1518 },
+  Linia: { la: 12.0562, lo: 15.3038 },
+  Mandélia: { la: 11.7284, lo: 15.2457 },
+  Loumia: { la: 11.4248, lo: 15.3225 },
+  'Farcha Mara': { la: 12.2205, lo: 14.8986, lieu: 'village de Mara, au nord-ouest de Farcha', nv: 1 },
+  'Lac Tchad': { la: 13.4676, lo: 14.7144, lieu: 'Bol' },
+  Nigeria: { la: 11.8464, lo: 13.1571, lieu: 'Maiduguri', pays: 1 },
+  /* Êtena : absent d'OpenStreetMap ; placé sur l'axe sud entre Koundoul et Mandélia, d'après l'ordre des
+     villages relevé par l'étude (Toukra, Koundoul, Êtena, Mandélia, Loumia). */
+  Êtena: { x: 712, y: 689, nv: 1 },
+  /* Cameroun : point sur le territoire camerounais dessiné, face à Nguéli. */
+  Cameroun: { x: 300, y: 455, pays: 1 },
 };
 /* Autres marchés recensés par la carte des marchés de la Commune de N’Djamena et non enquêtés par l’étude.
    n : nom ; a : arrondissement d’après cette carte ; la, lo : position indicative (100 à 300 m) ;
@@ -317,13 +320,16 @@ const RG = [
   },
   { k: 'Sud du Tchad', km: 'Jusqu’à 500 km', r: 340, t: 'Filières de produits transformés.', m: '' },
 ];
+/* Directions des bassins (vue « Couronnes ») : [couronne, nom, angle en degrés, 0 à l'est, sens horaire].
+   Sans angle, la direction est calculée depuis les coordonnées de OG. */
 const DIR = [
-  [1, 'Lac Tchad', -104],
-  [0, 'Gaoui', -36],
-  [0, 'Koundoul', 55],
-  [0, 'Mandélia', 63],
+  [1, 'Lac Tchad'],
+  [0, 'Gaoui'],
+  [0, 'Linia'],
+  [0, 'Koundoul'],
+  [0, 'Mandélia'],
   [2, 'Cameroun', 155],
-  [2, 'Nigeria', 172],
+  [2, 'Nigeria'],
   [3, 'Sud du Tchad', 95],
 ];
 

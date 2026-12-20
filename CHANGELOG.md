@@ -2,6 +2,13 @@
 
 Les dates sont celles des changements dans le dépôt. Le numéro de version figure aussi dans les liens `?v=` de `site/index.html`.
 
+## 1.1.2 : 20 décembre 2026
+
+- Origines des flux positionnées d'après OpenStreetMap (Nominatim et Overpass) : coordonnées de Gaoui, Toukra, Koundoul, Linia, Mandélia, Loumia, Farcha Mara (village de Mara, rapprochement à confirmer), lac Tchad (Bol) et Nigeria (direction de Maiduguri) dans `OG` ; la carte calcule la position, dans le cadre ou sur le bord dans la direction réelle.
+- Étiquettes des origines hors du cadre complétées par la distance au marché central à vol d'oiseau ; la fiche d'un flux indique la provenance de la position.
+- Vue « Couronnes » : directions calculées depuis les mêmes coordonnées ; Linia ajouté.
+- Êtena, absent d'OpenStreetMap, reste placé d'après l'ordre des villages relevé par l'étude, signalé comme non vérifié.
+
 ## 1.1.1 : 20 décembre 2026
 
 - Flux : les origines restent reliées aux marchés qu'elles approvisionnent quand un filtre Transport ou Produit est actif ; les flux écartés par ces filtres sont tracés en grisé et le compteur indique leur nombre.
