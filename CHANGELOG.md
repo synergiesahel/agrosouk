@@ -2,6 +2,11 @@
 
 Les dates sont celles des changements dans le dépôt. Le numéro de version figure aussi dans les liens `?v=` de `site/index.html`.
 
+## 1.1.3 : 20 décembre 2026
+
+- Carte des flux : Toukra placé au centre de sa zone OpenStreetMap, au sud du marché de 7 h et avant Koundoul ; les étiquettes des origines posées sur un bord sont rangées dans l'ordre de leurs points (Loumia, Mandélia, Êtena, Koundoul au sud).
+- Page Méthode réécrite pour décrire l'alimentation continue du site : sources, fiches que chacun peut envoyer, contrôles à l'envoi, validation, mise à jour des chiffres, sources et protection des personnes ; lien vers Contribuer.
+
 ## 1.1.2 : 20 décembre 2026
 
 - Origines des flux positionnées d'après OpenStreetMap (Nominatim et Overpass) : coordonnées de Gaoui, Toukra, Koundoul, Linia, Mandélia, Loumia, Farcha Mara (village de Mara, rapprochement à confirmer), lac Tchad (Bol) et Nigeria (direction de Maiduguri) dans `OG` ; la carte calcule la position, dans le cadre ou sur le bord dans la direction réelle.
