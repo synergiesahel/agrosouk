@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://agrosouk.synergiesahel.org/sitemap.xml
