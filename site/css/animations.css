@@ -1,0 +1,827 @@
+.asm-h {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: #fff;
+}
+.asm-h path,
+.asm-h circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+.asm-h .asm-h-rv {
+  stroke-opacity: 0.24;
+  stroke-width: 3;
+  animation: asm-h-draw 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.asm-h .asm-h-rg {
+  stroke-opacity: 0.22;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 9;
+  transform-box: view-box;
+  transform-origin: 1000px 300px;
+  animation: asm-h-ring 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.asm-h .asm-h-f {
+  stroke-opacity: 0.16;
+  stroke-width: 2;
+  animation: asm-h-draw 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.asm-h .asm-h-t {
+  stroke-opacity: 0.85;
+  stroke-width: 4;
+  stroke-dasharray: 3 197;
+  stroke-dashoffset: 4;
+  animation: asm-h-go 7.5s linear infinite;
+}
+.asm-h .asm-h-m {
+  stroke-opacity: 0.85;
+  stroke-width: 4.5;
+  stroke-dasharray: 0.01 199.99;
+  stroke-dashoffset: 4;
+  animation: asm-h-go 4.2s linear infinite;
+}
+.asm-h .asm-h-v {
+  stroke-opacity: 0.85;
+  stroke-width: 4;
+  stroke-dasharray: 0.01 199.99;
+  stroke-dashoffset: 4;
+  animation: asm-h-go 2.6s linear infinite;
+}
+.asm-h .asm-h-c {
+  fill: currentColor;
+  fill-opacity: 0.95;
+  stroke: none;
+}
+.asm-h .asm-h-mk {
+  fill: currentColor;
+  fill-opacity: 0.7;
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: asm-h-pop 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.asm-h .asm-h-p {
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: asm-h-pulse 2.6s ease-out infinite;
+}
+@keyframes asm-h-draw {
+  from {
+    stroke-dasharray: 100 100;
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dasharray: 100 100;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes asm-h-ring {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+@keyframes asm-h-go {
+  from {
+    stroke-dashoffset: 4;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes asm-h-pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes asm-h-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(5);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .asm-h .asm-h-t,
+  .asm-h .asm-h-m,
+  .asm-h .asm-h-v,
+  .asm-h .asm-h-p {
+    display: none;
+  }
+  .asm-h * {
+    animation: none !important;
+  }
+}
+.asm {
+  color: var(--ink, #141414);
+}
+.asm-tk * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.asm-tk .asm-tk-b {
+  animation: asm-tk-bob 0.5s ease-in-out infinite alternate;
+}
+.asm-tk .asm-tk-w {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: asm-tk-spin 0.9s linear infinite;
+}
+.asm-tk .asm-tk-g {
+  stroke-dasharray: 8 6;
+  animation: asm-tk-road 0.9s linear infinite;
+}
+@keyframes asm-tk-bob {
+  to {
+    transform: translateY(-1.2px);
+  }
+}
+@keyframes asm-tk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes asm-tk-road {
+  to {
+    stroke-dashoffset: 14;
+  }
+}
+.mo [data-rv]:not(.in) .asm * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asm * {
+    animation: none !important;
+  }
+}
+.asm {
+  color: var(--ink, #141414);
+}
+.asm-tc * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.asm-tc .asm-tc-b {
+  animation: asm-tc-bob 0.4s ease-in-out infinite alternate;
+}
+.asm-tc .asm-tc-w {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: asm-tc-spin 0.75s linear infinite;
+}
+.asm-tc .asm-tc-g {
+  stroke-dasharray: 8 6;
+  animation: asm-tc-road 0.75s linear infinite;
+}
+@keyframes asm-tc-bob {
+  to {
+    transform: translateY(-1.2px);
+  }
+}
+@keyframes asm-tc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes asm-tc-road {
+  to {
+    stroke-dashoffset: 14;
+  }
+}
+.mo [data-rv]:not(.in) .asm * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asm * {
+    animation: none !important;
+  }
+}
+.asm {
+  color: var(--ink, #141414);
+}
+.asm-mt * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.asm-mt .asm-mt-b {
+  animation: asm-mt-bob 0.3s ease-in-out infinite alternate;
+}
+.asm-mt .asm-mt-w {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: asm-mt-spin 0.6s linear infinite;
+}
+.asm-mt .asm-mt-g {
+  stroke-dasharray: 8 6;
+  animation: asm-mt-road 0.6s linear infinite;
+}
+@keyframes asm-mt-bob {
+  to {
+    transform: translateY(-1.2px);
+  }
+}
+@keyframes asm-mt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes asm-mt-road {
+  to {
+    stroke-dashoffset: 14;
+  }
+}
+.mo [data-rv]:not(.in) .asm * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asm * {
+    animation: none !important;
+  }
+}
+.asm {
+  color: var(--ink, #141414);
+}
+.asm-pp * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.asm-pp .asm-pp-b {
+  animation: asm-pp-bob 0.7s ease-in-out infinite alternate;
+}
+.asm-pp .asm-pp-w {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: asm-pp-spin 1.4s linear infinite;
+}
+.asm-pp .asm-pp-g {
+  stroke-dasharray: 8 6;
+  animation: asm-pp-road 1.4s linear infinite;
+}
+@keyframes asm-pp-bob {
+  to {
+    transform: translateY(-1.2px);
+  }
+}
+@keyframes asm-pp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes asm-pp-road {
+  to {
+    stroke-dashoffset: 14;
+  }
+}
+.mo [data-rv]:not(.in) .asm * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asm * {
+    animation: none !important;
+  }
+}
+.asm {
+  color: var(--ink, #141414);
+}
+.asm-ac * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.asm-ac .asm-ac-s {
+  transform-box: view-box;
+  transform-origin: 32px 56px;
+  animation: asm-ac-drop 2.8s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+.asm-ac .asm-ac-d {
+  opacity: 0;
+  animation: asm-ac-dust 2.8s ease-out infinite;
+}
+@keyframes asm-ac-drop {
+  0% {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+  18% {
+    transform: translateY(-16px);
+    opacity: 1;
+  }
+  38% {
+    transform: translateY(0) scaleY(0.92);
+  }
+  48%,
+  86% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+@keyframes asm-ac-dust {
+  0%,
+  36% {
+    opacity: 0;
+    transform: none;
+  }
+  44% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+.mo [data-rv]:not(.in) .asm * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asm * {
+    animation: none !important;
+  }
+}
+.asm {
+  color: var(--ink, #141414);
+}
+.asm-in * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.asm-in .asm-in-c {
+  transform-box: view-box;
+  transform-origin: 32px 12px;
+  animation: asm-in-open 3.6s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+.asm-in .asm-in-t {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: asm-in-pop 3.6s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+@keyframes asm-in-open {
+  0% {
+    transform: scaleX(0.08);
+  }
+  22%,
+  84% {
+    transform: none;
+  }
+  100% {
+    transform: scaleX(0.08);
+  }
+}
+@keyframes asm-in-pop {
+  0%,
+  24% {
+    transform: scale(0);
+  }
+  40%,
+  84% {
+    transform: none;
+  }
+  100% {
+    transform: scale(0);
+  }
+}
+.mo [data-rv]:not(.in) .asm * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asm * {
+    animation: none !important;
+  }
+}
+.asm {
+  color: var(--ink, #141414);
+}
+.asm-ve * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.asm-ve .asm-ve-n {
+  animation: asm-ve-note 3.4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+.asm-ve .asm-ve-k {
+  animation: asm-ve-hop 3.4s ease-in-out infinite;
+}
+@keyframes asm-ve-note {
+  0% {
+    transform: translateX(14px);
+    opacity: 0;
+  }
+  22%,
+  55% {
+    transform: none;
+    opacity: 1;
+  }
+  75%,
+  100% {
+    transform: translate(-14px, 14px);
+    opacity: 0;
+  }
+}
+@keyframes asm-ve-hop {
+  0%,
+  62% {
+    transform: none;
+  }
+  70% {
+    transform: translateY(-4px);
+  }
+  78%,
+  100% {
+    transform: none;
+  }
+}
+.mo [data-rv]:not(.in) .asm * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asm * {
+    animation: none !important;
+  }
+}
+.asm {
+  color: var(--ink, #141414);
+}
+.asm-iv * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.asm-iv text {
+  fill: currentColor;
+  stroke: none;
+  font: 600 15px var(--ttl, 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif);
+  text-anchor: middle;
+}
+.asm-iv .asm-iv-g {
+  transform-box: view-box;
+  transform-origin: 20px 32px;
+  animation: asm-iv-sw 3s ease-in-out infinite alternate;
+}
+.asm-iv .asm-iv-a,
+.asm-iv .asm-iv-b {
+  opacity: 0;
+}
+.asm-iv .asm-iv-a {
+  animation: asm-iv-a 6s infinite;
+}
+.asm-iv .asm-iv-b {
+  animation: asm-iv-b 6s infinite;
+}
+.asm-iv .asm-iv-c {
+  animation: asm-iv-c 6s infinite;
+}
+.asm-iv .asm-iv-m {
+  animation: asm-iv-moon 6s ease-in-out infinite;
+}
+@keyframes asm-iv-sw {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+@keyframes asm-iv-a {
+  0% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  4%,
+  28% {
+    opacity: 1;
+    transform: none;
+  }
+  33%,
+  100% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+@keyframes asm-iv-b {
+  0%,
+  33% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  37%,
+  61% {
+    opacity: 1;
+    transform: none;
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+@keyframes asm-iv-c {
+  0%,
+  66% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  70%,
+  95% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+@keyframes asm-iv-moon {
+  0%,
+  30% {
+    opacity: 0.15;
+  }
+  70%,
+  95% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+.mo [data-rv]:not(.in) .asm * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asm * {
+    animation: none !important;
+  }
+}
+.asm {
+  color: var(--ink, #141414);
+}
+.asm-s3 * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.asm-s3 .asm-s3-sr {
+  transform-box: view-box;
+  transform-origin: 40px 34px;
+  animation: asm-s3-rot 24s linear infinite;
+}
+.asm-s3 .asm-s3-sc {
+  animation: asm-s3-glow 3s ease-in-out infinite alternate;
+}
+.asm-s3 .asm-s3-l {
+  stroke-dasharray: 3 9;
+  animation: asm-s3-beam 1.2s linear infinite;
+}
+.asm-s3 .asm-s3-e {
+  stroke-width: 5;
+  stroke-dasharray: 0.01 199.99;
+  stroke-dashoffset: 4;
+  animation: asm-s3-go 1.8s linear infinite;
+}
+.asm-s3 .asm-s3-x {
+  transform-box: view-box;
+  transform-origin: 192px 82px;
+  animation: asm-s3-rot 18s linear infinite;
+}
+.asm-s3 .asm-s3-w {
+  animation: asm-s3-wave 2.4s ease-out infinite;
+}
+@keyframes asm-s3-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes asm-s3-glow {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes asm-s3-beam {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+@keyframes asm-s3-go {
+  from {
+    stroke-dashoffset: 4;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes asm-s3-wave {
+  0% {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+}
+.mo [data-rv]:not(.in) .asm * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asm * {
+    animation: none !important;
+  }
+}
+.asm {
+  color: var(--ink, #141414);
+}
+.asm-c1 * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.asm-c1 .asm-c1-d {
+  animation: asm-c1-up 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes asm-c1-up {
+  0%,
+  6% {
+    transform: none;
+    opacity: 1;
+  }
+  26% {
+    transform: translateY(-22px);
+    opacity: 0;
+  }
+  27% {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  36%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+.mo [data-rv]:not(.in) .asm * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asm * {
+    animation: none !important;
+  }
+}
+.asm {
+  color: var(--ink, #141414);
+}
+.asm-c2 * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.asm-c2 .asm-c2-k {
+  animation: asm-c2-chk 6s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+.asm-c2 .asm-c2-r {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: asm-c2-pop 6s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+@keyframes asm-c2-chk {
+  0%,
+  38% {
+    stroke-dasharray: 100 100;
+    stroke-dashoffset: 100;
+  }
+  52%,
+  94% {
+    stroke-dasharray: 100 100;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dasharray: 100 100;
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes asm-c2-pop {
+  0%,
+  33% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  42%,
+  94% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+.mo [data-rv]:not(.in) .asm * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asm * {
+    animation: none !important;
+  }
+}
+.asm {
+  color: var(--ink, #141414);
+}
+.asm-c3 * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.asm-c3 .asm-c3-p {
+  animation: asm-c3-drop 6s cubic-bezier(0.3, 0.9, 0.3, 1.2) infinite;
+}
+.asm-c3 .asm-c3-r {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: asm-c3-ring 6s ease-out infinite;
+}
+@keyframes asm-c3-drop {
+  0%,
+  66% {
+    transform: translateY(-18px);
+    opacity: 0;
+  }
+  76%,
+  94% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+@keyframes asm-c3-ring {
+  0%,
+  75% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  78% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+.mo [data-rv]:not(.in) .asm * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asm * {
+    animation: none !important;
+  }
+}

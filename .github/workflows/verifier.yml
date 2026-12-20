@@ -1,0 +1,33 @@
+# Vérifie chaque proposition de changement : mise en forme, syntaxe, puis le site dans un navigateur.
+name: Vérifier le site
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run controle
+      - name: Vérification dans un navigateur
+        env:
+          CHROME_ARGS: --no-sandbox
+        run: |
+          node dev/serveur.mjs site 8080 &
+          sleep 2
+          npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapport-verification
+          path: tests/resultats/
