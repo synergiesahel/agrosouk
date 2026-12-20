@@ -43,8 +43,8 @@ const ECRANS = [
   { nom: 'ordinateur', width: 1366, height: 900, isMobile: false, hasTouch: false },
   { nom: 'mobile', width: 390, height: 844, isMobile: true, hasTouch: true },
 ];
-/* Débords horizontaux déjà connus (audit du 19 décembre 2026), signalés sans être comptés comme anomalies. */
-const DEBORDS_CONNUS = ['mobile:carte'];
+/* Débords horizontaux déjà connus, signalés sans être comptés comme anomalies (aucun depuis la version 1.2.0). */
+const DEBORDS_CONNUS = [];
 
 async function navigateur() {
   let puppeteer;
