@@ -2,6 +2,19 @@
 
 Les dates sont celles des changements dans le dépôt. Le numéro de version figure aussi dans les liens `?v=` de `site/index.html`.
 
+## 1.2.0 : 20 décembre 2026
+
+Design et contenus avant la remise au client.
+
+- Aplats de couleur sur le modèle du C-VIT : en-tête vert pleine largeur sur chaque rubrique, accueil en deux aplats (texte sur le vert, schéma des flux sur le vert profond), blocs de suite en fin de rubrique (photo de la rubrique d'arrivée, constat et un seul lien), pied de page clair.
+- Transitions mécaniques : volets verts au changement de rubrique, mots des titres qui montent un à un, photos qui se resserrent, aplats et cartes de chiffres qui se découvrent. Rien ne bouge si le visiteur a demandé moins d'animations.
+- Contenus : calcul de la canicule corrigé (pertes 36 % des ventes, coût total 42,6 %), renvois « (rapport, p. 4) » retirés, espace rétabli dans « Tandem Portefeuille recommandé », animation S3 placée sous son texte.
+- Accessibilité : chiffres animés lisibles par les lecteurs d'écran pendant le défilement, niveaux de titres sans saut, bandes de photos atteignables au clavier, vert du texte plus clair en mode sombre (contraste 7,7), mini-carte des marchés annoncée comme un groupe. Aucun défaut axe-core (WCAG 2.2 AA) sur 24 vues, en mode clair et sombre.
+- Téléphone : plus de débord horizontal sur la carte, liens du menu masqués sous le bouton Contribuer.
+- Adresse du dépôt de Nguéli renvoyée vers son repère sur la carte au lieu de « Page introuvable ».
+- Logo DDC réduit à 240 px de large (9,6 Ko au lieu de 24 Ko).
+- Reprend les changements de la 1.1.3 (Toukra, étiquettes des origines, page Méthode tournée vers l'alimentation du site).
+
 ## 1.1.3 : 20 décembre 2026
 
 - Carte des flux : Toukra placé au centre de sa zone OpenStreetMap, au sud du marché de 7 h et avant Koundoul ; les étiquettes des origines posées sur un bord sont rangées dans l'ordre de leurs points (Loumia, Mandélia, Êtena, Koundoul au sud).

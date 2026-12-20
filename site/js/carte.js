@@ -408,6 +408,7 @@ function panel(h) {
   const p = $('panel');
   p.innerHTML = h;
   countUp(p);
+  niveaux($('carte'));
 }
 function selM(id) {
   S.sel = id;

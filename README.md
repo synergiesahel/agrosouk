@@ -12,6 +12,7 @@ Le site est fait de fichiers statiques (HTML, CSS, JavaScript) sans étape de co
 | `site/index.html` | Page unique : toutes les rubriques, chacune dans un bloc `<div class="page" id="…">` |
 | `site/css/agrosouk.css` | Styles de la page (couleurs, mise en page, carte, formulaires) |
 | `site/css/animations.css` | Animations des illustrations (classes et keyframes préfixées `asm-`) |
+| `site/css/aplats.css` | Aplats de couleur (en-têtes, accueil, blocs de suite, pied de page) et transitions mécaniques |
 | `site/js/reglages.js` | Réglages : adresse du service, compteur de visites, durée de conservation des contacts |
 | `site/js/donnees.js` | Données de l'étude : marchés, flux, origines, prix, couronnes, phases, options |
 | `site/js/outils.js` | Fonctions communes (positions sur la carte, formats) |
@@ -21,6 +22,7 @@ Le site est fait de fichiers statiques (HTML, CSS, JavaScript) sans étape de co
 | `site/js/service.js` | Échanges avec le service : contributions validées, envoi des fiches, file hors connexion, fréquentation |
 | `site/js/contribution.js` | Formulaire « Contribuer » |
 | `site/js/pages.js` | Navigation par adresse (#carte, #marche-central…), titres, apparitions animées |
+| `site/js/mouvement.js` | Volets au changement de page et mots des titres qui montent un à un |
 | `site/js/demarrage.js` | Mise en route, chargé en dernier |
 | `site/fonts/`, `site/img/` | Police des titres (Barlow Condensed), logo DDC, icône, photos en WebP (480, 640, 800 px et taille d'origine) |
 | `site/CNAME`, `robots.txt`, `sitemap.xml`, `agrosouk-partage.png` | Domaine, référencement, image affichée lors des partages |
@@ -56,6 +58,14 @@ La page Administrer (adresse `#administrer`, non listée dans le menu) affiche l
 2. Ajouter son titre d'onglet dans l'objet `TT` de `site/js/pages.js`, et son nom dans l'objet `PN` de `site/js/service.js` (statistiques de fréquentation).
 3. Ajouter le lien dans le menu `<nav>` et, si besoin, dans le pied de page.
 4. Si la rubrique a besoin de code, l'écrire dans un nouveau fichier `site/js/nom.js` chargé avant `demarrage.js`, et l'appeler depuis `route()` dans `pages.js`.
+
+### Aplats et transitions
+
+La palette est fermée : vert AgroSouk `#1f7a44` (en-têtes, accueil), vert profond `#145c33` (blocs de suite, schéma de l'accueil), sauge `#cde6d5` (volet des cartes de chiffres), bande claire `#eef4f0` (pied de page), encre `#141414`. Angles droits, aucun dégradé, aucune ombre. Deux aplats foncés ne se suivent jamais : c'est pourquoi le pied de page est clair.
+
+Chaque rubrique se termine par un bloc de suite (`<a class="suite">`) : photo de la rubrique d'arrivée, aplat vert profond, un constat tiré de cette rubrique et un seul lien. Pour en changer la photo ou le texte, modifier le bloc dans `site/index.html`.
+
+Les transitions suivent une courbe « mécanique » (variable `--meca`) : quatre volets couvrent l'écran au changement de rubrique, les mots du titre montent un à un, les blocs de suite et les cartes de chiffres se découvrent. L'ensemble dure environ deux secondes et ne joue pas si le visiteur a demandé moins d'animations à son appareil.
 
 ### À ne pas casser
 
