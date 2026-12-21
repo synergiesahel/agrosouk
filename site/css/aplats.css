@@ -1,4 +1,4 @@
-/* AgroSouk : aplats de couleur et transitions mécaniques (version 1.2.0).
+/* AgroSouk : aplats de couleur et transitions mécaniques (version 1.2.0, changement de page simplifié en 1.2.2).
    Inspiré du C-VIT : blocs pleine largeur à angles droits, palette fermée, aucun dégradé ni ombre.
    Palette : vert AgroSouk #1f7a44, vert profond #145c33, sauge #cde6d5, bande claire #eef4f0, encre #141414.
    Mouvement : courbe « mécanique » (accélération puis freinage nets), départs décalés, jamais de rebond.
@@ -31,26 +31,6 @@ h1.ph {
 }
 h1.ph:focus {
   outline: none;
-}
-
-/* Mots des titres : ils montent un à un derrière un cache. */
-.mt {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
-}
-.mt > span {
-  display: inline-block;
-}
-.mo .mt > span {
-  transform: translateY(108%);
-}
-.mo .joue .mt > span {
-  transform: none;
-  transition: transform 0.75s var(--meca);
-  transition-delay: calc(0.2s + var(--j, 0) * 0.07s);
 }
 
 /* Accueil : le texte sur le vert, le schéma des flux dans un aplat vert profond à droite. */
@@ -254,37 +234,13 @@ footer .brandf {
   color: var(--vt);
 }
 
-/* Changement de page : quatre volets verts descendent l'un après l'autre, puis se retirent. */
-.volet {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  pointer-events: none;
+/* Changement de page : la nouvelle page apparaît en fondu court (0,16 s), sans rien couvrir ni retarder le clic. */
+.mo .page.on {
+  animation: arrivee 0.16s ease-out;
 }
-.volet i {
-  background: var(--v1);
-  transform: scaleY(0);
-  transform-origin: top;
-}
-.volet i:nth-child(even) {
-  background: var(--v2);
-}
-.volet.ferme i {
-  transform: scaleY(1);
-  transition: transform 0.36s var(--meca);
-  transition-delay: calc(var(--k) * 0.06s);
-}
-.volet.ouvre i {
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.4s var(--meca);
-  transition-delay: calc(var(--k) * 0.06s);
-}
-@media (prefers-reduced-motion: reduce) {
-  .volet {
-    display: none;
+@keyframes arrivee {
+  from {
+    opacity: 0;
   }
 }
 
