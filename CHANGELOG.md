@@ -2,6 +2,11 @@
 
 Les dates sont celles des changements dans le dépôt. Le numéro de version figure aussi dans les liens `?v=` de `site/index.html`.
 
+## 1.2.2 : 21 décembre 2026
+
+- Changement de page simplifié : les quatre volets verts et la montée des mots des titres sont retirés. La nouvelle page s'affiche dès le clic, en fondu court de 0,16 seconde, au lieu d'être cachée pendant environ une seconde. Pas de fondu si le visiteur a demandé moins d'animations.
+- Fichier `site/js/mouvement.js` supprimé. Les apparitions au défilement (photos, aplats, cartes de chiffres) ne changent pas.
+
 ## 1.2.1 : 20 décembre 2026
 
 - Carte : trois échelles, N'Djamena, Région et Tchad. Aux échelles Région et Tchad, la vue Flux place chaque lieu d'origine à sa position OpenStreetMap, le relie à N'Djamena avec sa distance au marché central et regroupe les flux internes à la ville ; filtres, lien de partage et export restent valables. Toucher N'Djamena ramène à la ville.
