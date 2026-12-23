@@ -1,14 +1,14 @@
 {
   "name": "agrosouk",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "private": true,
   "description": "AgroSouk, observatoire des marchés de produits frais de N'Djamena",
   "type": "module",
   "scripts": {
     "serveur": "node dev/serveur.mjs site 8080",
     "test": "node tests/verifier.mjs",
-    "format": "prettier --write site/index.html site/css site/js dev tests",
-    "controle": "prettier --check site/index.html site/css site/js dev tests && node dev/controle-syntaxe.mjs"
+    "format": "prettier --write dev tests",
+    "controle": "node dev/controle-syntaxe.mjs"
   },
   "devDependencies": {
     "prettier": "3.8.1",

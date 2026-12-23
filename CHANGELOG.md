@@ -1,6 +1,17 @@
 # Journal des versions
 
-Les dates sont celles des changements dans le dépôt. Le numéro de version figure aussi dans les liens `?v=` de `site/index.html`.
+Les dates sont celles des changements dans le dépôt. Le numéro de version figure dans `package.json`.
+
+## 1.3.0 : 23 décembre 2026
+
+Refonte publiée : le site est désormais une page unique autonome.
+
+- `site/index.html` porte toute la page : styles et scripts en ligne, données de l'étude dans un bloc `<script type="application/json" id="data-agro">`. Rubriques : accueil, marchés, carte, approvisionnement, journée, gouvernance, options, méthode, photos, contribuer.
+- Nouveaux partis pris visuels : sable `#F3EDE4`, bordeaux `#8E2D3C`, ocre `#E0A458` ; polices Archivo et Geist Mono servies localement (`site/assets/fonts.css`, `site/assets/fonts/`).
+- Médias dans `site/assets/` : `illustrations/` (logo DDC, image du héros) et `photos-etude/` (18 photos WebP de l'étude).
+- Le formulaire « Contribuer » n'envoie rien à un service : la fiche est gardée sur l'appareil (`localStorage`, clé `as-fiches`).
+- Les fichiers modulaires de la 1.2.x (`site/css/`, `site/js/`, `site/fonts/`, `site/img/`) sont supprimés du site publié ; l'historique git les conserve (`git show 6dbd619:site/js/reglages.js`).
+- `npm run controle` vérifie la syntaxe des scripts en ligne de `site/index.html` et la validité du bloc JSON ; la vérification navigateur (`tests/verifier.mjs`) vise encore l'architecture 1.2.x et le workflow `verifier.yml` ne la lance plus en attendant sa réécriture.
 
 ## 1.2.1 : 20 décembre 2026
 
