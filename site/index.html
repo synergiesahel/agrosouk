@@ -134,6 +134,14 @@ section{scroll-margin-top:76px}
   /* Telephone etroit : le titre se pose sur le bas de l'image, la suite passe dessous sur le sable. */
   .hero{padding-top:calc(81.6vw - clamp(72px,13vw,110px))}
 }
+@media (max-width:480px) and (orientation:portrait){
+  /* Telephone en portrait : illustration dediee (941 x 1672) — ciel en haut pour le texte,
+     village, vehicules et route en bas ; pas de voile. */
+  .hero{background-image:url("assets/illustrations/paysage-portrait.webp");
+    background-size:cover;background-position:50% 50%;
+    min-height:230vw;padding-top:calc(var(--head-h) + 14px);padding-bottom:0}
+  .hero::before{display:none}
+}
 
 /* ---------- bandeau de preuve + manifeste ---------- */
 .field{background:var(--deep);color:var(--sand)}
@@ -653,18 +661,18 @@ svg.s-ville:active{cursor:grabbing}
   <section class="hero" id="accueil">
     <div class="wrap hero__row">
       <div class="hero__col">
-        <h1>Les marchés de produits frais de N’Djaména.</h1>
-        <p class="hero__sub">Une étude de référence menée en <strong>décembre 2026</strong> sur <strong>huit marchés</strong> : 319 fiches d’enquête, 12 fiches de transformatrices, 8 fiches de marché. Tout est publié ici : les prix, les flux, les taxes, les pertes, et ce que l’étude recommande d’y faire.</p>
+        <h1>Les marchés de produits&nbsp;frais de N’Djaména.</h1>
+        <p class="hero__sub">Une étude de référence de <strong>décembre 2026</strong> : <strong>huit marchés</strong>, <strong>319 fiches d’enquête</strong>, prix, flux, taxes et pertes publiés.</p>
         <div class="hero__actions">
           <a class="btn" href="#marches">Explorer les données</a>
           <a class="tlink" href="#contribuer">Compléter la carte <span aria-hidden="true">→</span></a>
         </div>
-        <p class="hero__meta">Étude de référence, décembre 2026 · mission « pôles de distribution agroalimentaire de N’Djaména » · mises à jour validées fiche par fiche.</p>
+        <p class="hero__meta">Mises à jour validées fiche par fiche.</p>
         <div class="pains">
-          <div><b>Des vendeuses sans trésorerie</b><span>Achats presque quotidiens, sans crédit formel.</span></div>
-          <div><b>Des invendus bradés</b><span>À moitié prix ou moins, faute de froid.</span></div>
-          <div><b>Des places sans titre</b><span>Souvent louées à un particulier.</span></div>
-          <div><b>Du stockage demandé</b><span>Payé en espèces, à la nuit.</span></div>
+          <div><b>Des vendeuses sans trésorerie</b><span>Achats sans crédit.</span></div>
+          <div><b>Des invendus bradés</b><span>Faute de froid.</span></div>
+          <div><b>Des places sans titre</b><span>Louées par un particulier.</span></div>
+          <div><b>Du stockage demandé</b><span>Payé en espèces, la nuit.</span></div>
         </div>
       </div>
 
