@@ -130,13 +130,17 @@ section{scroll-margin-top:76px}
   .pains span{font-size:11.5px;line-height:1.3}
 }
 @media (max-width:480px) and (orientation:portrait){
-  /* Telephone en portrait : illustration dediee (941 x 1672) a 100 % (177,7 vw de haut) — ciel en haut
-     pour le texte, village, vehicules et route en bas ; pas de voile. */
+  /* Telephone en portrait (maquette du 23/12/2026) : illustration dediee (941 x 1672) en cover sur un
+     heros plein ecran (100 svh) ; titre a ~44,6 vw du haut, cartes posees au bas de l'ecran. */
   .hero{background-image:url("assets/illustrations/paysage-portrait.webp");
-    background-size:100% auto;background-position:top center;
-    min-height:177.7vw;padding-top:calc(var(--head-h) + 14px);padding-bottom:0}
+    background-size:cover;background-position:50% 5vw;
+    min-height:100svh;padding-top:44.6vw;padding-bottom:clamp(8px,2.7vw,16px);
+    display:flex;flex-direction:column}
+  .hero__row{display:flex;flex-direction:column;flex:1;width:100%}
+  .hero__col{display:flex;flex-direction:column;flex:1;max-width:none}
+  .pains{margin-top:auto}
   .hero::before{display:none}
-}
+}}
 
 /* ---------- bandeau de preuve + manifeste ---------- */
 .field{background:var(--deep);color:var(--sand)}
